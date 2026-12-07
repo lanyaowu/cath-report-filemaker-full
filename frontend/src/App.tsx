@@ -20,6 +20,7 @@ import { LoginScreen } from './components/auth/LoginScreen';
 import type { ScreenKey } from './state/screens';
 import type { ReactNode } from 'react';
 import { ReportPrintOverlay } from './components/print/ReportPrint';
+import { ConflictDialog } from './components/dialogs/ConflictDialog';
 
 const RECORD_SCREENS: Partial<Record<ScreenKey, () => ReactNode>> = {
   patient: () => <PatientInfo />,
@@ -118,6 +119,8 @@ function Main() {
         </Modal>
       )}
 
+
+      {app.conflictState && <ConflictDialog />}
 
       {app.toastState && <Toast {...app.toastState} />}
     </div>

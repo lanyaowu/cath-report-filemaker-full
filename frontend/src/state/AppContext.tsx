@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { CathReport, Draft, Masters, Patient, SectionKey } from '../types/model';
 import { AuthError, createAdapter, loadSettings, LocalStorageAdapter, RemoteStorageAdapter, saveSettings, type StorageAdapter, type StorageSettings } from '../storage';
+import type { EditLockInfo } from '../storage/StorageAdapter';
+import { applyChanges, diffChanges, type Conflict, type Resolve } from '../utils/merge';
 import { hasPermission, type AuthUser, type Permission } from '../auth/permissions';
 import { clearSession, loadSession, saveSession } from '../auth/session';
 import { localLogin } from '../auth/localAuth';
@@ -18,6 +20,11 @@ import { defaultOptionCategories, mergeWithDefaults, normalizeCategory, validate
 export interface ListFilter { from: string; to: string; q: string; status: string }
 
 interface Confirm { title: string; message: ReactNode; okLabel?: string; danger?: boolean; onOk: () => void }
+
+/** 同時編集：開いている入力画面の編集ロック（held＝編集できる、blocked＝他の人が編集中で参照のみ） */
+export interface LockState { key: string; screen: ScreenKey; status: 'held' | 'blocked'; holder?: EditLockInfo; message?: string; others: EditLockInfo[] }
+/** 同時編集：保存で同じ項目が衝突したとき（どちらの値を残すか選ぶ） */
+export interface ConflictState { target: 'report' | 'patient'; items: Conflict[]; message: string }
 
 interface AppApi {
   settings: StorageSettings;
@@ -65,6 +72,13 @@ interface AppApi {
   confirmState: Confirm | null;
   closeConfirm: () => void;
   toastState: { msg: string; kind: 'ok' | 'err'; id: number } | null;
+  // ---- 同時編集
+  /** 今の入力画面の編集ロック（入力画面以外・新規・確定済み・閲覧のみは null） */
+  lock: LockState | null;
+  /** 保存で同じ項目が衝突したときの内容（ダイアログに出す） */
+  conflictState: ConflictState | null;
+  /** 衝突の解決：mine＝自分の値で保存、theirs＝相手の値を残して保存、null＝保存をやめる */
+  resolveConflict: (choice: Resolve | null) => void;
   // ---- 認証（Remote DB のみ。Local Storage では認証なし）
   /** ログイン中の利用者（Local では null） */
   user: AuthUser | null;
@@ -85,6 +99,18 @@ export const useApp = () => {
 
 /** 確定済みでも変更できる項目 */
 const UNLOCKED = new Set(['report.status', 'report.verified', 'report.header.registrant']);
+
+// ---------------------------------------------------------------- 同時編集
+/** 編集ロックの対象の入力画面（一覧・集計は対象外） */
+export const EDIT_SCREENS = new Set<ScreenKey>(['patient', 'cathRecord', 'cagLvg', 'restudy', 'pci', 'pressureIvus', 'images', 'pcps', 'conference', 'mace']);
+/** ロックの延長（持っている間）と、取れなかった時のやり直しの間隔 */
+const LOCK_RENEW_MS = 30_000;
+const LOCK_RETRY_MS = 10_000;
+/** このタブの編集セッション（タブ・再読込ごとに別。同じ利用者の別タブも別の編集者として扱う） */
+const EDIT_SESSION = `es-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+/** マージで比べない項目（サーバーが管理する） */
+const REPORT_EXCLUDE = ['id', 'version', 'createdAt', 'updatedAt', 'history'];
+const PATIENT_EXCLUDE = ['id', 'version', 'createdAt', 'updatedAt'];
 
 const byDateDesc = (a: CathReport, b: CathReport) =>
   (b.header.studyDate || '').localeCompare(a.header.studyDate || '') || (b.header.cineNo || '').localeCompare(a.header.cineNo || '');
@@ -118,6 +144,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [printing, setPrinting] = useState(false);
   const [toastState, setToastState] = useState<AppApi['toastState']>(null);
   const [filter, setFilter] = useState<ListFilter>({ from: '', to: '', q: '', status: '' });
+  const [lock, setLock] = useState<LockState | null>(null);
+  const [conflictState, setConflictState] = useState<ConflictState | null>(null);
+  // 非同期の処理（ロックの延長・保存）から最新の値を読むための写し
+  const draftRef = useRef<Draft | null>(null);
+  const originalRef = useRef<Draft | null>(null);
+  draftRef.current = draft;
+  originalRef.current = original;
 
   const toast = useCallback((msg: string, kind: 'ok' | 'err' = 'ok') => setToastState({ msg, kind, id: Date.now() }), []);
 
@@ -192,6 +225,85 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     void refresh();
   }, [refresh]);
+
+  // ---------------------------------------------------------------- 同時編集：編集ロック
+  /**
+   * 他の利用者が保存した最新の内容を取り込む（自分の未保存の変更は残す）。
+   * 開いた時の値（original）→ 自分の値（draft）の変更を、最新の内容に重ねて draft にする。
+   */
+  const rebaseOnLatest = async (reportId: string): Promise<boolean> => {
+    const r = await adapter.getReport(reportId);
+    if (!r) return false;
+    const p = await adapter.getPatient(r.patientRef);
+    const base = originalRef.current;
+    const mine = draftRef.current;
+    if (!base || !mine || base.report.id !== reportId) return false;
+    const latest: Draft = { patient: p ?? base.patient, report: r };
+    const report = applyChanges(latest.report, diffChanges(base.report, mine.report, REPORT_EXCLUDE), 'mine').merged;
+    const patient = applyChanges(latest.patient, diffChanges(base.patient, mine.patient, PATIENT_EXCLUDE), 'mine').merged;
+    setOriginal(latest);
+    setDraft({ patient, report });
+    return true;
+  };
+
+  /** 今の画面の編集ロックの対象（レポート|画面）。新規・確定済み・閲覧のみ・入力画面以外は対象外 */
+  const lockTarget =
+    original && draft && !isNew && authorized && can('edit') && EDIT_SCREENS.has(screen) && original.report.status !== '確定'
+      ? `${original.report.id}|${screen}`
+      : '';
+  const lockTargetRef = useRef('');
+  lockTargetRef.current = lockTarget;
+
+  useEffect(() => {
+    if (!lockTarget) {
+      setLock(null);
+      return;
+    }
+    const i = lockTarget.lastIndexOf('|');
+    const reportId = lockTarget.slice(0, i);
+    const scr = lockTarget.slice(i + 1) as ScreenKey;
+    let alive = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let blocked = false;
+    const tick = async () => {
+      try {
+        const r = await adapter.acquireLock(reportId, scr, EDIT_SESSION);
+        if (!alive) return;
+        if (r.ok) {
+          setLock({ key: lockTarget, screen: scr, status: 'held', others: r.others });
+          // 開いた後に他の利用者が保存していれば、最新を取り込む（自分の変更は残す）
+          const base = originalRef.current;
+          if (r.version !== undefined && base && base.report.id === reportId && (base.report.version ?? 0) !== r.version) {
+            if ((await rebaseOnLatest(reportId)) && alive) toast(blocked ? `「${screenLabel(scr)}」を編集できるようになりました（最新の内容を読み込みました）` : '他の利用者が保存した内容を読み込みました');
+          } else if (blocked) toast(`「${screenLabel(scr)}」を編集できるようになりました`);
+          blocked = false;
+          timer = setTimeout(tick, LOCK_RENEW_MS);
+        } else {
+          setLock({ key: lockTarget, screen: scr, status: 'blocked', holder: r.holder, message: r.message, others: [] });
+          if (!blocked) toast(r.message, 'err');
+          blocked = true;
+          timer = setTimeout(tick, LOCK_RETRY_MS);
+        }
+      } catch {
+        // 通信エラー・ログイン切れ：入力はそのまま続け、少し後にやり直す
+        if (alive) timer = setTimeout(tick, LOCK_RETRY_MS);
+      }
+    };
+    void tick();
+    // タブを閉じる・再読込のときもロックを外す（送り切るため keepalive）
+    const onHide = () => void adapter.releaseLock(reportId, scr, EDIT_SESSION, true).catch(() => undefined);
+    window.addEventListener('pagehide', onHide);
+    return () => {
+      alive = false;
+      if (timer) clearTimeout(timer);
+      window.removeEventListener('pagehide', onHide);
+      void adapter.releaseLock(reportId, scr, EDIT_SESSION).catch(() => undefined);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lockTarget, adapter]);
+
+  /** 他の利用者が編集中のため、今の画面は参照のみ */
+  const lockBlocked = !!lock && lock.status === 'blocked' && lock.key === lockTarget;
 
   const isDirty = useMemo(() => !!draft && (isNew || !deepEqual(draft, original)), [draft, original, isNew]);
 
@@ -276,9 +388,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
       toast(`必須項目が未入力です: ${miss.join('、')}`, 'err');
       return;
     }
+    if (isNew) return saveNew();
+    await mergeSave();
+  };
+
+  /** 新規のレポート（サーバーにまだ無い）：文書全体を保存 */
+  const saveNew = async () => {
+    if (!draft) return;
     const t = nowIso();
-    const patientChanged = isNew || !deepEqual(draft.patient, original.patient);
-    const p: Patient = patientChanged ? { ...draft.patient, updatedAt: t } : draft.patient;
+    const p: Patient = { ...draft.patient, updatedAt: t };
     const r: CathReport = {
       ...draft.report,
       patientRef: p.id,
@@ -287,8 +405,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
       history: [...draft.report.history, { at: t, by: user?.displayName || draft.report.header.registrant, action: `保存（${screenLabel(screen)}）` }],
     };
     try {
-      // サーバーの返却値（version・更新日時）で状態を更新する（PostgreSQL 版の楽観ロックに必要）
-      const savedPatient = patientChanged ? await adapter.savePatient(p) : p;
+      // 患者がすでに保存済み（既存の患者で新規作成）なら、変わった項目だけを重ねる
+      const known = !!original?.patient.version || original?.patient.version === 0;
+      let savedPatient = p;
+      if (known && original) {
+        const pc = diffChanges(original.patient, draft.patient, PATIENT_EXCLUDE);
+        if (pc.length) {
+          const pr = await adapter.mergePatient(p.id, { baseVersion: original.patient.version ?? 0, changes: pc, resolve: 'mine' });
+          if (pr.ok) savedPatient = pr.saved;
+        } else savedPatient = original.patient;
+      } else savedPatient = await adapter.savePatient(p);
       const saved = await adapter.saveReport(r);
       loadDraft({ patient: savedPatient, report: saved }, false);
       await refresh();
@@ -296,6 +422,52 @@ export function AppProvider({ children }: { children: ReactNode }) {
     } catch (e) {
       toast(e instanceof AuthError ? 'ログインの有効期限が切れました。ログインしてから、もう一度保存してください（入力内容は残っています）' : `保存に失敗しました: ${(e as Error).message}`, 'err');
     }
+  };
+
+  /**
+   * 既存のレポート：変わった項目だけを最新の内容に重ねて保存する（同時編集のマージ）。
+   * 別の画面を他の人が先に保存していても、その変更は残る。同じ項目を別の値に変えていたら衝突のダイアログ。
+   */
+  const mergeSave = async (resolve?: { report?: Resolve; patient?: Resolve }) => {
+    const d = draftRef.current;
+    let o = originalRef.current;
+    if (!d || !o) return;
+    try {
+      // ① 患者（変えた項目があるときだけ）
+      const pc = diffChanges(o.patient, d.patient, PATIENT_EXCLUDE);
+      let savedPatient = o.patient;
+      let othersP = 0;
+      if (pc.length) {
+        const pr = await adapter.mergePatient(d.patient.id, { baseVersion: o.patient.version ?? 0, changes: pc, resolve: resolve?.patient, screen, sessionId: EDIT_SESSION });
+        if (!pr.ok) return setConflictState({ target: 'patient', items: pr.conflicts, message: pr.message });
+        savedPatient = pr.saved;
+        othersP = pr.mergedWith - pr.baseVersion;
+        // 患者は保存済み：この後レポートが失敗しても、次の保存で患者を二重に送らない
+        o = { ...o, patient: savedPatient };
+        originalRef.current = o;
+        setOriginal(o);
+        setDraft((x) => (x ? { ...x, patient: applyChanges(savedPatient, diffChanges(d.patient, x.patient, PATIENT_EXCLUDE), 'mine').merged } : x));
+      }
+      // ② レポート
+      const rc = diffChanges(o.report, d.report, REPORT_EXCLUDE);
+      const rr = await adapter.mergeReport(d.report.id, {
+        baseVersion: o.report.version ?? 0, changes: rc, resolve: resolve?.report, screen, sessionId: EDIT_SESSION, history: { action: `保存（${screenLabel(screen)}）` },
+      });
+      if (!rr.ok) return setConflictState({ target: 'report', items: rr.conflicts, message: rr.message });
+      loadDraft({ patient: savedPatient, report: rr.saved }, false);
+      await refresh();
+      const others = rr.mergedWith - rr.baseVersion + othersP;
+      toast(others > 0 ? `保存しました（他の利用者の保存 ${others} 回分とマージしました）` : '保存しました');
+    } catch (e) {
+      toast(e instanceof AuthError ? 'ログインの有効期限が切れました。ログインしてから、もう一度保存してください（入力内容は残っています）' : `保存に失敗しました: ${(e as Error).message}`, 'err');
+    }
+  };
+
+  const resolveConflict = (choice: Resolve | null) => {
+    const c = conflictState;
+    setConflictState(null);
+    if (!c || !choice) return;
+    void mergeSave(c.target === 'patient' ? { patient: choice } : { report: choice });
   };
 
   const confirm = (c: Confirm) => setConfirmState(c);
@@ -432,7 +604,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
             original,
             highlight,
             // 確定済みレポートは全項目ロック（ステータス・照合・登録者のみ変更可）。閲覧のみの利用者は全項目ロック
-            readOnly: draft.report.status === '確定' || !can('edit'),
+            readOnly: draft.report.status === '確定' || !can('edit') || lockBlocked,
             screen,
             goto: (s) => goto(s),
             set: (path, v) => {
@@ -450,7 +622,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
               }),
           }
         : null,
-    [draft, original, highlight, screen, isNew, can],
+    [draft, original, highlight, screen, isNew, can, lockBlocked],
   );
 
   const login = async (username: string, password: string) => {
@@ -472,6 +644,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const logout = () =>
     guard(async () => {
+      // ログアウトの前に編集ロックを外す（トークンを消した後では外せない）
+      const lt = lockTargetRef.current;
+      if (lt) await adapter.releaseLock(lt.slice(0, lt.lastIndexOf('|')), lt.slice(lt.lastIndexOf('|') + 1), EDIT_SESSION).catch(() => undefined);
       if (adapter instanceof RemoteStorageAdapter) await adapter.logout().catch(() => undefined);
       else if (adapter instanceof LocalStorageAdapter && user) adapter.record('LOGOUT', 'user', user.username);
       clearSession(settings.remoteUrl);
@@ -500,6 +675,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     confirmState,
     closeConfirm: () => setConfirmState(null),
     toastState,
+    lock,
+    conflictState,
+    resolveConflict,
     user,
     authRequired,
     login,

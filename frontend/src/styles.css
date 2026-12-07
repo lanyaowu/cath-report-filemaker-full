@@ -705,3 +705,14 @@ html[lang='zh-CN'] body, html[lang='zh-CN'] .inp, html[lang='zh-CN'] button, htm
 /* 意味の色のボタンは上の .btn の配色より優先（未保存＝赤・削除＝赤系） */
 .btn-danger, .btn-danger:hover:not(:disabled) { background: linear-gradient(#fdeceb, #f3c6c3); border-color: #c97b76; color: #8e1f17; }
 .btn-dirty, .btn-dirty:hover:not(:disabled) { background: linear-gradient(#f05a4f, var(--dirty)); border-color: #9e1d14; color: #fff; }
+
+/* ---------- 同時編集（編集ロック・マージ） ---------- */
+.coedit-banner { background: #e8f2fb; border: 1px solid #8fb3d6; color: #1d4466; padding: 3px 10px; margin-bottom: 6px; font-size: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.coedit-banner .coedit-who { background: #fff; border: 1px solid #a9c4dc; border-radius: 10px; padding: 0 8px; font-weight: 600; }
+.nav-editing { margin-left: 4px; font-size: 11px; }
+.conflict-table { width: 100%; margin-top: 6px; }
+.conflict-table th, .conflict-table td { border: 1px solid var(--line); padding: 3px 6px; vertical-align: top; }
+.conflict-table .cf-theirs { background: #fff4e5; }
+.conflict-table .cf-mine { background: #e8f5e9; font-weight: 600; }
+.coedit-banner .coedit-scr { margin-left: 4px; font-weight: 400; color: #3b6489; }
+.coedit-banner .coedit-scr::before { content: '('; } .coedit-banner .coedit-scr::after { content: ')'; }

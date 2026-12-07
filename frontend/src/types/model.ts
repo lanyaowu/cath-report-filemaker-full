@@ -54,6 +54,8 @@ export interface Patient {
   admissions: Admission[]; // 病歴総括
   createdAt: string;
   updatedAt: string;
+  /** サーバーが付ける版（保存のたびに 1 増える。同時編集の照合・マージに使う。保存前は無い） */
+  version?: number;
 }
 
 // ============ カテ記録 ============
@@ -347,6 +349,8 @@ export interface CathReport {
   history: ReportHistory[];
   createdAt: string;
   updatedAt: string;
+  /** サーバーが付ける版（保存のたびに 1 増える。同時編集の照合・マージに使う。保存前は無い） */
+  version?: number;
 }
 
 export type SectionKey = 'cathRecord' | 'cagLvg' | 'pci' | 'pressureIvus' | 'pcps' | 'conference' | 'mace' | 'images' | 'restudy';

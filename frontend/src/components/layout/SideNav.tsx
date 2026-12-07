@@ -22,10 +22,13 @@ export function SideNav() {
         const active = app.screen === s.key;
         const hasData = d && (s.key === 'patient' ? !!d.patient.name : s.section ? hasAnyValue(d.report[s.section]) : false);
         const disabled = s.needsRecord && !d;
+        // 同時編集：この画面を他の利用者が編集中
+        const editing = app.lock ? (app.lock.status === 'blocked' && app.lock.screen === s.key ? app.lock.holder : app.lock.others.find((o) => o.screen === s.key)) : undefined;
         return (
           <div key={s.key} className={`nav-item ${active ? 'active' : ''} ${hasData ? 'has-data' : ''} ${disabled ? 'disabled' : ''}`}>
-            <button type="button" disabled={disabled} onClick={() => app.goto(s.key)}>
+            <button type="button" disabled={disabled} onClick={() => app.goto(s.key)} title={editing ? `${editing.displayName} さんが編集中` : undefined}>
               {s.label}
+              {editing && <span className="nav-editing">🔒</span>}
             </button>
             {active && s.section && d && (
               <button type="button" className="trash" title="この画面の入力内容をクリア" onClick={() => app.clearSection(s.section!)}>

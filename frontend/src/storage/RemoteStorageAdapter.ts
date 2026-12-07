@@ -1,5 +1,6 @@
 import type { CathReport, Masters, Patient } from '../types/model';
-import type { StorageAdapter } from './StorageAdapter';
+import type { EditLockInfo, LockResult, MergeRequest, MergeResult, StorageAdapter } from './StorageAdapter';
+import type { Conflict } from '../utils/merge';
 import type { OptionCategory } from '../model/optionMaster';
 import { DEFAULT_MASTERS, normalizePatient, normalizeReport } from '../model/defaults';
 
@@ -45,16 +46,40 @@ export class RemoteStorageAdapter implements StorageAdapter {
     this.auth = auth;
   }
 
-  private async req<T>(method: string, path: string, body?: unknown): Promise<T> {
+  private send(method: string, path: string, body?: unknown, keepalive = false): Promise<Response> {
     const headers: Record<string, string> = {};
     if (body !== undefined) headers['Content-Type'] = 'application/json';
     const token = this.auth.token();
     if (token) headers.Authorization = `Bearer ${token}`;
-    const res = await fetch(`${this.baseUrl.replace(/\/$/, '')}${path}`, {
+    return fetch(`${this.baseUrl.replace(/\/$/, '')}${path}`, {
       method,
       headers,
       body: body !== undefined ? JSON.stringify(body) : undefined,
+      keepalive,
     });
+  }
+
+  /** 409 の本文（衝突した項目・編集中の人）を読むための呼び出し。409 は例外にせず本文を返す */
+  private async withConflict<T, C>(method: string, path: string, body?: unknown): Promise<{ ok: true; data: T } | { ok: false; data: C & { error: string } }> {
+    const res = await this.send(method, path, body);
+    if (res.status === 409) {
+      const text = await res.text().catch(() => '');
+      let data: C & { error: string };
+      try {
+        data = JSON.parse(text);
+      } catch {
+        data = { error: text || 'conflict' } as C & { error: string };
+      }
+      return { ok: false, data };
+    }
+    return { ok: true, data: await this.handle<T>(res, path) };
+  }
+
+  private async req<T>(method: string, path: string, body?: unknown): Promise<T> {
+    return this.handle<T>(await this.send(method, path, body), path);
+  }
+
+  private async handle<T>(res: Response, path: string): Promise<T> {
     if (res.status === 401 && path !== '/auth/login') {
       // ログインが必要（未ログイン・期限切れ）。画面にログインダイアログを出してもらう
       this.auth.onUnauthorized();
@@ -130,6 +155,34 @@ export class RemoteStorageAdapter implements StorageAdapter {
   }
   async reportHistory(reportId: string) {
     return (await this.req<AuditEntry[]>('GET', `/reports/${encodeURIComponent(reportId)}/history`)) ?? [];
+  }
+  // ---------------------------------------------------------------- 同時編集
+  async acquireLock(reportId: string, screen: string, sessionId: string): Promise<LockResult> {
+    const r = await this.withConflict<{ version?: number; others?: EditLockInfo[]; ttlSec?: number } | null, { holder: EditLockInfo }>(
+      'PUT', `/reports/${encodeURIComponent(reportId)}/locks/${encodeURIComponent(screen)}`, { sessionId });
+    if (!r.ok) return { ok: false, holder: r.data.holder, message: r.data.error };
+    // 404（ロックに未対応のサーバー・削除済み）はロックなしで編集を続ける
+    return { ok: true, version: r.data?.version, others: r.data?.others ?? [], ttlSec: r.data?.ttlSec };
+  }
+  async releaseLock(reportId: string, screen: string, sessionId: string, keepalive = false) {
+    await this.send('DELETE', `/reports/${encodeURIComponent(reportId)}/locks/${encodeURIComponent(screen)}?sessionId=${encodeURIComponent(sessionId)}`, undefined, keepalive);
+  }
+  private async merge<T>(path: string, req: MergeRequest, norm: (x: T) => T): Promise<MergeResult<T>> {
+    const r = await this.withConflict<(T & { merge?: { baseVersion: number; mergedWith: number } }) | null, { conflicts?: Conflict[]; version?: number }>('PATCH', path, req);
+    if (!r.ok) {
+      // 衝突（conflicts あり）は選んでもらう。それ以外の 409（確定済み・削除済み・編集中）はメッセージを表示
+      if (!r.data.conflicts?.length) throw new Error(r.data.error);
+      return { ok: false, conflicts: r.data.conflicts, version: Number(r.data.version ?? 0), message: r.data.error };
+    }
+    if (!r.data) throw new Error('この記録は他の利用者が削除しました。一覧から開き直してください');
+    const { merge, ...saved } = r.data;
+    return { ok: true, saved: norm(saved as T), baseVersion: merge?.baseVersion ?? req.baseVersion, mergedWith: merge?.mergedWith ?? req.baseVersion };
+  }
+  mergeReport(id: string, req: MergeRequest) {
+    return this.merge<CathReport>(`/reports/${encodeURIComponent(id)}`, req, normalizeReport);
+  }
+  mergePatient(id: string, req: MergeRequest) {
+    return this.merge<Patient>(`/patients/${encodeURIComponent(id)}`, req, normalizePatient);
   }
   // ---------------------------------------------------------------- 認証
   async login(username: string, password: string): Promise<LoginResult> {
