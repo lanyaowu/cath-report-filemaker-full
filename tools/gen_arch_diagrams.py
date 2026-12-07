@@ -124,7 +124,7 @@ DFD = 'digraph G {\n' + HEAD + f'''  rankdir=LR; ranksep=0.8;
   p3 -> p4 [label="入力値"];
   p4 -> p3 [label="算出値(BSA・EF・D2B\\nHBR・CREDO・IVUS)\\n参照値・コピー値"];
   p3 -> p5 [label="draft"];
-  p5 -> u1 [label="保存ボタン赤\\n放棄/キャンセル確認\\n変更項目の黄色表示"];
+  p5 -> u1 [label="保存ボタン赤\\n取消/キャンセル確認\\n変更項目の黄色表示"];
   u1 -> p6 [label="保存(Ctrl+S)"];
   p5 -> p6 [label="変更あり"];
   p6 -> d1 [label="患者(変更時)"];
@@ -222,8 +222,8 @@ SEQ = '''sequenceDiagram
     U->>V: 別画面へ移動
     V->>S: guard(goto)
     alt 変更あり
-        S-->>U: 「変更が有ります。修正を放棄しますか？」
-        U->>S: 放棄 → draft を original に戻して遷移
+        S-->>U: 「変更が有ります。修正を取消しますか？」
+        U->>S: 取消 → draft を original に戻して遷移
         U->>S: キャンセル → 遷移せず変更項目を黄色表示
     end
     Note over U,M: 【保存】

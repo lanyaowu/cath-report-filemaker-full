@@ -26,21 +26,24 @@ export function CathRecordScreen() {
             <Scope path="exam">
               <ExamInfoPanel />
             </Scope>
-            <div className="cols">
-              <Scope path="doctors">
-                <DoctorsPanel />
-              </Scope>
-              <Scope path="hemo">
-                <HemodynamicsPanel />
-              </Scope>
-            </div>
-            <div className="cols">
-              <Scope path="prognosis">
-                <PrognosisPanel />
-              </Scope>
-              <Scope path="other">
-                <OtherPanel />
-              </Scope>
+            {/* 左：主治医・術者・紹介医 → 転帰および予後など ／ 右：Hemodynamics → その他（高さを詰め、合併症を上へ） */}
+            <div className="cols cath-mid">
+              <div className="cath-stack">
+                <Scope path="doctors">
+                  <DoctorsPanel />
+                </Scope>
+                <Scope path="prognosis">
+                  <PrognosisPanel />
+                </Scope>
+              </div>
+              <div className="cath-stack">
+                <Scope path="hemo">
+                  <HemodynamicsPanel />
+                </Scope>
+                <Scope path="other">
+                  <OtherPanel />
+                </Scope>
+              </div>
             </div>
             <Scope path="complications">
               <ComplicationsPanel />

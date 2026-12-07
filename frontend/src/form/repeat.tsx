@@ -25,8 +25,8 @@ function useLinked(linked: Linked[]) {
  *   最後の 1 行は取り除かず、入力をクリアする（入力欄が無くならないように）。
  */
 export function AddRowBtn<T>({
-  path, max, create, label = '追加', disabled, title, linked = [],
-}: { path: string; max: number; create: () => T; label?: string; disabled?: boolean; title?: string; linked?: Linked[] }) {
+  path, max, create, label = '追加', disabled, title, linked = [], onAdded,
+}: { path: string; max: number; create: () => T; label?: string; disabled?: boolean; title?: string; linked?: Linked[]; onAdded?: (index: number) => void }) {
   const f = useField<T[]>(path);
   const form = useForm();
   const others = useLinked(linked);
@@ -39,11 +39,11 @@ export function AddRowBtn<T>({
       className="rep-add"
       disabled={off}
       title={full ? `最大 ${max} 件まで入力できます` : title ?? `${label}（最大 ${max} 件）`}
-      onClick={() =>
-        linked.length
-          ? form.setMany([[f.full, [...list, create()]], ...others(list.length, (arr, l) => [...arr.slice(0, list.length), l.create()])])
-          : f.set([...list, create()])
-      }
+      onClick={() => {
+        if (linked.length) form.setMany([[f.full, [...list, create()]], ...others(list.length, (arr, l) => [...arr.slice(0, list.length), l.create()])]);
+        else f.set([...list, create()]);
+        onAdded?.(list.length);
+      }}
     >
       ＋ {label}
       <span className="rep-count">{list.length}/{max}</span>

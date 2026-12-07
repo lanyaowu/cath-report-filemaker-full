@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>共有データの概念図</title>
+<style>
+@page { size: A3 landscape; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; font-family: "Noto Sans CJK JP", sans-serif; color: #22343c; }
+.page { width: 420mm; height: 297mm; padding: 11mm 13mm 8mm; display: flex; flex-direction: column; }
+.hd { display: flex; align-items: flex-end; justify-content: space-between; border-bottom: 2.5px solid #1f3b57; padding-bottom: 2.5mm; margin-bottom: 4mm; }
+.hd h1 { margin: 0; font-size: 22pt; color: #1f3b57; letter-spacing: .04em; }
+.hd .sub { font-size: 10.5pt; color: #4a5d66; margin-top: 1mm; }
+.hd .meta { text-align: right; font-size: 9pt; color: #5c6e76; line-height: 1.5; }
+.main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 112mm; gap: 5mm; }
+.leftcol { display: grid; grid-template-rows: 1.2fr 1fr; gap: 4mm; min-height: 0; }
+
+/* ハブ */
+.hub { border: 1.3px solid #c5d1d6; border-radius: 3mm; padding: 3mm; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto 1fr auto; gap: 2.5mm; background: #fbfcfd; position: relative; }
+.hub .ttl { position: absolute; top: -3.4mm; left: 6mm; background: #fff; padding: 0 2mm; font-size: 11pt; font-weight: 700; color: #1f3b57; }
+.scr { border: 1.3px solid #5b8cc0; border-radius: 2mm; background: #fff; padding: 1.6mm 2.2mm; font-size: 8pt; line-height: 1.42; }
+.scr h4 { margin: 0 0 .8mm; font-size: 10pt; color: #1f3b57; display: flex; justify-content: space-between; align-items: baseline; }
+.scr h4 small { font-size: 7.5pt; color: #6b7f88; font-weight: 400; }
+.scr .r { display: flex; gap: 1.2mm; align-items: baseline; margin: .3mm 0; }
+.tag { display: inline-block; flex: none; font-size: 7pt; font-weight: 700; color: #fff; border-radius: .8mm; padding: 0 1.1mm; line-height: 1.55; }
+.t1 { background: #607d8b; } .t2 { background: #2f6db0; } .t2r { background: #8fb3da; } .t3 { background: #c9772e; }
+.t4 { background: #2e8b57; } .t5 { background: #b0392b; } .t6 { background: #7b5ea7; }
+.core { grid-column: 2 / span 2; grid-row: 2; border: 2.5px solid #c9772e; border-radius: 3mm; background: #fffaf3; padding: 3mm 4mm; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.core .big { font-size: 15pt; font-weight: 700; color: #8a4f15; }
+.core .formula { font-size: 11pt; margin: 1.5mm 0; }
+.core .formula b { color: #2f6db0; } .core .formula i { font-style: normal; color: #8a4f15; font-weight: 700; }
+.core p { margin: .6mm 0; font-size: 8.6pt; line-height: 1.45; color: #4a3a2a; }
+.core .ar { font-size: 8.5pt; color: #5d7b86; margin-top: 1.5mm; }
+.side-l { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; gap: 2.5mm; }
+.side-r { grid-column: 4; grid-row: 2; display: flex; flex-direction: column; gap: 2.5mm; }
+
+/* 下段 */
+.lower { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4mm; min-height: 0; }
+.panel { border: 1.3px solid #c5d1d6; border-radius: 2.5mm; padding: 2.5mm 3mm; background: #fff; min-height: 0; overflow: hidden; }
+.panel h3 { margin: 0 0 1.5mm; font-size: 11pt; color: #1f3b57; display: flex; align-items: center; gap: 2mm; }
+table.t { border-collapse: collapse; width: 100%; font-size: 8pt; }
+table.t th, table.t td { border: 1px solid #d5dde0; padding: .55mm 1.5mm; text-align: left; vertical-align: top; line-height: 1.35; }
+table.t th { background: #eef3f5; font-size: 8pt; }
+table.t td.o { color: #2f6db0; font-weight: 700; white-space: nowrap; }
+table.t td.c { white-space: nowrap; }
+table.t tr.sep td { background: #f6f3ee; font-weight: 700; color: #8a4f15; }
+
+/* 右列 */
+.rcol { display: flex; flex-direction: column; gap: 3.5mm; min-height: 0; }
+.kind { border: 1.3px solid #c5d1d6; border-radius: 2.5mm; padding: 2.2mm 3mm; background: #fff; }
+.kind h3 { margin: 0 0 1mm; font-size: 10.5pt; color: #1f3b57; display: flex; align-items: center; gap: 2mm; }
+.kind p, .kind li { margin: 0; font-size: 8.4pt; line-height: 1.48; }
+.kind ul { margin: .5mm 0 0; padding-left: 4.5mm; }
+.kind .when { font-size: 8pt; color: #5c6e76; margin-top: .6mm; }
+.num { display: inline-flex; width: 5.2mm; height: 5.2mm; border-radius: 50%; color: #fff; font-size: 8.5pt; align-items: center; justify-content: center; flex: none; }
+.ft { margin-top: 2.5mm; font-size: 8pt; color: #7a8a91; display: flex; justify-content: space-between; }
+</style></head><body>
+<div class="page">
+  <div class="hd"><div><h1>共有データの概念図</h1><div class="sub">12 の画面が 1 つの編集データを共有するしくみ ― 共通表示・主画面と参照・計算・複写/取込・病変・アプリ全体の共有</div></div>
+    <div class="meta">心カテーテルレポートシステム（cate-report）<br>SD-01　作成日 2026-12-01<br>ソース：model/ownership.ts・form/FormContext・state/AppContext・各画面</div></div>
+
+  <div class="main">
+    <div class="leftcol">
+      <!-- ハブ -->
+      <div class="hub"><div class="ttl">画面と共有データ（中央の 1 つのデータを全画面で読み書き）</div>
+        <!-- 上段 4 画面 -->
+        <div class="scr"><h4>患者情報入力 <small>patient</small></h4>
+          <div class="r"><i class="tag t2">主</i>患者属性・感染症・既往歴</div>
+          <div class="r"><i class="tag t2">主</i>施行日・Cine No・PCI No（共同）</div></div>
+        <div class="scr"><h4>カテ記録 <small>cathRecord</small></h4>
+          <div class="r"><i class="tag t2">主</i>患者属性・施行日・Cine/PCI No（共同）</div>
+          <div class="r"><i class="tag t2">主</i>透視時間・造影剤・危険因子・Hb・Cr・HBs/HCV・身長体重・血行動態・予後</div>
+          <div class="r"><i class="tag t4">複写</i>前回からコピー（採血・危険因子・身体）</div></div>
+        <div class="scr"><h4>CAG/LVG <small>cagLvg</small></h4>
+          <div class="r"><i class="tag t2">主</i>Syntax・Euro・Japan、LVG 値</div>
+          <div class="r"><i class="tag t3">計算</i>LVG：カテ記録の BSA・HR を使う</div>
+          <div class="r"><i class="tag t4">複写</i>アプローチ反映・過去の CAG 所見/Comment・所見から算出</div></div>
+        <div class="scr"><h4>PCI <small>pci</small></h4>
+          <div class="r"><i class="tag t2">主</i>PCI No（共同）</div>
+          <div class="r"><i class="tag t2r">参照</i>J-PCI：透視時間・造影剤・危険因子・Hb・Cr／基本：Syntax 等</div>
+          <div class="r"><i class="tag t4">複写</i>QCA 取得 ← Pressure/IVUS</div>
+          <div class="r"><i class="tag t5">病変</i>lesions[i] を全タブで共有</div></div>
+
+        <!-- 中段：左 2・中央・右 2 -->
+        <div class="side-l">
+          <div class="scr"><h4>一覧 <small>list</small></h4>
+            <div class="r"><i class="tag t6">全体</i>全レポート・患者を検索・絞込（状態・未照合）</div></div>
+          <div class="scr"><h4>集計 <small>stats</small></h4>
+            <div class="r"><i class="tag t6">全体</i>一覧の絞込結果を集計（PCI 件数・確定・照合済・成功率）</div></div>
+        </div>
+        <div class="core">
+          <div class="big">編集中のデータ（draft）</div>
+          <div class="formula"><b>患者</b>（Patient） ＋ <i>カテレポート</i>（CathReport・9 セクション）</div>
+          <p>画面ごとにデータを持たず、<b>全画面が同じ draft を「パス」で読み書き</b>する<br>（例 report.cathRecord.exam.fluoroTime をカテ記録と J-PCI が同じ欄として表示）。</p>
+          <p>保存済み（original）と比べて変更を判定し、<b>保存で患者 → レポートの順にまとめて保存</b>。</p>
+          <p>画面を移っても draft は残る（未保存なら確認：取消／キャンセル）。</p>
+          <div class="ar">⇅ 各画面は表示と入力の窓。主画面以外では共有項目を参照表示（編集不可）</div>
+        </div>
+        <div class="side-r">
+          <div class="scr"><h4>画像 <small>images</small></h4>
+            <div class="r"><i class="tag t4">複写</i>撮影日の初期値 ← 施行日</div>
+            <div class="r"><i class="tag t5">病変</i>対象病変の候補 ← PCI の target</div></div>
+          <div class="scr"><h4>PCPS <small>pcps</small></h4>
+            <div class="r"><i class="tag t1">共通</i>ヘッダの患者属性・施行日のみ</div></div>
+        </div>
+
+        <!-- 下段 4 画面 -->
+        <div class="scr"><h4>Pressure/IVUS <small>pressureIvus</small></h4>
+          <div class="r"><i class="tag t5">病変</i>pressure[N] と IVUS[N] は同じ病変（数・病変名を共有）</div>
+          <div class="r"><i class="tag t4">提供</i>QCA 値 → PCI（病変名の一致）</div></div>
+        <div class="scr"><h4>カンファレンス <small>conference</small></h4>
+          <div class="r"><i class="tag t2r">参照</i>感染症・既往歴・危険因子・HBs/HCV・血行動態・予後・LVG 値</div>
+          <div class="r"><i class="tag t3">計算</i>BSA・BMI（カテ記録の身長体重）</div>
+          <div class="r"><i class="tag t4">複写</i>CAG コメントをコピー</div></div>
+        <div class="scr"><h4>MACE <small>mace</small></h4>
+          <div class="r"><i class="tag t4">複写</i>「施行日を反映」→ PCI を行った日付</div></div>
+        <div class="scr"><h4>Restudy <small>restudy</small></h4>
+          <div class="r"><i class="tag t4">取込</i>前回 PCI 病変を取込（target・術後 %・間隔）</div>
+          <div class="r"><i class="tag t5">病変</i>前回レポートの lesions</div></div>
+      </div>
+
+      <!-- 下段の表 -->
+      <div class="lower">
+        <div class="panel"><h3><span class="num" style="background:#2f6db0">②</span>共有項目：主画面で編集し、他の画面は参照（OWNERSHIP）</h3>
+          <table class="t"><tr><th>項目</th><th>主画面（編集）</th><th>参照する画面</th></tr>
+            <tr><td>患者属性（ID・氏名・フリガナ・性別・生年月日）</td><td class="o">患者情報入力・カテ記録</td><td>全画面のヘッダ</td></tr>
+            <tr><td>感染症・既往歴</td><td class="o">患者情報入力</td><td>カンファレンス</td></tr>
+            <tr><td>施行日・Cine No ／ PCI No</td><td class="o">カテ記録・患者情報入力（＋PCI）</td><td>全画面のヘッダ</td></tr>
+            <tr><td>透視時間・造影剤・Hb・Cr</td><td class="o">カテ記録</td><td>PCI（J-PCI）</td></tr>
+            <tr><td>危険因子</td><td class="o">カテ記録</td><td>PCI（J-PCI）・カンファレンス</td></tr>
+            <tr><td>HBs・HCV／身長体重・血行動態・予後</td><td class="o">カテ記録</td><td>カンファレンス</td></tr>
+            <tr><td>Syntax・Euro・Japan スコア</td><td class="o">CAG/LVG</td><td>PCI（基本）</td></tr>
+            <tr><td>LVG 値（EDV・ESV・EF ほか）</td><td class="o">CAG/LVG</td><td>カンファレンス</td></tr></table>
+          <div style="font-size:7.8pt;color:#5c6e76;margin-top:1mm">参照の欄は薄い青・点線の枠で表示し、ツールチップと「〇〇で編集 →」のリンクで主画面へ案内する。データは 1 か所なので、直せばすべての画面に反映。</div></div>
+
+        <div class="panel"><h3><span class="num" style="background:#2e8b57">④</span>複写・取込：その時の値を写す（以後は別のデータ）</h3>
+          <table class="t"><tr><th>操作（画面）</th><th>写す元</th><th>写す先</th></tr>
+            <tr class="sep"><td colspan="3">同じレポートの中</td></tr>
+            <tr><td class="c">新規作成（自動）</td><td>患者：主治医・紹介病院・紹介医</td><td>カテ記録：医師</td></tr>
+            <tr><td class="c">画像の追加（自動）</td><td>施行日</td><td>撮影日の初期値</td></tr>
+            <tr><td class="c">アプローチ反映（CAG/LVG）</td><td>カテ記録：アプローチ・シース</td><td>CAG/LVG：approach</td></tr>
+            <tr><td class="c">QCA 取得（PCI）</td><td>Pressure/IVUS：QCA（病変名が一致）</td><td>PCI：病変の術前/術後</td></tr>
+            <tr><td class="c">CAG コメント（カンファ）</td><td>CAG/LVG：コメント</td><td>カンファレンス：コメント</td></tr>
+            <tr><td class="c">施行日を反映（MACE）</td><td>施行日</td><td>PCI を行った日付</td></tr>
+            <tr class="sep"><td colspan="3">同じ患者の過去のレポートから</td></tr>
+            <tr><td class="c">前回からコピー（カテ記録）</td><td>前回：採血・危険因子・身体</td><td>カテ記録（置換）</td></tr>
+            <tr><td class="c">過去の CAG 所見/Comment</td><td>選んだ過去：所見・側副血行・グラフト</td><td>CAG/LVG（置換）</td></tr>
+            <tr><td class="c">前回 PCI 病変を取込</td><td>前回 PCI：病変・術後 %</td><td>Restudy：病変・間隔</td></tr></table></div>
+      </div>
+    </div>
+
+    <!-- 右列：共有のしかた -->
+    <div class="rcol">
+      <div class="kind"><h3>共有のしかた 6 種類</h3>
+        <p>タグの色は左の図と同じ。データの<b>持ち主が 1 つか、写したら別か</b>で区別する。</p></div>
+      <div class="kind"><h3><span class="num" style="background:#607d8b">①</span>共通表示（全画面）</h3>
+        <ul><li>ヘッダ：患者 ID・氏名・フリガナ・性別・生年月日・年齢（計算）</li>
+          <li>施行日・Cine No・PCI No、同じ患者のカテ履歴（クリックで移動）</li>
+          <li>サイドメニュー：状態（入力中/確定）・照合・登録履歴</li></ul></div>
+      <div class="kind"><h3><span class="num" style="background:#2f6db0">②</span>共有項目（主画面と参照）</h3>
+        <p>同じデータを複数の画面に表示。編集できるのは<b>主画面</b>だけ（<span class="tag t2">主</span>）、他は<b>参照</b>（<span class="tag t2r">参照</span>）。定義は 24 件（パス単位）。</p>
+        <p class="when">しくみ：ownership.ts の OWNERSHIP（パスの前方一致）と FormContext の絶対パス（/report…）</p></div>
+      <div class="kind"><h3><span class="num" style="background:#c9772e">③</span>計算（保存しない）</h3>
+        <ul><li>年齢 ← 生年月日・施行日</li><li>BSA・BMI ← 身長・体重（カテ記録・カンファ・LVG 計算）</li>
+          <li>手技時間 ← 開始・終了時刻、LVG 指標 ← EDV・ESV・BSA・HR</li><li>HBR・CREDO などの臨床の判定（clinical）</li></ul>
+        <p class="when">元の値を直せば、表示している全画面で再計算</p></div>
+      <div class="kind"><h3><span class="num" style="background:#2e8b57">④</span>複写・取込</h3>
+        <p>ボタンや作成時にその時の値を写す。<b>元を直しても写した先は変わらない</b>。過去レポートからの複写は同じ患者に限る。</p></div>
+      <div class="kind"><h3><span class="num" style="background:#b0392b">⑤</span>病変の共有（共通の ID は無い）</h3>
+        <ul><li><b>同一</b>：pci.lesions[i] を PCI の全タブ（基本〜検索用）で表示</li>
+          <li><b>同じ番号</b>：pressure[N] と IVUS lesions[N] は対（追加・削除も一緒）</li>
+          <li><b>名前の一致</b>：target と Pressure の病変名（QCA 取得）、画像の対象病変</li>
+          <li><b>複写</b>：Restudy は前回 PCI の病変を写す</li></ul>
+        <p class="when">注意：病変名を変えると QCA 取得・画像との一致が切れる</p></div>
+      <div class="kind"><h3><span class="num" style="background:#7b5ea7">⑥</span>アプリ全体で共有（レポートを越えて）</h3>
+        <ul><li>レポート・患者の一覧：一覧・集計・カテ履歴・過去からの複写</li>
+          <li>マスタ・選択値マスタ：全画面の選択肢（OptionsContext）</li>
+          <li>ログイン利用者・権限：ボタン・読み取り専用の制御</li>
+          <li>表示言語（ja・en・zh-CN）、保存先の設定（config.js）</li></ul></div>
+    </div>
+  </div>
+  <div class="ft"><span>ソースコードにもとづいて作成。共有項目は frontend/src/model/ownership.ts、複写・取込は各画面のボタン（LabsPanel・CatheterPanel・PastCopy・LesionTabs・ConferenceScreen・MaceScreen・RestudyScreen・ImagesScreen）。</span><span>A3 横</span></div>
+</div></body></html>

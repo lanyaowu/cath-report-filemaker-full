@@ -16,20 +16,27 @@ export interface GridRow {
   section?: boolean;
   render?: (i: number) => ReactNode;
   tone?: 'green' | 'blue';
+  /** 行に付ける追加のクラス */
+  className?: string;
 }
 
 /**
  * PCI の病変単位グリッド（Target 列。数は可変で最大 5 列）。scope: report.pci
  * 各タブで Target は共通（lesions[i].target）。どのタブからでも病変を追加・削除できる。
  */
-export function LesionGrid({ rows, labelWidth = 190, withSub = false }: { rows: GridRow[]; labelWidth?: number; withSub?: boolean }) {
+export function LesionGrid({ rows, labelWidth = 190, withSub = false, fitWidth }: {
+  rows: GridRow[]; labelWidth?: number; withSub?: boolean;
+  /** 指定すると、病変の列をこの幅（px）にし、表の幅を病変の数に合わせる（空の列を作らない） */
+  fitWidth?: number;
+}) {
   const LESIONS = useLesions();
-  const empty = range(LIST_MAX.lesions - LESIONS.length);
+  const empty = fitWidth ? [] : range(LIST_MAX.lesions - LESIONS.length);
   let n = 0;
   return (
-    <table className="lesion-grid">
+    <table className="lesion-grid" style={fitWidth ? { width: labelWidth + LESIONS.length * fitWidth } : undefined}>
       <colgroup>
         <col style={{ width: labelWidth }} />
+        {fitWidth && LESIONS.map((i) => <col key={i} style={{ width: fitWidth }} />)}
       </colgroup>
       <thead>
         <tr>
@@ -67,7 +74,7 @@ export function LesionGrid({ rows, labelWidth = 190, withSub = false }: { rows: 
           }
           const tone = r.tone ?? (n++ % 2 === 0 ? 'green' : 'blue');
           return (
-            <tr key={ri} className={`lg-${tone}`}>
+            <tr key={ri} className={`lg-${tone}${r.className ? ` ${r.className}` : ''}`}>
               <th>{r.label}</th>
               {LESIONS.map((i) => (
                 <td key={i}>

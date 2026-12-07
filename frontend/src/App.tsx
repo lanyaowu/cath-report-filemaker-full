@@ -80,7 +80,7 @@ function Main() {
           footer={
             <>
               <Btn kind="danger" onClick={() => app.resolvePending(true)}>
-                放棄
+                取消
               </Btn>
               <Btn kind="primary" onClick={() => app.resolvePending(false)}>
                 キャンセル
@@ -88,7 +88,7 @@ function Main() {
             </>
           }
         >
-          <p>変更が有ります。修正を放棄して画面を移動しますか？</p>
+          <p>変更が有ります。修正を取消して画面を移動しますか？</p>
           <p className="muted">「キャンセル」を押すと画面に留まり、変更した項目を黄色で表示します。</p>
         </Modal>
       )}

@@ -1,25 +1,30 @@
 /* =========================================================
    心カテーテルレポート — 医療システムUI
-   右寄せラベル＋コンパクト高密度グリッド＋淡いグリーン/グレー基調
+   右寄せラベル＋コンパクト高密度グリッド＋臨床システム風の紺・青・白の配色（末尾の「配色」で上書き）
    ========================================================= */
 :root {
-  --bg: #eef2ef;
-  --panel: #f6f7f5;
-  --line: #b8c4c0;
-  --line-d: #8a9894;
-  --text: #1f2a2e;
-  --muted: #6b7a7e;
-  --nav: #8fa3ad;
-  --nav-d: #3f5560;
+  /* 臨床システム（電子カルテ）風の配色：紺のバー・白い作業面・青の見出し・淡い青灰の背景 */
+  --bg: #e8edf3;
+  --panel: #ffffff;
+  --line: #c3ccd7;
+  --line-d: #8d9bab;
+  --text: #1b2633;
+  --muted: #66727f;
+  --nav: #1f3b57;
+  --nav-d: #2f6fb0;
   --nav-text: #ffffff;
-  --green-1: #e3f2e5;
-  --green-2: #cfe6d3;
-  --green-btn: #cfe3cf;
-  --beige-btn: #efecd6;
-  --blue-1: #eef5fb;
-  --tan: #c9bf9f;
-  --teal: #6d9e9c;
-  --slate: #a9b8bf;
+  --accent: #2f6fb0;
+  --accent-d: #1f4a73;
+  --head-1: #e7eef6;
+  --head-2: #d4e0ec;
+  --green-1: #f3f7fb;
+  --green-2: #dbe7f3;
+  --green-btn: #e4ebf3;
+  --beige-btn: #e4ebf3;
+  --blue-1: #e5eef8;
+  --tan: #c3d7ec;
+  --teal: #c6dee1;
+  --slate: #d4e0ec;
   --sig: #ffd6f2;
   --abn: #ffc9cf;
   --req: #ffb3d1;
@@ -236,11 +241,15 @@ th.vt { writing-mode: vertical-rl; transform: rotate(180deg); padding: 4px 1px; 
 /* ---------- カテ記録 ---------- */
 .cath-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(560px, 1fr)); gap: 6px; align-items: start; }
 .cath-left, .cath-right { min-width: 0; }
+.cath-mid { align-items: flex-start; }
+.cath-stack { display: flex; flex-direction: column; }
+.doc-row { display: flex; gap: 2px; flex-wrap: wrap; }
+.doctors-panel .pb, .other-panel .pb { padding-top: 2px; padding-bottom: 2px; }
 .exam-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px; }
 .hemo-grid { display: grid; grid-template-columns: max-content max-content; gap: 0 14px; }
 .hemo-grid > div { display: flex; flex-direction: column; }
 .labs-panel .pb { padding: 0 6px 6px; }
-.lab-grid { display: grid; grid-template-columns: repeat(4, max-content); gap: 4px 10px; padding-top: 6px; align-items: start; overflow-x: auto; }
+.lab-grid { display: grid; grid-template-columns: repeat(5, max-content); gap: 4px 8px; padding-top: 6px; align-items: start; overflow-x: auto; }
 .lab-col-body { border-left: 1px solid var(--line); padding-left: 8px; }
 .lab-sep { border-top: 1px dashed var(--line); margin: 4px 0 2px; }
 .lab-col { display: flex; flex-direction: column; gap: 1px; }
@@ -301,8 +310,6 @@ th.vt { writing-mode: vertical-rl; transform: rotate(180deg); padding: 4px 1px; 
 .two-line small { font-size: 10px; color: var(--muted); }
 .pci-basic .pb-top { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: flex-start; }
 .pci-basic .pb-mid { display: flex; flex-wrap: nowrap; gap: 8px; margin-top: 8px; align-items: stretch; overflow-x: auto; }
-.pass-btns { display: flex; flex-direction: column; gap: 8px; padding-top: 22px; }
-.pass-btns .btn { background: #fff7c2; border-radius: 10px; font-weight: 700; }
 .gw-grid { display: flex; flex-direction: column; gap: 1px; }
 .device-group { display: flex; flex-direction: column; gap: 1px; flex: 0 0 auto; }
 .dg-title { font-weight: 700; background: #e4ebe7; margin: 4px -6px 2px; padding: 1px 6px; border-top: 1px solid var(--line); }
@@ -387,8 +394,6 @@ th.vt { writing-mode: vertical-rl; transform: rotate(180deg); padding: 4px 1px; 
 
 /* ---------- カンファレンス ---------- */
 .conf-basic { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.col-btns { display: flex; flex-direction: column; gap: 8px; }
-.col-btns .btn { border-radius: 8px; padding: 6px 18px; border: 2px solid #5b6fa3; }
 .history-box { border: 2px dotted #4aa3df; padding: 6px; margin-top: 8px; }
 
 /* ---------- 集計 ---------- */
@@ -591,3 +596,112 @@ html[lang='zh-CN'] body, html[lang='zh-CN'] .inp, html[lang='zh-CN'] button, htm
 .optm-tbl tr.optm-inactive input.inp { color: #888; text-decoration: line-through; }
 .optm-mv { border: 1px solid #c6cfcc; background: #fff; padding: 0 4px; font-size: 10px; line-height: 16px; cursor: pointer; }
 .optm-mv:disabled { opacity: .35; cursor: default; }
+
+/* MACE：タブの削除ボタン（タブ本体の右上） */
+.mace-tab-bar { display: flex; justify-content: flex-end; margin: -2px 0 4px; }
+/* PCI Device：Device 行の削除・追加 */
+.lg-dev-add > th, .lg-dev-add > td { background: #fff; }
+.lg-dev-add .lg-cell { justify-content: flex-start; }
+.lg-dev-add .rep-add { margin-top: 0; }
+.lg-cell > .rep-del { flex: 0 0 auto; }
+.kv-tbl .rep-del { margin-left: 4px; vertical-align: middle; }
+/* PCI Complication：病変の表（病変の数に合わせた幅）と Patient complication の間は狭く */
+.comp-layout { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+.comp-lesions { flex: 0 0 auto; max-width: 100%; overflow-x: auto; }
+.comp-patient { width: 330px; flex: 0 0 auto; }
+
+/* =========================================================
+   配色：臨床システム（電子カルテ）風
+   紺のトップバー・サイドメニュー、白い作業面、青の見出し・タブ。
+   異常値（ピンク）・変更（黄）・未保存（赤）・緊急（赤）などの意味の色は変えない。
+   ========================================================= */
+/* トップバー */
+.topbar { background: linear-gradient(#2c5a86, var(--accent-d)); border-bottom: 1px solid #163a5c; }
+.tb { border-color: #7f95ad; color: #1b3a5a; background: linear-gradient(#ffffff, #e2e9f1); box-shadow: inset 0 1px 0 #fff; }
+.tb-green, .tb-beige { background: linear-gradient(#ffffff, #e2e9f1); color: #1b3a5a; }
+.tb:hover:not(:disabled) { background: linear-gradient(#ffffff, #d3e1ef); }
+.tb-home { background: linear-gradient(#ffffff, #e2e9f1); color: #b03a2e; }
+.tb-registrant, .tb-user { color: #ffffff; }
+/* サイドメニュー */
+.sidenav { border-right-color: #142a40; }
+.nav-item { border-bottom-color: #2d4a68; }
+.nav-item > button:first-child { text-shadow: none; font-weight: 600; }
+.nav-item.has-data > button:first-child { color: #ffd77a; }
+.nav-item.active { background: var(--nav-d); box-shadow: inset 4px 0 0 #8cc4ff; }
+.nav-item:not(.active):hover { background: #2a4a6c; }
+.trash { background: #a85454; }
+.nav-status, .nav-count { border-top-color: #2d4a68; }
+.nav-hist { background: #273f5a; border-color: #142a40; }
+.hist-row { border-bottom-color: #3a5675; }
+.nav-rec button { border-color: #6f8399; background: linear-gradient(#ffffff, #d9e2ec); }
+.nav-hist-btn { border-color: #6f8399; color: #1b3a5a; }
+/* パネル */
+.panel { border-color: var(--line); }
+.ph { color: #1d3d5f; }
+.tone-slate > .ph { background: linear-gradient(var(--head-1), var(--head-2)); border-bottom: 1px solid #b9c7d6; box-shadow: inset 3px 0 0 var(--accent); }
+.tone-tan > .ph { background: linear-gradient(#d9e7f4, var(--tan)); color: #12365a; border-bottom: 1px solid #a9c1da; box-shadow: inset 3px 0 0 var(--accent-d); }
+.tone-teal > .ph { background: linear-gradient(#dcecee, var(--teal)); color: #17464a; border-bottom: 1px solid #a9cbcf; }
+/* 入力 */
+.lbl { color: #27384a; }
+.inp { border-color: #a6b2bf; }
+.inp:focus { outline-color: #2f7fd1; background: #f6faff; }
+.inp[readonly] { background: #eef2f6; }
+.calc { background: #eef2f6; border-color: #c8d1db; }
+/* ボタン */
+.btn { border-color: #95a4b5; background: linear-gradient(#ffffff, #e5ebf2); color: #1f3550; }
+.btn:hover:not(:disabled) { background: linear-gradient(#ffffff, #d6e2ee); }
+.btn-primary { background: linear-gradient(#3b7fc4, #2c6aa8); border-color: #22578c; color: #fff; }
+.btn-primary:hover:not(:disabled) { background: linear-gradient(#468bd0, #2f71b2); }
+.btn-save { background: linear-gradient(#ffffff, #dde6f0); border-color: #7f95ad; color: #1b3a5a; }
+/* タブ */
+.tab { background: linear-gradient(#edf2f7, #d6e0ea); color: #2b4560; border-color: var(--line-d); }
+.tab:hover:not(.active) { background: linear-gradient(#f4f7fb, #e0e9f2); }
+.tab.active { background: #f7f9fc; color: #12365a; box-shadow: inset 0 3px 0 var(--accent); }
+.tab-body { background: #f7f9fc; }
+.tone-slate-bg { background: #c9d6e3; }
+/* ヘッダ（カテ履歴） */
+.hist-list { border-color: var(--line); }
+.hist-item { border-bottom-color: #e1e7ee; }
+.hist-item:hover { background: #f1f6fb; }
+.hist-item.current { background: #dbe8f6; }
+/* 表 */
+.tbl th, .tbl td { border-color: #c8d1db; }
+.tbl th { background: var(--head-1); color: #1d3d5f; }
+.tbl tr.current td { background: #dbe8f6; }
+.list-tbl thead th { background: var(--head-1); }
+.list-tbl tbody tr:nth-child(even) td { background: #f6f8fb; }
+.list-tbl tbody tr:hover td { background: #e8f1fb; }
+.lesion-grid th, .lesion-grid td, .kv-tbl th, .kv-tbl td { border-color: #b3bfcc; }
+.lesion-grid thead th { background: var(--head-1); }
+.dg-title { background: var(--head-1); }
+.vessel-box { background: #eef2f6; }
+.lvg-layout .panel { background: #f7f9fc; }
+.reference .ref-body { background: #d4e0ec; }
+.mace-frame { border-color: var(--line-d); }
+.mace-box { border-color: #9aa8b8; }
+/* 画像・集計・ダイアログ */
+.thumb.sel { border-color: var(--accent); background: #eef4fb; }
+.thumb-cap .cat { background: #4d6b8a; }
+.kpi-v { color: #1f5f9e; }
+.bar { background: #4a8ad0; }
+.modal { border-color: #4d6b8a; }
+.modal-h { background: linear-gradient(#2c5a86, var(--accent-d)); color: #fff; }
+.modal-h .x { color: #fff; }
+.modal-f { background: #f3f6f9; }
+.optm-cat:hover { background: #eef3f8; }
+.optm-cat.active { background: #d9e7f5; }
+.audit-row.has-changes:hover td { background: #eef4fb; }
+.hist-entry { border-left-color: #8ea3ba; }
+.hist-entry > header { background: #eef3f8; }
+.timeline { background: #f7f9fc; }
+/* ログイン画面 */
+.login-screen { background: linear-gradient(160deg, var(--accent-d) 0%, var(--accent) 45%, #e8edf3 45.1%, #f4f7fa 100%); }
+.login-brand h1 { color: #1b3a5a; }
+.login-sub { color: #5f7a96; }
+/* 検査報告書 */
+.rp-head { border-bottom-color: var(--accent-d); }
+.rp-sec h3 { border-left-color: var(--accent); }
+.print-overlay { background: #e8edf3; }
+/* 意味の色のボタンは上の .btn の配色より優先（未保存＝赤・削除＝赤系） */
+.btn-danger, .btn-danger:hover:not(:disabled) { background: linear-gradient(#fdeceb, #f3c6c3); border-color: #c97b76; color: #8e1f17; }
+.btn-dirty, .btn-dirty:hover:not(:disabled) { background: linear-gradient(#f05a4f, var(--dirty)); border-color: #9e1d14; color: #fff; }

@@ -1,7 +1,7 @@
 import { useApp } from '../../state/AppContext';
 import { useVal } from '../../form/FormContext';
 import { Calc, CheckF, Fld, NumF, RadioF, RefLink, SelectF, TextF } from '../../form/fields';
-import { Btn, Note, Row } from '../../components/common/ui';
+import { Note, Row } from '../../components/common/ui';
 import * as O from '../../constants/options';
 import { TARGET_LIST, useLesions } from './LesionGrid';
 import { AddRowBtn, DelRowBtn, range, useCount } from '../../form/repeat';
@@ -51,10 +51,6 @@ export function BasicTab() {
   const nGuiding = useCount('basic.guiding');
   const nMicro = useCount('basic.micro');
   const nGw = useCount('basic.gw');
-  const passPrint = (k: string) => () => {
-    app.toast(`連携パス（${k}）を印刷します`);
-    setTimeout(() => window.print(), 300);
-  };
 
   return (
     <div className="pci-basic">
@@ -94,11 +90,6 @@ export function BasicTab() {
       </div>
 
       <div className="pb-mid">
-        <div className="pass-btns">
-          <Btn onClick={passPrint('DES')}>連携パス印刷<br />(DES)</Btn>
-          <Btn onClick={passPrint('BMS')}>連携パス印刷<br />(BMS)</Btn>
-          <Btn onClick={passPrint('DCB')}>連携パス印刷<br />(DCB)</Btn>
-        </div>
         {/* ガイディングカテーテル・マイクロカテーテル・ガイドワイヤー・術前検査・投薬 を横並び */}
         <div className="boxed device-group">
           <div className="dg-title">ガイディングカテーテル</div>

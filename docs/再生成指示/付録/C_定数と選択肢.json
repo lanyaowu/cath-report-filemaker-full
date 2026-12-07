@@ -1,0 +1,3612 @@
+{
+ "OPTION_CATEGORY_DEFS": [
+  {
+   "code": "EXAM_ITEM",
+   "name": "検査項目",
+   "screen": "カテ記録",
+   "editable": true,
+   "items": [
+    {
+     "value": "CAG",
+     "label": "CAG"
+    },
+    {
+     "value": "LVG",
+     "label": "LVG"
+    },
+    {
+     "value": "AOG",
+     "label": "AOG"
+    },
+    {
+     "value": "RHC",
+     "label": "RHC"
+    },
+    {
+     "value": "PCI",
+     "label": "PCI"
+    },
+    {
+     "value": "EVT",
+     "label": "EVT"
+    },
+    {
+     "value": "IVUS",
+     "label": "IVUS"
+    },
+    {
+     "value": "OCT/OFDI",
+     "label": "OCT/OFDI"
+    },
+    {
+     "value": "Pressure study",
+     "label": "Pressure study"
+    },
+    {
+     "value": "FFR",
+     "label": "FFR"
+    },
+    {
+     "value": "iFR",
+     "label": "iFR"
+    },
+    {
+     "value": "RFR",
+     "label": "RFR"
+    },
+    {
+     "value": "Ach負荷",
+     "label": "Ach負荷"
+    },
+    {
+     "value": "Biopsy",
+     "label": "Biopsy"
+    },
+    {
+     "value": "temporary PM",
+     "label": "temporary PM"
+    },
+    {
+     "value": "PCPS",
+     "label": "PCPS"
+    },
+    {
+     "value": "IABP",
+     "label": "IABP"
+    },
+    {
+     "value": "Impella",
+     "label": "Impella"
+    }
+   ]
+  },
+  {
+   "code": "DISEASE",
+   "name": "疾患名",
+   "screen": "カテ記録",
+   "editable": true,
+   "items": [
+    {
+     "value": "AP",
+     "label": "AP"
+    },
+    {
+     "value": "u-AP",
+     "label": "u-AP"
+    },
+    {
+     "value": "SAP",
+     "label": "SAP"
+    },
+    {
+     "value": "AMI",
+     "label": "AMI"
+    },
+    {
+     "value": "OMI",
+     "label": "OMI"
+    },
+    {
+     "value": "SMI",
+     "label": "SMI"
+    },
+    {
+     "value": "VSA",
+     "label": "VSA"
+    },
+    {
+     "value": "CSA",
+     "label": "CSA"
+    },
+    {
+     "value": "HF",
+     "label": "HF"
+    },
+    {
+     "value": "DCM",
+     "label": "DCM"
+    },
+    {
+     "value": "HCM",
+     "label": "HCM"
+    },
+    {
+     "value": "HOCM",
+     "label": "HOCM"
+    },
+    {
+     "value": "VT",
+     "label": "VT"
+    },
+    {
+     "value": "SSS",
+     "label": "SSS"
+    },
+    {
+     "value": "AVB",
+     "label": "AVB"
+    },
+    {
+     "value": "AS",
+     "label": "AS"
+    },
+    {
+     "value": "MR",
+     "label": "MR"
+    },
+    {
+     "value": "LEAD",
+     "label": "LEAD"
+    },
+    {
+     "value": "AAA",
+     "label": "AAA"
+    },
+    {
+     "value": "虚血性心疾患疑い",
+     "label": "虚血性心疾患疑い"
+    }
+   ]
+  },
+  {
+   "code": "APPROACH",
+   "name": "アプローチ部位",
+   "screen": "カテ記録・CAG",
+   "editable": true,
+   "items": [
+    {
+     "value": "Rt Radial",
+     "label": "Rt Radial"
+    },
+    {
+     "value": "Lt Radial",
+     "label": "Lt Radial"
+    },
+    {
+     "value": "Rt Femoral",
+     "label": "Rt Femoral"
+    },
+    {
+     "value": "Lt Femoral",
+     "label": "Lt Femoral"
+    },
+    {
+     "value": "Rt Brachial",
+     "label": "Rt Brachial"
+    },
+    {
+     "value": "Lt Brachial",
+     "label": "Lt Brachial"
+    },
+    {
+     "value": "Distal Radial(Rt)",
+     "label": "Distal Radial(Rt)"
+    },
+    {
+     "value": "Distal Radial(Lt)",
+     "label": "Distal Radial(Lt)"
+    }
+   ]
+  },
+  {
+   "code": "SHEATH_SIZE",
+   "name": "シース・カテーテル径（Fr）",
+   "screen": "カテ記録・CAG・PCI",
+   "editable": true,
+   "items": [
+    {
+     "value": "4",
+     "label": "4"
+    },
+    {
+     "value": "5",
+     "label": "5"
+    },
+    {
+     "value": "6",
+     "label": "6"
+    },
+    {
+     "value": "7",
+     "label": "7"
+    },
+    {
+     "value": "8",
+     "label": "8"
+    }
+   ]
+  },
+  {
+   "code": "CONTRAST_AGENT",
+   "name": "造影剤",
+   "screen": "カテ記録・CAG",
+   "editable": true,
+   "items": [
+    {
+     "value": "イオパミロン370",
+     "label": "イオパミロン370"
+    },
+    {
+     "value": "オムニパーク350",
+     "label": "オムニパーク350"
+    },
+    {
+     "value": "オプチレイ350",
+     "label": "オプチレイ350"
+    },
+    {
+     "value": "ビジパーク320",
+     "label": "ビジパーク320"
+    },
+    {
+     "value": "イオメロン350",
+     "label": "イオメロン350"
+    }
+   ]
+  },
+  {
+   "code": "RENTROP",
+   "name": "Rentrop 分類",
+   "screen": "CAG・PCI",
+   "editable": false,
+   "items": [
+    {
+     "value": "0",
+     "label": "0"
+    },
+    {
+     "value": "1",
+     "label": "1"
+    },
+    {
+     "value": "2",
+     "label": "2"
+    },
+    {
+     "value": "3",
+     "label": "3"
+    }
+   ]
+  },
+  {
+   "code": "COLLATERAL_STATE",
+   "name": "側副血行の状態",
+   "screen": "CAG",
+   "editable": true,
+   "items": [
+    {
+     "value": "Good",
+     "label": "Good"
+    },
+    {
+     "value": "Poor",
+     "label": "Poor"
+    },
+    {
+     "value": "Well-developed",
+     "label": "Well-developed"
+    },
+    {
+     "value": "Faint",
+     "label": "Faint"
+    }
+   ]
+  },
+  {
+   "code": "GRAFT_NAME",
+   "name": "バイパスグラフト",
+   "screen": "CAG",
+   "editable": true,
+   "items": [
+    {
+     "value": "LITA",
+     "label": "LITA"
+    },
+    {
+     "value": "RITA",
+     "label": "RITA"
+    },
+    {
+     "value": "RA",
+     "label": "RA"
+    },
+    {
+     "value": "GEA",
+     "label": "GEA"
+    },
+    {
+     "value": "SVG",
+     "label": "SVG"
+    }
+   ]
+  },
+  {
+   "code": "GRAFT_PATENCY",
+   "name": "グラフトの開存",
+   "screen": "CAG",
+   "editable": true,
+   "items": [
+    {
+     "value": "Patent",
+     "label": "Patent"
+    },
+    {
+     "value": "Stenosis",
+     "label": "Stenosis"
+    },
+    {
+     "value": "Occluded",
+     "label": "Occluded"
+    },
+    {
+     "value": "String sign",
+     "label": "String sign"
+    }
+   ]
+  },
+  {
+   "code": "CATHETER_SHAPE",
+   "name": "カテーテル形状",
+   "screen": "CAG",
+   "editable": true,
+   "items": [
+    {
+     "value": "JL3.5",
+     "label": "JL3.5"
+    },
+    {
+     "value": "JL4",
+     "label": "JL4"
+    },
+    {
+     "value": "JL5",
+     "label": "JL5"
+    },
+    {
+     "value": "JR4",
+     "label": "JR4"
+    },
+    {
+     "value": "JR5",
+     "label": "JR5"
+    },
+    {
+     "value": "AL1",
+     "label": "AL1"
+    },
+    {
+     "value": "AL2",
+     "label": "AL2"
+    },
+    {
+     "value": "AR1",
+     "label": "AR1"
+    },
+    {
+     "value": "IM",
+     "label": "IM"
+    },
+    {
+     "value": "Tiger II",
+     "label": "Tiger II"
+    },
+    {
+     "value": "Ikari L",
+     "label": "Ikari L"
+    },
+    {
+     "value": "Pigtail",
+     "label": "Pigtail"
+    },
+    {
+     "value": "Multipurpose",
+     "label": "Multipurpose"
+    },
+    {
+     "value": "BLK",
+     "label": "BLK"
+    }
+   ]
+  },
+  {
+   "code": "SHEATH_NAME",
+   "name": "シース（製品）",
+   "screen": "カテ記録・CAG",
+   "editable": true,
+   "items": [
+    {
+     "value": "Glidesheath Slender",
+     "label": "Glidesheath Slender"
+    },
+    {
+     "value": "Radifocus",
+     "label": "Radifocus"
+    },
+    {
+     "value": "Super Sheath",
+     "label": "Super Sheath"
+    },
+    {
+     "value": "Parent Plus",
+     "label": "Parent Plus"
+    },
+    {
+     "value": "Prelude",
+     "label": "Prelude"
+    }
+   ]
+  },
+  {
+   "code": "SELLERS",
+   "name": "Sellers 分類",
+   "screen": "LVG",
+   "editable": false,
+   "items": [
+    {
+     "value": "0",
+     "label": "0"
+    },
+    {
+     "value": "I",
+     "label": "I"
+    },
+    {
+     "value": "II",
+     "label": "II"
+    },
+    {
+     "value": "III",
+     "label": "III"
+    },
+    {
+     "value": "IV",
+     "label": "IV"
+    }
+   ]
+  },
+  {
+   "code": "LESION_TYPE",
+   "name": "ACC/AHA 病変 Type",
+   "screen": "PCI",
+   "editable": false,
+   "items": [
+    {
+     "value": "A",
+     "label": "A"
+    },
+    {
+     "value": "B1",
+     "label": "B1"
+    },
+    {
+     "value": "B2",
+     "label": "B2"
+    },
+    {
+     "value": "C",
+     "label": "C"
+    }
+   ]
+  },
+  {
+   "code": "DENOVO_MAJOR",
+   "name": "病変区分（de novo／再狭窄）",
+   "screen": "PCI",
+   "editable": true,
+   "items": [
+    {
+     "value": "de novo",
+     "label": "de novo"
+    },
+    {
+     "value": "restenosis",
+     "label": "restenosis"
+    },
+    {
+     "value": "ISR",
+     "label": "ISR"
+    },
+    {
+     "value": "graft",
+     "label": "graft"
+    }
+   ]
+  },
+  {
+   "code": "DENOVO_MINOR",
+   "name": "病変区分（詳細）",
+   "screen": "PCI",
+   "editable": true,
+   "items": [
+    {
+     "value": "focal",
+     "label": "focal"
+    },
+    {
+     "value": "diffuse",
+     "label": "diffuse"
+    },
+    {
+     "value": "proliferative",
+     "label": "proliferative"
+    },
+    {
+     "value": "occlusive",
+     "label": "occlusive"
+    },
+    {
+     "value": "edge",
+     "label": "edge"
+    }
+   ]
+  },
+  {
+   "code": "ANGULATION",
+   "name": "屈曲（Angulation）",
+   "screen": "PCI",
+   "editable": false,
+   "items": [
+    {
+     "value": "<45°",
+     "label": "<45°"
+    },
+    {
+     "value": "45-90°",
+     "label": "45-90°"
+    },
+    {
+     "value": ">90°",
+     "label": ">90°"
+    }
+   ]
+  },
+  {
+   "code": "TORTUOSITY",
+   "name": "近位部の蛇行",
+   "screen": "PCI",
+   "editable": false,
+   "items": [
+    {
+     "value": "None",
+     "label": "None"
+    },
+    {
+     "value": "Moderate",
+     "label": "Moderate"
+    },
+    {
+     "value": "Severe",
+     "label": "Severe"
+    }
+   ]
+  },
+  {
+   "code": "TIMI",
+   "name": "TIMI 分類",
+   "screen": "PCI",
+   "editable": false,
+   "items": [
+    {
+     "value": "0",
+     "label": "0"
+    },
+    {
+     "value": "1",
+     "label": "1"
+    },
+    {
+     "value": "2",
+     "label": "2"
+    },
+    {
+     "value": "3",
+     "label": "3"
+    }
+   ]
+  },
+  {
+   "code": "PCI_RESULT",
+   "name": "PCI 結果",
+   "screen": "PCI",
+   "editable": false,
+   "items": [
+    {
+     "value": "Success",
+     "label": "Success"
+    },
+    {
+     "value": "Partial success",
+     "label": "Partial success"
+    },
+    {
+     "value": "Failure",
+     "label": "Failure"
+    }
+   ]
+  },
+  {
+   "code": "DEVICE_CATEGORY",
+   "name": "デバイス種別",
+   "screen": "PCI・マスタ",
+   "editable": true,
+   "items": [
+    {
+     "value": "Balloon",
+     "label": "Balloon"
+    },
+    {
+     "value": "NC Balloon",
+     "label": "NC Balloon"
+    },
+    {
+     "value": "Scoring",
+     "label": "Scoring"
+    },
+    {
+     "value": "Cutting",
+     "label": "Cutting"
+    },
+    {
+     "value": "DES",
+     "label": "DES"
+    },
+    {
+     "value": "BMS",
+     "label": "BMS"
+    },
+    {
+     "value": "DCB",
+     "label": "DCB"
+    },
+    {
+     "value": "Rota burr",
+     "label": "Rota burr"
+    },
+    {
+     "value": "OAS",
+     "label": "OAS"
+    },
+    {
+     "value": "IVL",
+     "label": "IVL"
+    },
+    {
+     "value": "DCA",
+     "label": "DCA"
+    },
+    {
+     "value": "Aspiration",
+     "label": "Aspiration"
+    },
+    {
+     "value": "Filter",
+     "label": "Filter"
+    }
+   ]
+  },
+  {
+   "code": "BIF_STENT",
+   "name": "分岐部ステント手技",
+   "screen": "PCI",
+   "editable": true,
+   "items": [
+    {
+     "value": "Provisional",
+     "label": "Provisional"
+    },
+    {
+     "value": "T-stent",
+     "label": "T-stent"
+    },
+    {
+     "value": "TAP",
+     "label": "TAP"
+    },
+    {
+     "value": "Culotte",
+     "label": "Culotte"
+    },
+    {
+     "value": "Crush",
+     "label": "Crush"
+    },
+    {
+     "value": "DK-crush",
+     "label": "DK-crush"
+    },
+    {
+     "value": "V-stent",
+     "label": "V-stent"
+    },
+    {
+     "value": "SKS",
+     "label": "SKS"
+    }
+   ]
+  },
+  {
+   "code": "CTO_ACCESS",
+   "name": "CTO アクセス",
+   "screen": "PCI",
+   "editable": true,
+   "items": [
+    {
+     "value": "Antegrade",
+     "label": "Antegrade"
+    },
+    {
+     "value": "Retrograde",
+     "label": "Retrograde"
+    },
+    {
+     "value": "Both",
+     "label": "Both"
+    }
+   ]
+  },
+  {
+   "code": "GW_METHOD",
+   "name": "CTO ガイドワイヤー通過法",
+   "screen": "PCI",
+   "editable": true,
+   "items": [
+    {
+     "value": "Single wire",
+     "label": "Single wire"
+    },
+    {
+     "value": "Parallel wire",
+     "label": "Parallel wire"
+    },
+    {
+     "value": "IVUS guided",
+     "label": "IVUS guided"
+    },
+    {
+     "value": "ADR",
+     "label": "ADR"
+    },
+    {
+     "value": "Reverse CART",
+     "label": "Reverse CART"
+    },
+    {
+     "value": "CART",
+     "label": "CART"
+    }
+   ]
+  },
+  {
+   "code": "SUPPORT",
+   "name": "補助循環・サポート",
+   "screen": "CAG・PCI",
+   "editable": true,
+   "items": [
+    {
+     "value": "IABP",
+     "label": "IABP"
+    },
+    {
+     "value": "PCPS",
+     "label": "PCPS"
+    },
+    {
+     "value": "Impella",
+     "label": "Impella"
+    },
+    {
+     "value": "Temporary PM",
+     "label": "Temporary PM"
+    },
+    {
+     "value": "なし",
+     "label": "なし"
+    }
+   ]
+  },
+  {
+   "code": "JPCI_SYMPTOM_1M",
+   "name": "1か月以内の症状（J-PCI）",
+   "screen": "PCI（J-PCI）",
+   "editable": false,
+   "items": [
+    {
+     "value": "無症状",
+     "label": "無症状"
+    },
+    {
+     "value": "安定狭心症",
+     "label": "安定狭心症"
+    },
+    {
+     "value": "不安定狭心症",
+     "label": "不安定狭心症"
+    },
+    {
+     "value": "NSTEMI",
+     "label": "NSTEMI"
+    },
+    {
+     "value": "STEMI",
+     "label": "STEMI"
+    },
+    {
+     "value": "心不全",
+     "label": "心不全"
+    },
+    {
+     "value": "その他",
+     "label": "その他"
+    }
+   ]
+  },
+  {
+   "code": "JPCI_DX",
+   "name": "入院時診断（J-PCI）",
+   "screen": "PCI（J-PCI）",
+   "editable": false,
+   "items": [
+    {
+     "value": "安定冠動脈疾患",
+     "label": "安定冠動脈疾患"
+    },
+    {
+     "value": "不安定狭心症",
+     "label": "不安定狭心症"
+    },
+    {
+     "value": "NSTEMI",
+     "label": "NSTEMI"
+    },
+    {
+     "value": "STEMI",
+     "label": "STEMI"
+    },
+    {
+     "value": "無症候性心筋虚血",
+     "label": "無症候性心筋虚血"
+    },
+    {
+     "value": "その他",
+     "label": "その他"
+    }
+   ]
+  },
+  {
+   "code": "PRESSURE_PHASE",
+   "name": "Pressure 測定時期",
+   "screen": "Pressure/IVUS",
+   "editable": true,
+   "items": [
+    {
+     "value": "診断のみ",
+     "label": "診断のみ"
+    },
+    {
+     "value": "pre PCI",
+     "label": "pre PCI"
+    },
+    {
+     "value": "post PCI",
+     "label": "post PCI"
+    }
+   ]
+  },
+  {
+   "code": "HYPEREMIC_DRUG",
+   "name": "最大充血薬",
+   "screen": "Pressure/IVUS",
+   "editable": true,
+   "items": [
+    {
+     "value": "ATP",
+     "label": "ATP"
+    },
+    {
+     "value": "パパベリン",
+     "label": "パパベリン"
+    },
+    {
+     "value": "ニコランジル",
+     "label": "ニコランジル"
+    },
+    {
+     "value": "アデノシン",
+     "label": "アデノシン"
+    }
+   ]
+  },
+  {
+   "code": "DOMINANCE",
+   "name": "優位性（Dominance）",
+   "screen": "CAG・Pressure/IVUS",
+   "editable": false,
+   "items": [
+    {
+     "value": "Right",
+     "label": "Right"
+    },
+    {
+     "value": "Left",
+     "label": "Left"
+    },
+    {
+     "value": "Balanced",
+     "label": "Balanced"
+    }
+   ]
+  },
+  {
+   "code": "FIRST_ECG",
+   "name": "初回心電図",
+   "screen": "PCPS",
+   "editable": true,
+   "items": [
+    {
+     "value": "VF",
+     "label": "VF"
+    },
+    {
+     "value": "pulseless VT",
+     "label": "pulseless VT"
+    },
+    {
+     "value": "PEA",
+     "label": "PEA"
+    },
+    {
+     "value": "Asystole",
+     "label": "Asystole"
+    },
+    {
+     "value": "Sinus",
+     "label": "Sinus"
+    },
+    {
+     "value": "その他",
+     "label": "その他"
+    }
+   ]
+  },
+  {
+   "code": "MACE_LEVEL",
+   "name": "MACE レベル",
+   "screen": "MACE",
+   "editable": false,
+   "items": [
+    {
+     "value": "0",
+     "label": "0"
+    },
+    {
+     "value": "1",
+     "label": "1"
+    },
+    {
+     "value": "2",
+     "label": "2"
+    },
+    {
+     "value": "3",
+     "label": "3"
+    }
+   ]
+  },
+  {
+   "code": "IMAGE_CATEGORY",
+   "name": "画像の種別",
+   "screen": "画像",
+   "editable": true,
+   "items": [
+    {
+     "value": "Cine",
+     "label": "Cine"
+    },
+    {
+     "value": "ECG",
+     "label": "ECG"
+    },
+    {
+     "value": "X-P",
+     "label": "X-P"
+    },
+    {
+     "value": "IVUS",
+     "label": "IVUS"
+    },
+    {
+     "value": "OCT",
+     "label": "OCT"
+    },
+    {
+     "value": "UCG",
+     "label": "UCG"
+    },
+    {
+     "value": "CT",
+     "label": "CT"
+    },
+    {
+     "value": "Scinti",
+     "label": "Scinti"
+    },
+    {
+     "value": "Other",
+     "label": "Other"
+    }
+   ]
+  },
+  {
+   "code": "IMAGE_VIEW",
+   "name": "撮影方向",
+   "screen": "画像",
+   "editable": true,
+   "items": [
+    {
+     "value": "RAO30",
+     "label": "RAO30"
+    },
+    {
+     "value": "LAO45",
+     "label": "LAO45"
+    },
+    {
+     "value": "RAO30/CAU25",
+     "label": "RAO30/CAU25"
+    },
+    {
+     "value": "RAO30/CRA30",
+     "label": "RAO30/CRA30"
+    },
+    {
+     "value": "LAO45/CRA25",
+     "label": "LAO45/CRA25"
+    },
+    {
+     "value": "LAO45/CAU30",
+     "label": "LAO45/CAU30"
+    },
+    {
+     "value": "AP/CRA30",
+     "label": "AP/CRA30"
+    },
+    {
+     "value": "Spider",
+     "label": "Spider"
+    },
+    {
+     "value": "Lateral",
+     "label": "Lateral"
+    },
+    {
+     "value": "PA",
+     "label": "PA"
+    },
+    {
+     "value": "AP",
+     "label": "AP"
+    }
+   ]
+  },
+  {
+   "code": "NYHA",
+   "name": "NYHA 分類",
+   "screen": "カンファレンス",
+   "editable": false,
+   "items": [
+    {
+     "value": "I",
+     "label": "I"
+    },
+    {
+     "value": "II",
+     "label": "II"
+    },
+    {
+     "value": "III",
+     "label": "III"
+    },
+    {
+     "value": "IV",
+     "label": "IV"
+    }
+   ]
+  },
+  {
+   "code": "CCS",
+   "name": "CCS 分類",
+   "screen": "カンファレンス",
+   "editable": false,
+   "items": [
+    {
+     "value": "I",
+     "label": "I"
+    },
+    {
+     "value": "II",
+     "label": "II"
+    },
+    {
+     "value": "III",
+     "label": "III"
+    },
+    {
+     "value": "IV",
+     "label": "IV"
+    }
+   ]
+  },
+  {
+   "code": "SCINTI_TYPE",
+   "name": "シンチグラム種別",
+   "screen": "カンファレンス",
+   "editable": true,
+   "items": [
+    {
+     "value": "Tl負荷",
+     "label": "Tl負荷"
+    },
+    {
+     "value": "Tc負荷",
+     "label": "Tc負荷"
+    },
+    {
+     "value": "BMIPP",
+     "label": "BMIPP"
+    },
+    {
+     "value": "MIBG",
+     "label": "MIBG"
+    },
+    {
+     "value": "PYP",
+     "label": "PYP"
+    }
+   ]
+  },
+  {
+   "code": "CAD_RADS",
+   "name": "CAD-RADS",
+   "screen": "カンファレンス",
+   "editable": false,
+   "items": [
+    {
+     "value": "0",
+     "label": "0"
+    },
+    {
+     "value": "1",
+     "label": "1"
+    },
+    {
+     "value": "2",
+     "label": "2"
+    },
+    {
+     "value": "3",
+     "label": "3"
+    },
+    {
+     "value": "4A",
+     "label": "4A"
+    },
+    {
+     "value": "4B",
+     "label": "4B"
+    },
+    {
+     "value": "5",
+     "label": "5"
+    },
+    {
+     "value": "N",
+     "label": "N"
+    }
+   ]
+  },
+  {
+   "code": "TREADMILL_PROTOCOL",
+   "name": "トレッドミル プロトコル",
+   "screen": "カンファレンス",
+   "editable": true,
+   "items": [
+    {
+     "value": "Bruce",
+     "label": "Bruce"
+    },
+    {
+     "value": "Modified Bruce",
+     "label": "Modified Bruce"
+    },
+    {
+     "value": "Naughton",
+     "label": "Naughton"
+    }
+   ]
+  },
+  {
+   "code": "TREADMILL_RESULT",
+   "name": "トレッドミル 判定",
+   "screen": "カンファレンス",
+   "editable": true,
+   "items": [
+    {
+     "value": "陰性",
+     "label": "陰性"
+    },
+    {
+     "value": "陽性",
+     "label": "陽性"
+    },
+    {
+     "value": "判定不能",
+     "label": "判定不能"
+    }
+   ]
+  },
+  {
+   "code": "DRUG_USAGE",
+   "name": "用法",
+   "screen": "カンファレンス",
+   "editable": true,
+   "items": [
+    {
+     "value": "1日1回朝食後",
+     "label": "1日1回朝食後"
+    },
+    {
+     "value": "1日2回朝夕食後",
+     "label": "1日2回朝夕食後"
+    },
+    {
+     "value": "1日3回毎食後",
+     "label": "1日3回毎食後"
+    },
+    {
+     "value": "就寝前",
+     "label": "就寝前"
+    },
+    {
+     "value": "頓用",
+     "label": "頓用"
+    }
+   ]
+  }
+ ],
+ "PM_OPTS": [
+  {
+   "value": "-",
+   "label": "−"
+  },
+  {
+   "value": "+",
+   "label": "+"
+  },
+  {
+   "value": "unknown",
+   "label": "不明"
+  }
+ ],
+ "PM2_OPTS": [
+  {
+   "value": "-",
+   "label": "−"
+  },
+  {
+   "value": "+",
+   "label": "+"
+  }
+ ],
+ "YN_OPTS": [
+  {
+   "value": "yes",
+   "label": "Yes"
+  },
+  {
+   "value": "no",
+   "label": "No"
+  }
+ ],
+ "UMU_OPTS": [
+  {
+   "value": "yes",
+   "label": "有"
+  },
+  {
+   "value": "no",
+   "label": "無"
+  },
+  {
+   "value": "unknown",
+   "label": "不明"
+  }
+ ],
+ "UM_OPTS": [
+  {
+   "value": "yes",
+   "label": "有"
+  },
+  {
+   "value": "no",
+   "label": "無"
+  }
+ ],
+ "URGENCY_OPTS": [
+  {
+   "value": "待機",
+   "label": "待機"
+  },
+  {
+   "value": "緊急",
+   "label": "緊急"
+  }
+ ],
+ "SMOKING_OPTS": [
+  {
+   "value": "-",
+   "label": "−"
+  },
+  {
+   "value": "+",
+   "label": "+"
+  },
+  {
+   "value": "past",
+   "label": "過去"
+  },
+  {
+   "value": "unknown",
+   "label": "不明"
+  }
+ ],
+ "JPCI_SMOKING_OPTS": [
+  {
+   "value": "-",
+   "label": "−"
+  },
+  {
+   "value": "past",
+   "label": "過去"
+  },
+  {
+   "value": "current",
+   "label": "現在"
+  }
+ ],
+ "TIMING_OPTS": [
+  {
+   "value": "pre",
+   "label": "術前"
+  },
+  {
+   "value": "intra",
+   "label": "術中"
+  },
+  {
+   "value": "post",
+   "label": "術後"
+  }
+ ],
+ "SEX_OPTS": [
+  {
+   "value": "M",
+   "label": "M"
+  },
+  {
+   "value": "F",
+   "label": "F"
+  }
+ ],
+ "PURPOSES": [
+  [
+   "CAG",
+   "CAG"
+  ],
+  [
+   "PCI",
+   "PCI"
+  ],
+  [
+   "SG",
+   "S-G"
+  ],
+  [
+   "EVT",
+   "EVT"
+  ]
+ ],
+ "EXAM_FLAGS_LEFT": [
+  [
+   "ptcra",
+   "PTCRA"
+  ],
+  [
+   "pwIfr",
+   "Pressurewire(iFR)"
+  ],
+  [
+   "pwRfr",
+   "Pressurewire(RFR)"
+  ]
+ ],
+ "EXAM_FLAGS_RIGHT": [
+  [
+   "achProvocation",
+   "Ach provocation"
+  ],
+  [
+   "cfrImr",
+   "CFR IMR"
+  ],
+  [
+   "ppg",
+   "PPG"
+  ]
+ ],
+ "EXAM_ITEMS": [
+  "CAG",
+  "LVG",
+  "AOG",
+  "RHC",
+  "PCI",
+  "EVT",
+  "IVUS",
+  "OCT/OFDI",
+  "Pressure study",
+  "FFR",
+  "iFR",
+  "RFR",
+  "Ach負荷",
+  "Biopsy",
+  "temporary PM",
+  "PCPS",
+  "IABP",
+  "Impella"
+ ],
+ "DISEASES": [
+  "AP",
+  "u-AP",
+  "SAP",
+  "AMI",
+  "OMI",
+  "SMI",
+  "VSA",
+  "CSA",
+  "HF",
+  "DCM",
+  "HCM",
+  "HOCM",
+  "VT",
+  "SSS",
+  "AVB",
+  "AS",
+  "MR",
+  "LEAD",
+  "AAA",
+  "虚血性心疾患疑い"
+ ],
+ "APPROACHES": [
+  "Rt Radial",
+  "Lt Radial",
+  "Rt Femoral",
+  "Lt Femoral",
+  "Rt Brachial",
+  "Lt Brachial",
+  "Distal Radial(Rt)",
+  "Distal Radial(Lt)"
+ ],
+ "SHEATH_SIZES": [
+  "4",
+  "5",
+  "6",
+  "7",
+  "8"
+ ],
+ "CONTRAST_AGENTS": [
+  "イオパミロン370",
+  "オムニパーク350",
+  "オプチレイ350",
+  "ビジパーク320",
+  "イオメロン350"
+ ],
+ "HEMO_TRIPLES": [
+  [
+   "RA",
+   "RA"
+  ],
+  [
+   "RV",
+   "RV"
+  ],
+  [
+   "PA",
+   "PA"
+  ],
+  [
+   "PCW",
+   "PCW"
+  ],
+  [
+   "LV",
+   "LV"
+  ],
+  [
+   "LVpost",
+   "LVpost"
+  ],
+  [
+   "Ao",
+   "Ao"
+  ],
+  [
+   "AoPre",
+   "Ao pre"
+  ]
+ ],
+ "HEMO_VALUES_RIGHT": [
+  [
+   "HR",
+   "HR"
+  ],
+  [
+   "CO",
+   "CO"
+  ],
+  [
+   "CI",
+   "CI"
+  ],
+  [
+   "SV",
+   "SV"
+  ],
+  [
+   "SI",
+   "SI"
+  ],
+  [
+   "dpdt",
+   "dp/dt"
+  ]
+ ],
+ "HEMO_VALVE": [
+  [
+   "MVG",
+   "MVG"
+  ],
+  [
+   "MVA",
+   "MVA"
+  ],
+  [
+   "AVG",
+   "AVG"
+  ],
+  [
+   "AVA",
+   "AVA"
+  ]
+ ],
+ "HEMO_SHUNT": [
+  [
+   "LtoR",
+   "L→R"
+  ],
+  [
+   "RtoL",
+   "R→L"
+  ],
+  [
+   "QpQs",
+   "Qp/Qs"
+  ],
+  [
+   "RpRs",
+   "Rp/Rs"
+  ]
+ ],
+ "LAB_CHEM_1": [
+  [
+   "AST",
+   "AST",
+   "U/L",
+   13,
+   30
+  ],
+  [
+   "ALT",
+   "ALT",
+   "U/L",
+   7,
+   30
+  ],
+  [
+   "LDH",
+   "LDH",
+   "U/L",
+   124,
+   222
+  ],
+  [
+   "ALP",
+   "ALP",
+   "U/L",
+   38,
+   113
+  ],
+  [
+   "GGT",
+   "γ-GTP",
+   "U/L",
+   9,
+   64
+  ],
+  [
+   "TB",
+   "T-B",
+   "mg/dL",
+   0.4,
+   1.5
+  ],
+  [
+   "DB",
+   "D-B",
+   "mg/dL",
+   0,
+   0.4
+  ],
+  [
+   "Alb",
+   "Alb",
+   "g/dL",
+   4.1,
+   5.1
+  ],
+  [
+   "Cr",
+   "Cr",
+   "mg/dL",
+   0.46,
+   1.07
+  ],
+  [
+   "GFR",
+   "GFR",
+   "mL/min",
+   60
+  ],
+  [
+   "UA",
+   "UA",
+   "mg/dL",
+   2.6,
+   7
+  ],
+  [
+   "Na",
+   "Na",
+   "mEq/L",
+   138,
+   145
+  ],
+  [
+   "K",
+   "K",
+   "mEq/L",
+   3.6,
+   4.8
+  ],
+  [
+   "Cl",
+   "Cl",
+   "mEq/L",
+   101,
+   108
+  ],
+  [
+   "Ca",
+   "Ca",
+   "mg/dL",
+   8.8,
+   10.1
+  ],
+  [
+   "CRP",
+   "CRP",
+   "mg/dL",
+   0,
+   0.14
+  ]
+ ],
+ "LAB_CHEM_2": [
+  [
+   "TnI",
+   "トロポニンI",
+   "ng/mL",
+   0,
+   0.026
+  ],
+  [
+   "TnT",
+   "トロポニンT",
+   "ng/mL",
+   0,
+   0.014
+  ],
+  [
+   "FBS",
+   "FBS",
+   "mg/dL",
+   73,
+   109
+  ],
+  [
+   "HbA1c",
+   "HbA1c(NGSP)",
+   "%",
+   4.9,
+   6
+  ],
+  [
+   "Insulin",
+   "Insulin",
+   "μU/mL",
+   1.7,
+   10.4
+  ],
+  [
+   "BNP",
+   "BNP",
+   "pg/mL",
+   0,
+   18.4
+  ],
+  [
+   "HANP",
+   "HANP",
+   "pg/mL",
+   0,
+   43
+  ],
+  [
+   "TG",
+   "TG",
+   "mg/dL",
+   40,
+   149
+  ],
+  [
+   "HDL",
+   "HDL",
+   "mg/dL",
+   40
+  ],
+  [
+   "LDL",
+   "LDL",
+   "mg/dL",
+   0,
+   119
+  ]
+ ],
+ "LAB_CHEM_3": [
+  [
+   "MDALDL",
+   "MDA-LDL",
+   "U/L"
+  ],
+  [
+   "NEFA",
+   "NEFA",
+   "mEq/L"
+  ],
+  [
+   "DHLA",
+   "ジホモ-G",
+   "μg/mL"
+  ],
+  [
+   "AA",
+   "アラキドン",
+   "μg/mL"
+  ],
+  [
+   "EPA",
+   "エイコサペ",
+   "μg/mL"
+  ],
+  [
+   "DHA",
+   "ドコサヘキ",
+   "μg/mL"
+  ],
+  [
+   "EPAAA",
+   "EPA/AA",
+   ""
+  ],
+  [
+   "AcAc",
+   "アセト酢",
+   "μmol/L"
+  ],
+  [
+   "BOHB",
+   "3-ヒドロ",
+   "μmol/L"
+  ],
+  [
+   "TKetone",
+   "総ケトン",
+   "μmol/L"
+  ]
+ ],
+ "LAB_CBC": [
+  [
+   "WBC",
+   "WBC",
+   "/μL",
+   3300,
+   8600
+  ],
+  [
+   "RBC",
+   "RBC",
+   "万/μL",
+   386,
+   492
+  ],
+  [
+   "Hb",
+   "Hb",
+   "g/dL",
+   11.6,
+   16.8
+  ],
+  [
+   "Ht",
+   "Ht",
+   "%",
+   35.1,
+   48.6
+  ],
+  [
+   "Plt",
+   "Plt",
+   "万/μL",
+   15.8,
+   34.8
+  ],
+  [
+   "MCV",
+   "MCV",
+   "fL",
+   83.6,
+   98.2
+  ],
+  [
+   "Neut",
+   "Neut",
+   "%"
+  ],
+  [
+   "Lymph",
+   "Lymph",
+   "%"
+  ],
+  [
+   "PTINR",
+   "PT-INR",
+   "",
+   0.85,
+   1.15
+  ],
+  [
+   "APTT",
+   "APTT",
+   "秒",
+   24,
+   34
+  ],
+  [
+   "Fib",
+   "Fib",
+   "mg/dL",
+   200,
+   400
+  ],
+  [
+   "DD",
+   "D-dimer",
+   "μg/mL",
+   0,
+   1
+  ]
+ ],
+ "LAB_ENDO": [
+  [
+   "TSH",
+   "TSH",
+   "μIU/mL",
+   0.5,
+   5
+  ],
+  [
+   "FT3",
+   "FT3",
+   "pg/mL",
+   2.3,
+   4
+  ],
+  [
+   "FT4",
+   "FT4",
+   "ng/dL",
+   0.9,
+   1.7
+  ],
+  [
+   "Cortisol",
+   "コルチゾール",
+   "μg/dL"
+  ],
+  [
+   "ACTH",
+   "ACTH",
+   "pg/mL"
+  ],
+  [
+   "Aldo",
+   "アルドステロン",
+   "pg/mL"
+  ],
+  [
+   "PRA",
+   "レニン活性",
+   "ng/mL/h"
+  ],
+  [
+   "UProt",
+   "尿蛋白",
+   ""
+  ],
+  [
+   "UGlu",
+   "尿糖",
+   ""
+  ],
+  [
+   "UOB",
+   "尿潜血",
+   ""
+  ],
+  [
+   "UACR",
+   "尿Alb/Cr",
+   "mg/gCr",
+   0,
+   30
+  ]
+ ],
+ "LAB_DISCHARGE": [
+  [
+   "AST",
+   "AST",
+   "U/L",
+   13,
+   30
+  ],
+  [
+   "ALT",
+   "ALT",
+   "U/L",
+   7,
+   30
+  ],
+  [
+   "LDH",
+   "LDH",
+   "U/L",
+   124,
+   222
+  ],
+  [
+   "CK",
+   "CK",
+   "U/L",
+   59,
+   248
+  ],
+  [
+   "Cr",
+   "Cr",
+   "mg/dL",
+   0.46,
+   1.07
+  ],
+  [
+   "GFR",
+   "GFR",
+   "mL/min",
+   60
+  ],
+  [
+   "Hb",
+   "Hb",
+   "g/dL",
+   11.6,
+   16.8
+  ],
+  [
+   "BNP",
+   "BNP",
+   "pg/mL",
+   0,
+   18.4
+  ],
+  [
+   "LDL",
+   "LDL",
+   "mg/dL",
+   0,
+   119
+  ],
+  [
+   "HDL",
+   "HDL",
+   "mg/dL",
+   40
+  ],
+  [
+   "TG",
+   "TG",
+   "mg/dL",
+   40,
+   149
+  ],
+  [
+   "HbA1c",
+   "HbA1c",
+   "%",
+   4.9,
+   6
+  ],
+  [
+   "CRP",
+   "CRP",
+   "mg/dL",
+   0,
+   0.14
+  ]
+ ],
+ "LAB_GAS": [
+  [
+   "pH",
+   "pH",
+   "",
+   7.35,
+   7.45
+  ],
+  [
+   "pCO2",
+   "pCO2",
+   "mmHg",
+   35,
+   45
+  ],
+  [
+   "pO2",
+   "pO2",
+   "mmHg",
+   80,
+   100
+  ],
+  [
+   "HCO3",
+   "HCO3",
+   "mEq/L",
+   22,
+   26
+  ],
+  [
+   "BE",
+   "BE",
+   "mEq/L",
+   -2,
+   2
+  ],
+  [
+   "SaO2",
+   "SaO2",
+   "%",
+   95
+  ],
+  [
+   "SvO2",
+   "SvO2",
+   "%",
+   60,
+   80
+  ],
+  [
+   "Lac",
+   "Lactate",
+   "mmol/L",
+   0,
+   2
+  ],
+  [
+   "ACT",
+   "ACT",
+   "秒"
+  ],
+  [
+   "AQT_TnT",
+   "AQT TnT",
+   "ng/mL",
+   0,
+   0.014
+  ],
+  [
+   "AQT_CKMB",
+   "AQT CK-MB",
+   "ng/mL"
+  ]
+ ],
+ "LAB_LEGACY": [
+  [
+   "TC",
+   "T-Cho",
+   "mg/dL",
+   142,
+   248
+  ],
+  [
+   "ApoA1",
+   "ApoA1",
+   "mg/dL"
+  ],
+  [
+   "ApoB",
+   "ApoB",
+   "mg/dL"
+  ],
+  [
+   "Lpa",
+   "Lp(a)",
+   "mg/dL",
+   0,
+   30
+  ],
+  [
+   "RLP",
+   "RLP-C",
+   "mg/dL"
+  ],
+  [
+   "hsCRP",
+   "hs-CRP",
+   "mg/dL"
+  ],
+  [
+   "CK",
+   "CK",
+   "U/L",
+   59,
+   248
+  ],
+  [
+   "CKMB",
+   "CK-MB",
+   "U/L",
+   0,
+   12
+  ]
+ ],
+ "CAG_SEGMENTS": [
+  {
+   "key": "RCA1",
+   "label": "RCA1",
+   "groupStart": true
+  },
+  {
+   "key": "RCA2",
+   "label": "2"
+  },
+  {
+   "key": "RCA3",
+   "label": "3"
+  },
+  {
+   "key": "RCA4AV",
+   "label": "4AV"
+  },
+  {
+   "key": "RCA4PD",
+   "label": "4PD"
+  },
+  {
+   "key": "LMT5",
+   "label": "LMT5",
+   "groupStart": true
+  },
+  {
+   "key": "LAD6",
+   "label": "LAD6",
+   "groupStart": true
+  },
+  {
+   "key": "LAD7",
+   "label": "7"
+  },
+  {
+   "key": "LAD8",
+   "label": "8"
+  },
+  {
+   "key": "LAD9",
+   "label": "9"
+  },
+  {
+   "key": "LAD10",
+   "label": "10"
+  },
+  {
+   "key": "LCX11",
+   "label": "LCX11",
+   "groupStart": true
+  },
+  {
+   "key": "HL",
+   "label": "HL"
+  },
+  {
+   "key": "LCX12",
+   "label": "12"
+  },
+  {
+   "key": "LCX13",
+   "label": "13"
+  },
+  {
+   "key": "LCX14",
+   "label": "14"
+  },
+  {
+   "key": "LCX15",
+   "label": "15"
+  }
+ ],
+ "SEG_SIZES": [
+  "Large",
+  "Small",
+  "Absent"
+ ],
+ "STENOSIS": [
+  "Normal",
+  "Irregular",
+  "25",
+  "50",
+  "75",
+  "90",
+  "99",
+  "100"
+ ],
+ "STENOSIS_SIGNIFICANT": {},
+ "SEG_FLAGS": [
+  [
+   "diffuse",
+   "Diffuse"
+  ],
+  [
+   "segmental",
+   "Segmental"
+  ],
+  [
+   "undefined",
+   "Undefined"
+  ],
+  [
+   "jeopardy",
+   "Jeopardy"
+  ],
+  [
+   "graftable",
+   "Graftable"
+  ]
+ ],
+ "RENTROP": [
+  "0",
+  "1",
+  "2",
+  "3"
+ ],
+ "COLLATERAL_STATE": [
+  "Good",
+  "Poor",
+  "Well-developed",
+  "Faint"
+ ],
+ "GRAFT_NAMES": [
+  "LITA",
+  "RITA",
+  "RA",
+  "GEA",
+  "SVG"
+ ],
+ "GRAFT_PATENCY": [
+  "Patent",
+  "Stenosis",
+  "Occluded",
+  "String sign"
+ ],
+ "CATHETER_SLOTS": [
+  [
+   "LCA",
+   "LCA"
+  ],
+  [
+   "RCA",
+   "RCA"
+  ],
+  [
+   "LV",
+   "LV"
+  ],
+  [
+   "LIMA",
+   "LIMA"
+  ],
+  [
+   "RIMA",
+   "RIMA"
+  ],
+  [
+   "GEA",
+   "GEA"
+  ],
+  [
+   "RadialA",
+   "Radial.A"
+  ],
+  [
+   "SVG",
+   "SVG"
+  ],
+  [
+   "custom1",
+   "任意1"
+  ],
+  [
+   "custom2",
+   "任意2"
+  ]
+ ],
+ "CATHETER_SHAPES": [
+  "JL3.5",
+  "JL4",
+  "JL5",
+  "JR4",
+  "JR5",
+  "AL1",
+  "AL2",
+  "AR1",
+  "IM",
+  "Tiger II",
+  "Ikari L",
+  "Pigtail",
+  "Multipurpose",
+  "BLK"
+ ],
+ "SHEATH_NAMES": [
+  "Glidesheath Slender",
+  "Radifocus",
+  "Super Sheath",
+  "Parent Plus",
+  "Prelude"
+ ],
+ "LV_SEGMENTS": [
+  [
+   "1",
+   "1 Anterobasal"
+  ],
+  [
+   "2",
+   "2 Anterolateral"
+  ],
+  [
+   "3",
+   "3 Apical"
+  ],
+  [
+   "4",
+   "4 Diaphragmatic"
+  ],
+  [
+   "5",
+   "5 Posterobasal"
+  ],
+  [
+   "6",
+   "6 Septal"
+  ],
+  [
+   "7",
+   "7 Posterolateral"
+  ]
+ ],
+ "WALL_MOTION": [
+  {
+   "value": "N",
+   "label": "Normal"
+  },
+  {
+   "value": "Hypo",
+   "label": "Hypokinesis"
+  },
+  {
+   "value": "SevHypo",
+   "label": "Severe hypo"
+  },
+  {
+   "value": "A",
+   "label": "Akinesis"
+  },
+  {
+   "value": "D",
+   "label": "Dyskinesis"
+  },
+  {
+   "value": "An",
+   "label": "Aneurysm"
+  }
+ ],
+ "SELLERS": [
+  "0",
+  "I",
+  "II",
+  "III",
+  "IV"
+ ],
+ "PCI_TECH": [
+  [
+   "LMT",
+   "LMT"
+  ],
+  [
+   "POBA",
+   "POBA"
+  ],
+  [
+   "STENT",
+   "STENT"
+  ],
+  [
+   "Cutting",
+   "Cutting"
+  ],
+  [
+   "Rota",
+   "Rota"
+  ],
+  [
+   "DCA",
+   "DCA"
+  ],
+  [
+   "ICT",
+   "ICT"
+  ],
+  [
+   "ASP",
+   "ASP"
+  ],
+  [
+   "DCB",
+   "DCB"
+  ],
+  [
+   "OAS",
+   "OAS"
+  ],
+  [
+   "IVL",
+   "IVL"
+  ],
+  [
+   "Bioadaptor",
+   "Bioadaptor"
+  ]
+ ],
+ "MORPH_YN": [
+  [
+   "eccentricity",
+   "Eccentricity"
+  ],
+  [
+   "calcification",
+   "Calcification"
+  ],
+  [
+   "bifurcation",
+   "Bifurcation"
+  ],
+  [
+   "irregular",
+   "Irregular"
+  ],
+  [
+   "thrombus",
+   "Thrombus"
+  ]
+ ],
+ "MORPH_YN2": [
+  [
+   "cto",
+   "CTO"
+  ],
+  [
+   "dissection",
+   "Dissection"
+  ],
+  [
+   "haziness",
+   "Haziness"
+  ],
+  [
+   "ostial",
+   "Ostial"
+  ]
+ ],
+ "LESION_TYPES": [
+  "A",
+  "B1",
+  "B2",
+  "C"
+ ],
+ "DENOVO_MAJOR": [
+  "de novo",
+  "restenosis",
+  "ISR",
+  "graft"
+ ],
+ "DENOVO_MINOR": [
+  "focal",
+  "diffuse",
+  "proliferative",
+  "occlusive",
+  "edge"
+ ],
+ "ANGULATION": [
+  "<45°",
+  "45-90°",
+  ">90°"
+ ],
+ "TORTUOSITY": [
+  "None",
+  "Moderate",
+  "Severe"
+ ],
+ "TIMI": [
+  "0",
+  "1",
+  "2",
+  "3"
+ ],
+ "PCI_RESULTS": [
+  "Success",
+  "Partial success",
+  "Failure"
+ ],
+ "DEVICE_CATEGORIES": [
+  "Balloon",
+  "NC Balloon",
+  "Scoring",
+  "Cutting",
+  "DES",
+  "BMS",
+  "DCB",
+  "Rota burr",
+  "OAS",
+  "IVL",
+  "DCA",
+  "Aspiration",
+  "Filter"
+ ],
+ "BIF_STENTS": [
+  "Provisional",
+  "T-stent",
+  "TAP",
+  "Culotte",
+  "Crush",
+  "DK-crush",
+  "V-stent",
+  "SKS"
+ ],
+ "CTO_ACCESS": [
+  "Antegrade",
+  "Retrograde",
+  "Both"
+ ],
+ "GW_METHOD": [
+  "Single wire",
+  "Parallel wire",
+  "IVUS guided",
+  "ADR",
+  "Reverse CART",
+  "CART"
+ ],
+ "SUPPORTS": [
+  "IABP",
+  "PCPS",
+  "Impella",
+  "Temporary PM",
+  "なし"
+ ],
+ "COMP_LESION": [
+  {
+   "title": "<Complication due to procedure>",
+   "items": [
+    [
+     "residualDissectGW",
+     "Residual dissect due to GW"
+    ],
+    [
+     "residualDissectGC",
+     "Residual dissect due to GC"
+    ],
+    [
+     "residualDissectDevice",
+     "Residual dissect due to device"
+    ],
+    [
+     "residualPlaqueThrombus",
+     "Residual plaque thrombus"
+    ],
+    [
+     "perforation",
+     "Perforation"
+    ],
+    [
+     "stentDislodge",
+     "Stent dislodge"
+    ],
+    [
+     "lossSideBranch",
+     "Loss of major side branch"
+    ]
+   ]
+  },
+  {
+   "title": "<Treatment to lesion>",
+   "items": [
+    [
+     "additionalStenting",
+     "Additional stenting"
+    ],
+    [
+     "longInflation",
+     "Long inflation"
+    ],
+    [
+     "joStent",
+     "Jo stent"
+    ],
+    [
+     "veinCoveredStent",
+     "Vein covered stent"
+    ]
+   ]
+  },
+  {
+   "title": "<Final angiographic result>",
+   "items": [
+    [
+     "slowNoFlow",
+     "Slow No flow"
+    ],
+    [
+     "distalEmbolism",
+     "Distal occlusion due to embolism"
+    ],
+    [
+     "abruptLabo",
+     "Abrupt closure in labo"
+    ],
+    [
+     "worsening",
+     "Worsening than pre PCI"
+    ],
+    [
+     "abruptHosp",
+     "Abrupt closure in hosp"
+    ],
+    [
+     "stentThrombosis",
+     "Stent thrombosis"
+    ]
+   ]
+  }
+ ],
+ "COMP_PATIENT": [
+  [
+   "deathProcedure",
+   "Death due to procedure"
+  ],
+  [
+   "cardiacDeath",
+   "Cardiac death"
+  ],
+  [
+   "QMI",
+   "QMI"
+  ],
+  [
+   "NQMI",
+   "NQMI"
+  ],
+  [
+   "nonCardiacDeath",
+   "Non cardiac death"
+  ],
+  [
+   "sequela",
+   "Sequela of other organ"
+  ],
+  [
+   "pericardialHematoma",
+   "Pericardial hematoma"
+  ],
+  [
+   "vascular",
+   "Vascular complication"
+  ],
+  [
+   "shockArrest",
+   "Shock Arrest VT vf"
+  ],
+  [
+   "CHF",
+   "CHF"
+  ],
+  [
+   "foreignBody",
+   "異物遺残"
+  ],
+  [
+   "unsuccessOther",
+   "Unsuccess of the other lesion"
+  ]
+ ],
+ "TREAT_PATIENT": [
+  [
+   "IABP",
+   "IABP"
+  ],
+  [
+   "PCPS",
+   "PCPS"
+  ],
+  [
+   "CABG",
+   "CABG"
+  ],
+  [
+   "rePCI",
+   "re PCI"
+  ],
+  [
+   "pericardiocentesis",
+   "Pericardiocentesis"
+  ],
+  [
+   "transfusion",
+   "Blood transfusion"
+  ],
+  [
+   "otherOperation",
+   "Other operation"
+  ]
+ ],
+ "JPCI_BG_UMU_LEFT": [
+  [
+   "pciHx",
+   "PCI歴"
+  ],
+  [
+   "cabgHx",
+   "CABG歴"
+  ],
+  [
+   "priorMI",
+   "心筋梗塞の既往"
+  ],
+  [
+   "priorHF",
+   "心不全の既往"
+  ]
+ ],
+ "JPCI_BG_24H": [
+  [
+   "arrest24",
+   "心肺停止"
+  ],
+  [
+   "shock24",
+   "心原性ショック"
+  ],
+  [
+   "ahf24",
+   "急性心不全"
+  ]
+ ],
+ "SYMPTOMS_1M": [
+  "無症状",
+  "安定狭心症",
+  "不安定狭心症",
+  "NSTEMI",
+  "STEMI",
+  "心不全",
+  "その他"
+ ],
+ "JPCI_DX": [
+  "安定冠動脈疾患",
+  "不安定狭心症",
+  "NSTEMI",
+  "STEMI",
+  "無症候性心筋虚血",
+  "その他"
+ ],
+ "PREOP_IMAGING": [
+  [
+   "ct",
+   "冠動脈CT"
+  ],
+  [
+   "stressEcho",
+   "負荷エコー"
+  ],
+  [
+   "other",
+   "その他"
+  ],
+  [
+   "stressEcg",
+   "負荷心電図"
+  ],
+  [
+   "stressMri",
+   "負荷MRI"
+  ],
+  [
+   "stressScinti",
+   "負荷シンチ"
+  ],
+  [
+   "ffrRi",
+   "FFR/Resting index"
+  ]
+ ],
+ "ANTIPLATELET": [
+  [
+   "aspirin",
+   "アスピリン"
+  ],
+  [
+   "prasugrel",
+   "プラスグレル"
+  ],
+  [
+   "otherAp",
+   "その他の抗血小板薬"
+  ],
+  [
+   "clopidogrel",
+   "クロピドグレル"
+  ],
+  [
+   "ticagrelor",
+   "チカグレロル"
+  ]
+ ],
+ "ANTICOAG": [
+  [
+   "warfarin",
+   "ワーファリン"
+  ],
+  [
+   "doac",
+   "DOAC"
+  ],
+  [
+   "otherAc",
+   "その他の抗凝固薬"
+  ]
+ ],
+ "ANTICOAG_LEGACY": [
+  [
+   "dabigatran",
+   "ダビガトラン"
+  ],
+  [
+   "apixaban",
+   "アピキサバン"
+  ],
+  [
+   "rivaroxaban",
+   "リバロキサバン"
+  ],
+  [
+   "edoxaban",
+   "エドキサバン"
+  ]
+ ],
+ "POST_ANTITHROMBOTIC": [
+  [
+   "aspirin",
+   "アスピリン"
+  ],
+  [
+   "prasugrel",
+   "プラスグレル"
+  ],
+  [
+   "otherAp",
+   "その他の抗血小板薬"
+  ],
+  [
+   "doac",
+   "DOAC"
+  ],
+  [
+   "clopidogrel",
+   "クロピドグレル"
+  ],
+  [
+   "ticagrelor",
+   "チカグレロル"
+  ],
+  [
+   "warfarin",
+   "ワーファリン"
+  ],
+  [
+   "otherAc",
+   "その他の抗凝固薬"
+  ]
+ ],
+ "POST_LIPID": [
+  [
+   "statinHigh",
+   "スタチン(高強度)"
+  ],
+  [
+   "ezetimibe",
+   "エゼチミブ"
+  ],
+  [
+   "evolocumab",
+   "エボロクマブ"
+  ],
+  [
+   "otherLipid",
+   "その他の抗脂質薬"
+  ],
+  [
+   "statinLow",
+   "スタチン(非高強度)"
+  ],
+  [
+   "bempedoic",
+   "ベンペド酸"
+  ],
+  [
+   "inclisiran",
+   "インクリシラン"
+  ]
+ ],
+ "JPCI_COMP": [
+  [
+   "death",
+   "院内死亡"
+  ],
+  [
+   "qmi",
+   "Q波梗塞"
+  ],
+  [
+   "nqmi",
+   "非Q波梗塞"
+  ],
+  [
+   "tamponade",
+   "心タンポナーデ"
+  ],
+  [
+   "hfShock",
+   "補助循環や強心薬を必要とする心不全・ショック"
+  ],
+  [
+   "stentThrombosis",
+   "ステント血栓症(院内発症)"
+  ],
+  [
+   "bleeding",
+   "輸血を必要とする出血性合併症"
+  ],
+  [
+   "emergencySurgery",
+   "緊急手術"
+  ]
+ ],
+ "MCS_ITEMS": [
+  [
+   "IABP",
+   "IABP"
+  ],
+  [
+   "PCPS",
+   "PCPS"
+  ],
+  [
+   "Impella",
+   "Impella"
+  ],
+  [
+   "LVAD",
+   "LVAD"
+  ],
+  [
+   "other",
+   "その他"
+  ]
+ ],
+ "IMAGING_ITEMS": [
+  [
+   "IVUS",
+   "IVUS"
+  ],
+  [
+   "OCT",
+   "OCT"
+  ],
+  [
+   "OFDI",
+   "OFDI"
+  ],
+  [
+   "angioscopy",
+   "血管内視鏡"
+  ],
+  [
+   "other",
+   "その他"
+  ]
+ ],
+ "HBR_MAJOR": [
+  [
+   "otherMajor",
+   "（その他・主要項目）"
+  ],
+  [
+   "lowWeight",
+   "低体重・フレイル（男性<55kg 女性<50kg）"
+  ],
+  [
+   "ckdSevere",
+   "CKD(重度腎機能低下) eGFR<30mL/min/1.73m²"
+  ],
+  [
+   "anemia",
+   "貧血 Hb<11g/dL(男女共)"
+  ],
+  [
+   "hf",
+   "心不全"
+  ],
+  [
+   "oac",
+   "抗凝固薬の長期服用"
+  ],
+  [
+   "pvd",
+   "PVD"
+  ],
+  [
+   "priorBleeding",
+   "非外傷性出血の既往"
+  ],
+  [
+   "cvd",
+   "脳血管障害(1年以内の外傷性脳出血も含む)"
+  ],
+  [
+   "thrombocytopenia",
+   "血小板減少症 血小板<100×10⁹/L"
+  ],
+  [
+   "malignancy",
+   "活動性悪性腫瘍（1年以内に診断かつ/または現在治療を要する）"
+  ],
+  [
+   "cirrhosis",
+   "門脈圧亢進症を伴う肝硬変"
+  ],
+  [
+   "bleedingDiathesis",
+   "慢性の出血性素因"
+  ],
+  [
+   "surgeryDapt",
+   "DAPT期間中の延期不可能な大手術"
+  ],
+  [
+   "recentSurgery",
+   "PCI施行前30日以内の大きな手術または大きな外傷"
+  ]
+ ],
+ "HBR_MINOR": [
+  [
+   "age75",
+   "年齢(≧75歳)"
+  ],
+  [
+   "ckdModerate",
+   "CKD(中程度腎機能低下) eGFR 30〜59"
+  ],
+  [
+   "mildAnemia",
+   "軽度貧血 Hb 11.0〜12.9g/dL(男女共)"
+  ],
+  [
+   "nsaids",
+   "NSAIDs ステロイド服用"
+  ],
+  [
+   "ischemicStroke",
+   "主要項目に該当しない虚血性脳卒中の既往"
+  ]
+ ],
+ "CREDO_ITEMS": [
+  [
+   "ckd",
+   "CKD(透析またはeGFR<30mL/min/1.73m²)",
+   2
+  ],
+  [
+   "af",
+   "心房細動",
+   2
+  ],
+  [
+   "pvd",
+   "PVD",
+   2
+  ],
+  [
+   "anemia",
+   "貧血(Hb値<11g/dL)",
+   2
+  ],
+  [
+   "age75",
+   "年齢(≧75歳)",
+   1
+  ],
+  [
+   "hf",
+   "心不全",
+   1
+  ],
+  [
+   "dm",
+   "糖尿病",
+   1
+  ],
+  [
+   "cto",
+   "慢性完全閉塞(CTO)",
+   1
+  ]
+ ],
+ "CREDO_POINTS": {
+  "ckd": 2,
+  "af": 2,
+  "pvd": 2,
+  "anemia": 2,
+  "age75": 1,
+  "hf": 1,
+  "dm": 1,
+  "cto": 1
+ },
+ "ST_RISK": [
+  [
+   "firstGenDes",
+   "第1世代DES"
+  ],
+  [
+   "svgStent",
+   "SVGに対するステント"
+  ],
+  [
+   "stents3",
+   "3本以上のステント留置"
+  ],
+  [
+   "priorSt",
+   "DAPT治療下におけるステント血栓症の既往"
+  ],
+  [
+   "lesions3",
+   "3病変以上の治療"
+  ],
+  [
+   "smallVessel",
+   "小血管ステント"
+  ],
+  [
+   "bif2",
+   "分岐部2ステント"
+  ],
+  [
+   "acs",
+   "ACS"
+  ],
+  [
+   "longStent",
+   "総ステント長>60mm"
+  ],
+  [
+   "dmCkdCto",
+   "DM(CKD/CTO)"
+  ]
+ ],
+ "PRESSURE_METRICS": [
+  [
+   "baselinePdPa",
+   "Baseline Pd/Pa"
+  ],
+  [
+   "FFR",
+   "FFR"
+  ],
+  [
+   "iFR",
+   "iFR"
+  ],
+  [
+   "hiFR",
+   "Hyperemic iFR"
+  ],
+  [
+   "RFR",
+   "RFR"
+  ],
+  [
+   "hRFR",
+   "Hyperemic RFR"
+  ],
+  [
+   "DFR",
+   "DFR"
+  ],
+  [
+   "hDFR",
+   "Hyperemic DFR"
+  ],
+  [
+   "dPR",
+   "dPR"
+  ],
+  [
+   "hdPR",
+   "Hyperemic dPR"
+  ],
+  [
+   "ffrAngio",
+   "FFR angio"
+  ],
+  [
+   "cfrThermo",
+   "CFR-thermo"
+  ],
+  [
+   "IMR",
+   "IMR"
+  ],
+  [
+   "tmnRest",
+   "Tmn-rest"
+  ],
+  [
+   "tmnHyper",
+   "Tmn-hyperemia"
+  ],
+  [
+   "PPG",
+   "PPG"
+  ]
+ ],
+ "QCA_METRICS": [
+  [
+   "pctDS",
+   "%Diameter Stenosis"
+  ],
+  [
+   "lesionLength",
+   "Lesion Length"
+  ],
+  [
+   "refDiameter",
+   "Reference Diameter"
+  ],
+  [
+   "mld",
+   "Minimum Lesion Diameter"
+  ],
+  [
+   "plaqueVolume",
+   "Plaque Volume"
+  ]
+ ],
+ "PRESSURE_PHASE": [
+  "診断のみ",
+  "pre PCI",
+  "post PCI"
+ ],
+ "HYPEREMIC_DRUGS": [
+  "ATP",
+  "パパベリン",
+  "ニコランジル",
+  "アデノシン"
+ ],
+ "DOMINANCY": [
+  "Right",
+  "Left",
+  "Balanced"
+ ],
+ "IVUS_METRICS": [
+  [
+   "minLD",
+   "最小内腔径"
+  ],
+  [
+   "maxLD",
+   "最大内腔径"
+  ],
+  [
+   "lumenCSA",
+   "内腔CSA"
+  ],
+  [
+   "vesselCSA",
+   "血管CSA"
+  ],
+  [
+   "plaqueCSA",
+   "プラークCSA"
+  ],
+  [
+   "maxPT",
+   "最大プラーク厚さ"
+  ],
+  [
+   "minPT",
+   "最小プラーク厚さ"
+  ],
+  [
+   "plaqueBurden",
+   "プラーク面積率"
+  ],
+  [
+   "eccentricity",
+   "偏心率"
+  ]
+ ],
+ "IVUS_POS": [
+  [
+   "lesion",
+   "病変部位"
+  ],
+  [
+   "proximal",
+   "Proximal"
+  ],
+  [
+   "distal",
+   "Distal"
+  ]
+ ],
+ "FIRST_ECG": [
+  "VF",
+  "pulseless VT",
+  "PEA",
+  "Asystole",
+  "Sinus",
+  "その他"
+ ],
+ "MACE_LEVEL": [
+  "0",
+  "1",
+  "2",
+  "3"
+ ],
+ "IMAGE_CATEGORIES": [
+  "Cine",
+  "ECG",
+  "X-P",
+  "IVUS",
+  "OCT",
+  "UCG",
+  "CT",
+  "Scinti",
+  "Other"
+ ],
+ "IMAGE_VIEWS": [
+  "RAO30",
+  "LAO45",
+  "RAO30/CAU25",
+  "RAO30/CRA30",
+  "LAO45/CRA25",
+  "LAO45/CAU30",
+  "AP/CRA30",
+  "Spider",
+  "Lateral",
+  "PA",
+  "AP"
+ ],
+ "NYHA": [
+  "I",
+  "II",
+  "III",
+  "IV"
+ ],
+ "CCS": [
+  "I",
+  "II",
+  "III",
+  "IV"
+ ],
+ "CONF_TABS": [
+  [
+   "basic",
+   "基本・血行動態・危険因子"
+  ],
+  [
+   "prevPci",
+   "Previous PCI"
+  ],
+  [
+   "scinti",
+   "Scintigram"
+  ],
+  [
+   "mdct",
+   "MDCT"
+  ],
+  [
+   "ucg",
+   "UCG"
+  ],
+  [
+   "treadmill",
+   "Treadmill/処方"
+  ],
+  [
+   "clinical",
+   "臨床診断/感染症"
+  ],
+  [
+   "history",
+   "既往歴/経過"
+  ],
+  [
+   "dischargeRx",
+   "退院時処方"
+  ]
+ ],
+ "SCINTI_TYPES": [
+  "Tl負荷",
+  "Tc負荷",
+  "BMIPP",
+  "MIBG",
+  "PYP"
+ ],
+ "CAD_RADS": [
+  "0",
+  "1",
+  "2",
+  "3",
+  "4A",
+  "4B",
+  "5",
+  "N"
+ ],
+ "TREADMILL_PROTOCOLS": [
+  "Bruce",
+  "Modified Bruce",
+  "Naughton"
+ ],
+ "TREADMILL_RESULTS": [
+  "陰性",
+  "陽性",
+  "判定不能"
+ ],
+ "DRUG_USAGE": [
+  "1日1回朝食後",
+  "1日2回朝夕食後",
+  "1日3回毎食後",
+  "就寝前",
+  "頓用"
+ ],
+ "CATH_COMP": [
+  [
+   "death",
+   "死亡"
+  ],
+  [
+   "mi",
+   "心筋梗塞"
+  ],
+  [
+   "stroke",
+   "脳卒中"
+  ],
+  [
+   "arrhythmia",
+   "重症不整脈（VT/VF・高度房室ブロック）"
+  ],
+  [
+   "tamponade",
+   "心タンポナーデ"
+  ],
+  [
+   "shock",
+   "心原性ショック"
+  ],
+  [
+   "vascular",
+   "アクセス部位の合併症（血腫・仮性動脈瘤など）"
+  ],
+  [
+   "bleeding",
+   "輸血を要する出血"
+  ],
+  [
+   "contrastReaction",
+   "造影剤アレルギー反応"
+  ],
+  [
+   "cin",
+   "造影剤腎症"
+  ],
+  [
+   "emergencySurgery",
+   "緊急手術"
+  ],
+  [
+   "other",
+   "その他"
+  ]
+ ]
+}

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>システム全体の概念図</title>
+<style>
+@page { size: A3 landscape; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; font-family: "Noto Sans CJK JP", sans-serif; color: #22343c; }
+.page { width: 420mm; height: 297mm; padding: 11mm 13mm 8mm; display: flex; flex-direction: column; }
+.hd { display: flex; align-items: flex-end; justify-content: space-between; border-bottom: 2.5px solid #1f3b57; padding-bottom: 2.5mm; margin-bottom: 5mm; }
+.hd h1 { margin: 0; font-size: 22pt; color: #1f3b57; letter-spacing: .04em; }
+.hd .sub { font-size: 10.5pt; color: #4a5d66; margin-top: 1mm; }
+.hd .meta { text-align: right; font-size: 9pt; color: #5c6e76; line-height: 1.5; }
+.main { flex: 1; min-height: 0; display: grid; grid-template-columns: 52mm 9mm 1fr 9mm 58mm; }
+.arrow { display: flex; align-items: center; justify-content: center; flex-direction: column; color: #5d7b86; font-size: 8pt; gap: 1mm; }
+.arrow b { font-size: 22pt; line-height: 1; color: #5d7b86; }
+.col { display: flex; flex-direction: column; gap: 3.5mm; }
+.card { border: 1.3px solid #c5d1d6; border-radius: 2.5mm; background: #fff; padding: 3mm 3.5mm; }
+.card h3 { margin: 0 0 1.5mm; font-size: 11pt; color: #1f3b57; }
+.card p, .card li { font-size: 8.8pt; line-height: 1.5; margin: 0; }
+.card ul { margin: 0; padding-left: 4.5mm; }
+.who { background: #fff7d6; border-color: #c9a227; }
+.who .role { display: flex; gap: 2mm; align-items: baseline; margin: 1.2mm 0; }
+.who .role b { min-width: 13mm; font-size: 10pt; }
+.who .role span { font-size: 8.3pt; color: #4a4030; }
+.out { background: #f3ecf8; border-color: #8a63b0; }
+.sys { border: 2.5px solid #1f3b57; border-radius: 4mm; background: #f7fafc; padding: 4mm 5mm 4mm; display: flex; flex-direction: column; gap: 4mm; position: relative; }
+.sys > .title { position: absolute; top: -4.2mm; left: 8mm; background: #1f3b57; color: #fff; font-size: 12pt; font-weight: 700; padding: 1mm 5mm; border-radius: 2mm; }
+.flow { display: flex; align-items: stretch; gap: 0; margin-top: 2mm; }
+.step { flex: 1; background: #e6f0fa; border: 1.3px solid #5b8cc0; padding: 2mm 2.5mm; text-align: center; position: relative; margin-right: 5mm; border-radius: 1.5mm; }
+.step:last-child { margin-right: 0; }
+.step:not(:last-child)::after { content: "▶"; position: absolute; right: -4.6mm; top: 50%; transform: translateY(-50%); color: #5b8cc0; font-size: 10pt; }
+.step b { display: block; font-size: 10.5pt; color: #1f3b57; }
+.step span { font-size: 8pt; color: #3d5566; line-height: 1.35; display: block; margin-top: .6mm; }
+.step .no { display: inline-block; background: #1f3b57; color: #fff; border-radius: 50%; width: 5mm; height: 5mm; line-height: 5mm; font-size: 8pt; margin-bottom: .6mm; }
+.band-label { font-size: 9.5pt; font-weight: 700; color: #1f3b57; margin-bottom: -2mm; }
+.mid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 4mm; flex: 1; min-height: 0; }
+.core { background: #ffffff; border: 2px solid #c9772e; border-radius: 3mm; padding: 3mm 4mm; display: flex; flex-direction: column; }
+.core h3 { margin: 0 0 2mm; font-size: 12pt; color: #8a4f15; }
+.ent { display: flex; align-items: center; gap: 3mm; margin-bottom: 2.5mm; }
+.ebox { border: 1.5px solid #c9772e; background: #fdf1e2; border-radius: 2mm; padding: 1.6mm 3mm; font-size: 9.5pt; font-weight: 700; text-align: center; }
+.ebox small { display: block; font-weight: 400; font-size: 7.8pt; color: #6b4a2a; }
+.rel { font-size: 8pt; color: #8a4f15; text-align: center; line-height: 1.2; }
+.rel b { font-size: 13pt; display: block; line-height: 1; }
+.secs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6mm; margin: 1mm 0 2.5mm; }
+.sec { border: 1px solid #e0b98c; border-radius: 1.5mm; background: #fffaf3; font-size: 8.6pt; padding: 1.2mm 2mm; }
+.sec b { font-size: 9pt; }
+.lesion { border: 1px dashed #c9772e; border-radius: 2mm; padding: 2mm 3mm; font-size: 8.6pt; line-height: 1.45; background: #fffdf9; }
+.right { display: flex; flex-direction: column; gap: 3mm; }
+.guard { background: #eaf3ec; border-color: #4c9a5a; }
+.guard .g { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5mm; }
+.guard .g div { background: #fff; border: 1px solid #a9cfb2; border-radius: 1.5mm; padding: 1.2mm 2mm; font-size: 8.3pt; line-height: 1.35; }
+.guard .g b { font-size: 9pt; color: #2e6b3a; display: block; }
+.help { background: #e6f0fa; border-color: #5b8cc0; }
+.tech { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 2mm; }
+.tech .t { border: 1.3px solid #7f939c; border-radius: 2mm; padding: 1.8mm 2.5mm; background: #fff; font-size: 8.5pt; line-height: 1.4; text-align: center; }
+.tech .t b { font-size: 9.5pt; display: block; color: #1f3b57; }
+.tech .db { border-radius: 50% / 14%; border-color: #4c9a5a; background: #eaf3ec; }
+.tech .ar { color: #c9772e; font-size: 8pt; text-align: center; }
+.tech .ar b { font-size: 14pt; display: block; line-height: 1; }
+.ext { margin-top: 4mm; border: 1.5px dashed #a8b1b5; border-radius: 3mm; padding: 2.5mm 4mm; display: flex; align-items: center; gap: 4mm; color: #6c777c; }
+.ext h3 { margin: 0; font-size: 10pt; white-space: nowrap; }
+.ext .items { display: flex; gap: 2.5mm; flex-wrap: wrap; }
+.ext .items span { border: 1px dashed #a8b1b5; border-radius: 1.5mm; padding: .8mm 2.5mm; font-size: 8.5pt; }
+.ft { margin-top: 2.5mm; font-size: 8pt; color: #7a8a91; display: flex; justify-content: space-between; }
+.num { display: flex; gap: 2mm; flex-wrap: wrap; }
+.num div { flex: 1; min-width: 20mm; text-align: center; border: 1px solid #c5d1d6; border-radius: 1.5mm; padding: 1mm; background: #fff; }
+.num b { display: block; font-size: 13pt; color: #1f3b57; line-height: 1.2; }
+.num span { font-size: 7.5pt; color: #4a5d66; }
+</style></head><body>
+<div class="page">
+  <div class="hd"><div><h1>システム全体の概念図</h1><div class="sub">だれが・何を・どう使い、どんなデータを、どう守って、何を出すのか ― 心カテーテルレポートシステムの全体像</div></div>
+    <div class="meta">心カテーテルレポートシステム（cate-report）<br>CP-01　作成日 2026-12-01<br>ソース：cathreport（frontend/src・backend-node/src）</div></div>
+
+  <div class="main">
+    <!-- 利用者 -->
+    <div class="col">
+      <div class="card who"><h3>利用者（4 つの役割）</h3>
+        <div class="role"><b>管理者</b><span>全操作・マスタ・選択値マスタ・監査ログ・患者削除</span></div>
+        <div class="role"><b>医師</b><span>入力・保存・確定・照合・レポート削除</span></div>
+        <div class="role"><b>秘書</b><span>入力・保存（確定・照合はできない）</span></div>
+        <div class="role"><b>閲覧</b><span>見るだけ（全項目ロック）</span></div>
+      </div>
+      <div class="card"><h3>使う場面</h3><ul>
+        <li>カテ検査・PCI の記録をつける</li>
+        <li>医師が内容を確定し、照合する</li>
+        <li>検査報告書を印刷して渡す</li>
+        <li>カンファレンス・MACE・Restudy で経過を追う</li>
+        <li>件数・成功率などを集計する</li></ul></div>
+      <div class="card"><h3>使う環境</h3><ul>
+        <li>院内の PC の Web ブラウザ</li>
+        <li>ID・パスワードでログイン</li>
+        <li>表示言語：日本語・英語・中国語</li></ul></div>
+    </div>
+    <div class="arrow"><b>▶</b>操作<br>入力</div>
+
+    <!-- システム -->
+    <div class="sys"><div class="title">心カテーテルレポートシステム</div>
+      <div class="band-label">業務の流れ</div>
+      <div class="flow">
+        <div class="step"><i class="no">1</i><b>ログイン</b><span>役割を確認</span></div>
+        <div class="step"><i class="no">2</i><b>探す・開く</b><span>一覧・検索<br>新規作成</span></div>
+        <div class="step"><i class="no">3</i><b>入力する</b><span>12 画面で記録<br>自動計算・判定</span></div>
+        <div class="step"><i class="no">4</i><b>保存する</b><span>必須チェック<br>サーバーで検査</span></div>
+        <div class="step"><i class="no">5</i><b>確定・照合</b><span>医師・管理者<br>以後は編集ロック</span></div>
+        <div class="step"><i class="no">6</i><b>出す・追う</b><span>報告書・集計<br>MACE・Restudy</span></div>
+      </div>
+
+      <div class="mid">
+        <div class="core"><h3>中心となるデータ：カテレポート</h3>
+          <div class="ent">
+            <div class="ebox">患者<small>患者 ID・氏名・属性・危険因子</small></div>
+            <div class="rel"><b>⟶</b>1 人に<br>複数の検査</div>
+            <div class="ebox" style="flex:1">カテレポート（1 検査 ＝ 1 文書）<small>管理情報（施行日・状態・照合・登録履歴・版）＋ 9 つのセクション</small></div>
+          </div>
+          <div class="secs">
+            <div class="sec"><b>カテ記録</b>　検査情報・採血・血行動態</div>
+            <div class="sec"><b>CAG/LVG</b>　冠動脈造影・左室造影</div>
+            <div class="sec"><b>PCI</b>　治療・病変・Device・J-PCI</div>
+            <div class="sec"><b>Pressure/IVUS</b>　FFR・血管内超音波</div>
+            <div class="sec"><b>画像</b>　検査画像</div>
+            <div class="sec"><b>PCPS</b>　補助循環</div>
+            <div class="sec"><b>カンファレンス</b>　検討・方針</div>
+            <div class="sec"><b>MACE</b>　事後のイベント</div>
+            <div class="sec"><b>Restudy</b>　再検査</div>
+          </div>
+          <div class="lesion"><b>病変を軸にしたつながり：</b>CAG で見つけた病変 → PCI で治療（病変ごとに Device 最大 10）→ Pressure/IVUS・画像で評価。同じ病変を各画面で番号・名前で結びつける。<br>
+            <b>マスタ：</b>医師・施設などのマスタと、選択肢を管理する選択値マスタ（40 カテゴリ）。保存はコード、表示は言語に合わせる。</div>
+          <div class="num" style="margin-top:2.5mm">
+            <div><b>12</b><span>画面</span></div><div><b>1,148</b><span>入力項目</span></div><div><b>9</b><span>セクション</span></div><div><b>40</b><span>選択値カテゴリ</span></div><div><b>3</b><span>表示言語</span></div>
+          </div>
+        </div>
+
+        <div class="right">
+          <div class="card guard"><h3>データを守る 6 つのしくみ</h3>
+            <div class="g">
+              <div><b>① 認証</b>ID・パスワード。5 回失敗で 15 分ロック</div>
+              <div><b>② 権限</b>4 役割 × 9 権限。最終の判断はサーバー</div>
+              <div><b>③ 確定ロック</b>確定後は状態・照合・登録者以外を変更不可</div>
+              <div><b>④ 同時更新の検知</b>版（version）が違えば保存しない</div>
+              <div><b>⑤ 登録履歴</b>だれがいつ保存したか。追加のみ</div>
+              <div><b>⑥ 監査ログ</b>閲覧・変更・ログインを記録。変わった項目も</div>
+            </div></div>
+          <div class="card help"><h3>入力を助けるしくみ</h3><ul>
+            <li>変更すると保存ボタンが赤く点滅。移動の確認で「キャンセル」すると変えた欄を黄色表示</li>
+            <li>保存せずに画面を移ると確認（取消／キャンセル）</li>
+            <li>BSA・EF などの自動計算、臨床の判定（clinical）</li>
+            <li>確定前の確認：未入力・自動判定との違いを表示</li>
+            <li>繰り返し項目は追加・削除（最大数まで）</li></ul></div>
+        </div>
+      </div>
+
+      <div><div class="band-label" style="margin-bottom:1.5mm">しくみ（構成）</div>
+        <div class="tech">
+          <div class="t"><b>画面（FrontEnd）</b>React ＋ TypeScript の Web アプリ<br>編集中の写し（draft）で入力を保持</div>
+          <div class="ar"><b>⇄</b>HTTPS / JSON<br>トークン付き</div>
+          <div class="t"><b>サーバー（BackEnd）</b>Node.js ＋ Express<br>認証・権限・業務ルール・監査</div>
+          <div class="ar"><b>⇄</b>読み書き</div>
+          <div class="t db"><b>データベース</b>MongoDB 7<br>患者・レポート・マスタ・監査ログ</div>
+        </div>
+        <div style="font-size:8.2pt;color:#4a5d66;margin-top:1.5mm">デモ版は、サーバーを使わずブラウザ内（Local Storage）に保存して同じ画面を体験できる。本番は設定（config.js）で保存先をサーバーに固定。</div>
+      </div>
+    </div>
+
+    <div class="arrow"><b>▶</b>出力</div>
+    <!-- 出力 -->
+    <div class="col">
+      <div class="card out"><h3>出すもの</h3><ul>
+        <li><b>検査報告書</b>（A4・印刷／PDF）</li>
+        <li><b>集計</b>：PCI 件数・緊急・確定・照合済・病変数・成功率</li>
+        <li><b>CSV</b>：監査ログ・レポートの変更履歴</li></ul></div>
+      <div class="card out"><h3>記録として残るもの</h3><ul>
+        <li>保存されたカテレポート（確定・照合の状態つき）</li>
+        <li>登録履歴（保存した人・日時）</li>
+        <li>監査ログ（だれが・いつ・何を見て、何を変えたか）</li>
+        <li>選択値マスタの変更前の内容</li></ul></div>
+      <div class="card"><h3>このシステムの考え方</h3><ul>
+        <li>紙の様式に合わせた 1 画面の高密度な入力</li>
+        <li>1 検査を 1 文書で持ち、読込時に古い形式も整える（移行不要）</li>
+        <li>入力を失わない（保存までは写しで編集）</li>
+        <li>だれが何をしたかを必ず残す</li></ul></div>
+    </div>
+  </div>
+
+  <div class="ext"><h3>範囲外（未接続）</h3>
+    <div class="items"><span>電子カルテ・病歴総括</span><span>検査システム（採血の取得）</span><span>ポリグラフ（数値の取得）</span><span>J-PCI レジストリへの送信</span><span>DICOM 画像サーバー</span><span>利用者管理の画面（users.json で管理）</span></div></div>
+  <div class="ft"><span>ソースコードにもとづいて作成。詳細はデータフロー図（DF-01）・ワークフロー図（WF-01）・アプリ構成図（AR-01）を参照。</span><span>A3 横</span></div>
+</div></body></html>

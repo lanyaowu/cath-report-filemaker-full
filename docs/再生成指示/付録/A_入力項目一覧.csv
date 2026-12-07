@@ -1,0 +1,1063 @@
+﻿No,画面,区分・タブ,項目名,項目パス（DB）,データ型,入力形式,選択肢・入力候補,単位,繰返し,繰返しの種類,最大展開数,必須,備考（共有・入力条件・算出・基準値）
+1,全画面ヘッダ,レポートヘッダ,施行日,report.header.studyDate,string,日付,,,,,1,○,【編集】カテ記録・患者情報入力　【参照のみ】全画面ヘッダ
+2,全画面ヘッダ,レポートヘッダ,Cine.No,report.header.cineNo,string,文字入力,,,,,1,,【編集】カテ記録・患者情報入力　【参照のみ】全画面ヘッダ
+3,全画面ヘッダ,レポートヘッダ,PCI.No,report.header.pciNo,string,文字入力,,,,,1,,【編集】カテ記録・患者情報入力・PCI　【参照のみ】全画面ヘッダ
+4,全画面ヘッダ,レポートヘッダ,AccessionNo.,report.header.accessionNo,string,文字入力,,,,,1,,
+5,全画面ヘッダ,レポートヘッダ,秘書入力確認チェック,report.header.secretaryChecked,boolean,チェックボックス,,,,,1,,
+6,全画面ヘッダ,レポートヘッダ,サマリー,report.header.summary,boolean,チェックボックス,,,,,1,,
+7,全画面ヘッダ,レポートヘッダ,提出,report.header.submitted,boolean,チェックボックス,,,,,1,,
+8,全画面ヘッダ,レポートヘッダ,QCA,report.header.qca,boolean,チェックボックス,,,,,1,,
+9,全画面ヘッダ,レポートヘッダ,登録者,report.header.registrant,string,プルダウン（トップバー）,,,,,1,,
+10,全画面ヘッダ／患者情報入力,基本情報,患者ID,patient.patientId,string,文字入力,,,,,1,○,【編集】患者情報入力・カテ記録　【参照のみ】全画面ヘッダ
+11,全画面ヘッダ／患者情報入力,基本情報,氏名,patient.name,string,文字入力,,,,,1,○,【編集】患者情報入力・カテ記録　【参照のみ】全画面ヘッダ
+12,全画面ヘッダ／患者情報入力,基本情報,フリガナ,patient.kana,string,文字入力,,,,,1,,【編集】患者情報入力・カテ記録　【参照のみ】全画面ヘッダ
+13,全画面ヘッダ／患者情報入力,基本情報,性別,patient.sex,string,ラジオボタン,M / F,,,,1,,【編集】患者情報入力・カテ記録　【参照のみ】全画面ヘッダ
+14,全画面ヘッダ／患者情報入力,基本情報,生年月日,patient.birthDate,string,日付,,,,,1,,【編集】患者情報入力・カテ記録　【参照のみ】全画面ヘッダ
+15,患者情報入力,システム,内部ID,patient.id,string,自動設定,,,,,1,,
+16,患者情報入力,基本情報,血液型,patient.bloodType,string,プルダウン,A / B / O / AB,,,,1,,
+17,患者情報入力,基本情報,Rh,patient.rh,string,プルダウン,+ / -,,,,1,,
+18,患者情報入力,基本情報,郵便番号,patient.zip,string,文字入力,,,,,1,,
+19,患者情報入力,基本情報,住所,patient.address,string,文字入力,,,,,1,,
+20,患者情報入力,基本情報,電話,patient.phone,string,文字入力,,,,,1,,
+21,患者情報入力,基本情報,携帯,patient.mobile,string,文字入力,,,,,1,,
+22,患者情報入力,緊急連絡先・保険,連絡先氏名,patient.emergency.name,string,文字入力,,,,,1,,
+23,患者情報入力,緊急連絡先・保険,続柄,patient.emergency.relation,string,文字入力,妻 / 夫 / 長男 / 長女 / 次男 / 次女 / その他,,,,1,,
+24,患者情報入力,緊急連絡先・保険,連絡先電話,patient.emergency.phone,string,文字入力,,,,,1,,
+25,患者情報入力,緊急連絡先・保険,保険種別,patient.insurance.type,string,プルダウン,社保 / 国保 / 後期高齢 / 生保 / 自費,,,,1,,
+26,患者情報入力,緊急連絡先・保険,保険者番号,patient.insurance.number,string,文字入力,,,,,1,,
+27,患者情報入力,アレルギー,造影剤,patient.allergy.contrast,boolean,チェックボックス,,,,,1,,
+28,患者情報入力,アレルギー,造影剤アレルギー 詳細,patient.allergy.contrastDetail,string,文字入力,,,,,1,,
+29,患者情報入力,アレルギー,薬剤,patient.allergy.drug,boolean,チェックボックス,,,,,1,,
+30,患者情報入力,アレルギー,薬剤アレルギー 薬剤名,patient.allergy.drugDetail,string,文字入力,,,,,1,,
+31,患者情報入力,アレルギー,ラテックス,patient.allergy.latex,boolean,チェックボックス,,,,,1,,
+32,患者情報入力,アレルギー,ヨード,patient.allergy.iodine,boolean,チェックボックス,,,,,1,,
+33,患者情報入力,アレルギー,食物,patient.allergy.food,string,文字入力,,,,,1,,
+34,患者情報入力,感染症,HBs抗原,patient.infection.hbs,string,ラジオボタン,− / + / 不明,,,,1,,【編集】患者情報入力　【参照のみ】カンファレンス（臨床診断/感染症）
+35,患者情報入力,感染症,HCV抗体,patient.infection.hcv,string,ラジオボタン,− / + / 不明,,,,1,,【編集】患者情報入力　【参照のみ】カンファレンス（臨床診断/感染症）
+36,患者情報入力,感染症,HIV,patient.infection.hiv,string,ラジオボタン,− / + / 不明,,,,1,,【編集】患者情報入力　【参照のみ】カンファレンス（臨床診断/感染症）
+37,患者情報入力,感染症,梅毒,patient.infection.syphilis,string,ラジオボタン,− / + / 不明,,,,1,,【編集】患者情報入力　【参照のみ】カンファレンス（臨床診断/感染症）
+38,患者情報入力,感染症,MRSA,patient.infection.mrsa,string,ラジオボタン,− / + / 不明,,,,1,,【編集】患者情報入力　【参照のみ】カンファレンス（臨床診断/感染症）
+39,患者情報入力,主治医・紹介元,主治医,patient.primaryDoctor,string,文字入力,（マスタ：術者・医師）,,,,1,,
+40,患者情報入力,主治医・紹介元,病棟,patient.ward,string,文字入力,CCU / ICU / 5東 / 5西 / 6東 / 6西,,,,1,,
+41,患者情報入力,主治医・紹介元,紹介病院,patient.referral.hospital,string,文字入力,（マスタ：紹介病院）,,,,1,,
+42,患者情報入力,主治医・紹介元,紹介医,patient.referral.doctor,string,文字入力,,,,,1,,
+43,患者情報入力,主治医・紹介元,DNAR,patient.dnar,boolean,チェックボックス,,,,,1,,
+44,患者情報入力,既往歴・家族歴・内服,既往歴,patient.pastHistory,string,複数行テキスト,,,,,1,,【編集】患者情報入力　【参照のみ】カンファレンス（既往歴/経過）
+45,患者情報入力,既往歴・家族歴・内服,家族歴,patient.familyHistory,string,複数行テキスト,,,,,1,,
+46,患者情報入力,既往歴・家族歴・内服,常用薬,patient.medicationNote,string,複数行テキスト,,,,,1,,
+47,患者情報入力,既往歴・家族歴・内服,備考,patient.notes,string,複数行テキスト,,,,,1,,
+48,患者情報入力,病歴総括（入院歴）,入院日,patient.admissions[].admitDate,string,日付,,,入院歴×可変,件数制限なし,1,,カンファレンス（病歴総括）で参照
+49,患者情報入力,病歴総括（入院歴）,退院日,patient.admissions[].dischargeDate,string,日付,,,入院歴×可変,件数制限なし,1,,カンファレンス（病歴総括）で参照
+50,患者情報入力,病歴総括（入院歴）,入院主治医,patient.admissions[].doctor,string,文字入力,（マスタ：術者・医師）,,入院歴×可変,件数制限なし,1,,カンファレンス（病歴総括）で参照
+51,患者情報入力,病歴総括（入院歴）,診断,patient.admissions[].diagnosis,string,文字入力,,,入院歴×可変,件数制限なし,1,,カンファレンス（病歴総括）で参照
+52,患者情報入力,病歴総括（入院歴）,要約,patient.admissions[].summary,string,文字入力,,,入院歴×可変,件数制限なし,1,,カンファレンス（病歴総括）で参照
+53,患者情報入力,システム,作成日時,patient.createdAt,string,自動設定,,,,,1,,
+54,患者情報入力,システム,更新日時,patient.updatedAt,string,自動設定,,,,,1,,
+55,サイドメニュー／システム,レポート管理,レポートID,report.id,string,自動設定,,,,,1,,
+56,サイドメニュー／システム,レポート管理,患者参照(patients._id),report.patientRef,string,自動設定,,,,,1,,
+57,サイドメニュー／システム,レポート管理,ステータス(入力中/確定),report.status,string,ボタン切替（サイドメニュー）,有 / 無 / 不明,,,,1,,
+58,サイドメニュー／システム,レポート管理,照合済,report.verified,boolean,ボタン切替（サイドメニュー）,,,,,1,,
+59,サイドメニュー／システム,レポート管理,作成日時,report.createdAt,string,自動設定,,,,,1,,
+60,サイドメニュー／システム,レポート管理,更新日時,report.updatedAt,string,自動設定,,,,,1,,
+61,カテ記録,検査情報,待機/緊急,report.cathRecord.exam.urgency,string,ラジオボタン,待機 / 緊急,,,,1,,
+62,カテ記録,検査情報,総カテ回数,report.cathRecord.exam.totalCathCount,string,数値入力,,回,,,1,,
+63,カテ記録,検査情報,CAG,report.cathRecord.exam.purposes.CAG,boolean,チェックボックス,,,,,1,,
+64,カテ記録,検査情報,PCI,report.cathRecord.exam.purposes.PCI,boolean,チェックボックス,,,,,1,,
+65,カテ記録,検査情報,S-G,report.cathRecord.exam.purposes.SG,boolean,チェックボックス,,,,,1,,
+66,カテ記録,検査情報,EVT,report.cathRecord.exam.purposes.EVT,boolean,チェックボックス,,,,,1,,
+67,カテ記録,検査情報,Follow-up,report.cathRecord.exam.purposes.followUp,boolean,チェックボックス,,,,,1,,一覧の FollowUp 列に表示
+68,カテ記録,検査情報,その他1,report.cathRecord.exam.purposes.other1,boolean,チェックボックス,,,,,1,,
+69,カテ記録,検査情報,その他2,report.cathRecord.exam.purposes.other2,boolean,チェックボックス,,,,,1,,
+70,カテ記録,検査情報,Follow-up 理由,report.cathRecord.exam.followUpReason,string,文字入力,,,,,1,,Follow-up チェック時に入力可
+71,カテ記録,検査情報,その他1 内容,report.cathRecord.exam.other1Text,string,文字入力,,,,,1,,その他1 チェック時に入力可
+72,カテ記録,検査情報,その他2 内容,report.cathRecord.exam.other2Text,string,文字入力,,,,,1,,その他2 チェック時に入力可
+73,カテ記録,検査情報,検査項目,report.cathRecord.exam.examItems,string,文字入力,CAG / LVG / AOG / RHC / PCI / EVT / IVUS / OCT/OFDI / Pressure study / FFR / iFR / RFR / Ach負荷 / Biopsy / temporary PM / PCPS / IABP / Impella,,,,1,,
+74,カテ記録,検査情報,疾病,report.cathRecord.exam.disease,string,文字入力,AP / u-AP / SAP / AMI / OMI / SMI / VSA / CSA / HF / DCM / HCM / HOCM / VT / SSS / AVB / AS / MR / LEAD / AAA / 虚血性心疾患疑い,,,,1,,
+75,カテ記録,検査情報,診断,report.cathRecord.exam.diagnosis,string,文字入力,,,,,1,,
+76,カテ記録,検査情報,治療方針 (冠動脈病変),report.cathRecord.exam.treatmentPolicy,string,複数行テキスト,,,,,1,,
+77,カテ記録,検査情報,CCUホットライン,report.cathRecord.exam.flags.ccuHotline,boolean,チェックボックス,,,,,1,,
+78,カテ記録,検査情報,ImpressiveCase,report.cathRecord.exam.flags.impressiveCase,boolean,チェックボックス,,,,,1,,
+79,カテ記録,検査情報,PTCRA,report.cathRecord.exam.flags.ptcra,boolean,チェックボックス,,,,,1,,
+80,カテ記録,検査情報,Pressurewire(iFR),report.cathRecord.exam.flags.pwIfr,boolean,チェックボックス,,,,,1,,
+81,カテ記録,検査情報,Pressurewire(RFR),report.cathRecord.exam.flags.pwRfr,boolean,チェックボックス,,,,,1,,
+82,カテ記録,検査情報,Ach provocation,report.cathRecord.exam.flags.achProvocation,boolean,チェックボックス,,,,,1,,
+83,カテ記録,検査情報,CFR IMR,report.cathRecord.exam.flags.cfrImr,boolean,チェックボックス,,,,,1,,
+84,カテ記録,検査情報,PPG,report.cathRecord.exam.flags.ppg,boolean,チェックボックス,,,,,1,,
+85,カテ記録,検査情報,担癌患者,report.cathRecord.exam.cancer,boolean,チェックボックス,,,,,1,,
+86,カテ記録,検査情報,癌の名称,report.cathRecord.exam.cancerName,string,文字入力,,,,,1,,担癌患者 チェック時に入力可
+87,カテ記録,検査情報,大動脈疾患,report.cathRecord.exam.aorticDisease,boolean,チェックボックス,,,,,1,,
+88,カテ記録,検査情報,大動脈疾患分類,report.cathRecord.exam.aorticDiseaseType,string,文字入力,胸部大動脈瘤 / 腹部大動脈瘤 / 大動脈解離 Stanford A / 大動脈解離 Stanford B / 大動脈弁狭窄症 / その他,,,,1,,大動脈疾患 チェック時に入力可
+89,カテ記録,検査情報,アプローチ,report.cathRecord.exam.approach,string,文字入力,Rt Radial / Lt Radial / Rt Femoral / Lt Femoral / Rt Brachial / Lt Brachial / Distal Radial(Rt) / Distal Radial(Lt),,,,1,,
+90,カテ記録,検査情報,シース,report.cathRecord.exam.sheath.name,string,文字入力,Glidesheath Slender / Radifocus / Super Sheath / Parent Plus / Prelude,,,,1,,
+91,カテ記録,検査情報,シースサイズ(Fr),report.cathRecord.exam.sheath.size,string,文字入力,4 / 5 / 6 / 7 / 8,Fr,,,1,,
+92,カテ記録,検査情報,造影剤,report.cathRecord.exam.contrast.agent,string,文字入力,イオパミロン370 / オムニパーク350 / オプチレイ350 / ビジパーク320 / イオメロン350,,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）
+93,カテ記録,検査情報,造影使用量(ml),report.cathRecord.exam.contrast.volume,string,数値入力,,ml,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）
+94,カテ記録,検査情報,透視時間,report.cathRecord.exam.fluoroTime,string,数値入力,,分,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）
+95,カテ記録,検査情報,総線量,report.cathRecord.exam.totalDose,string,数値入力,,mGy,,,1,,
+96,カテ記録,検査情報,手技開始,report.cathRecord.exam.startTime,string,時刻,,,,,1,,
+97,カテ記録,検査情報,終了,report.cathRecord.exam.endTime,string,時刻,,,,,1,,
+98,カテ記録,主治医・術者・紹介医,主治医,report.cathRecord.doctors.attending,string,文字入力,（マスタ：術者・医師）,,,,1,,
+99,カテ記録,主治医・術者・紹介医,外来主治医,report.cathRecord.doctors.outpatient,string,文字入力,（マスタ：術者・医師）,,,,1,,
+100,カテ記録,主治医・術者・紹介医,術者（3名）,report.cathRecord.doctors.operators[],string,文字入力,（マスタ：術者・医師）,,術者×3,固定枠,3,,
+101,カテ記録,主治医・術者・紹介医,助手（3名）,report.cathRecord.doctors.assistants[],string,文字入力,（マスタ：術者・医師）,,助手×3,固定枠,3,,
+102,カテ記録,主治医・術者・紹介医,紹介病院,report.cathRecord.doctors.referralHospital,string,文字入力,（マスタ：紹介病院）,,,,1,,
+103,カテ記録,主治医・術者・紹介医,紹介医,report.cathRecord.doctors.referralDoctor,string,文字入力,,,,,1,,
+104,カテ記録,Hemodynamics,RA 収縮期,report.cathRecord.hemo.pressures.RA.s,string,数値入力（3値の1つ）,,mmHg,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+105,カテ記録,Hemodynamics,RA 拡張期,report.cathRecord.hemo.pressures.RA.d,string,数値入力（3値の1つ）,,mmHg,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+106,カテ記録,Hemodynamics,RA 平均,report.cathRecord.hemo.pressures.RA.m,string,数値入力（3値の1つ）,,mmHg,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+107,カテ記録,Hemodynamics,RV 収縮期,report.cathRecord.hemo.pressures.RV.s,string,数値入力（3値の1つ）,,mmHg,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+108,カテ記録,Hemodynamics,RV 拡張期,report.cathRecord.hemo.pressures.RV.d,string,数値入力（3値の1つ）,,mmHg,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+109,カテ記録,Hemodynamics,RV 平均,report.cathRecord.hemo.pressures.RV.m,string,数値入力（3値の1つ）,,mmHg,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+110,カテ記録,Hemodynamics,PA 収縮期,report.cathRecord.hemo.pressures.PA.s,string,数値入力（3値の1つ）,,mmHg,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+111,カテ記録,Hemodynamics,PA 拡張期,report.cathRecord.hemo.pressures.PA.d,string,数値入力（3値の1つ）,,mmHg,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+112,カテ記録,Hemodynamics,PA 平均,report.cathRecord.hemo.pressures.PA.m,string,数値入力（3値の1つ）,,mmHg,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+113,カテ記録,Hemodynamics,PCW 収縮期,report.cathRecord.hemo.pressures.PCW.s,string,数値入力（3値の1つ）,,mmHg,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+114,カテ記録,Hemodynamics,PCW 拡張期,report.cathRecord.hemo.pressures.PCW.d,string,数値入力（3値の1つ）,,mmHg,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+115,カテ記録,Hemodynamics,PCW 平均,report.cathRecord.hemo.pressures.PCW.m,string,数値入力（3値の1つ）,,mmHg,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+116,カテ記録,Hemodynamics,LV 収縮期,report.cathRecord.hemo.pressures.LV.s,string,数値入力（3値の1つ）,,mmHg,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+117,カテ記録,Hemodynamics,LV 拡張期,report.cathRecord.hemo.pressures.LV.d,string,数値入力（3値の1つ）,,mmHg,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+118,カテ記録,Hemodynamics,LV 平均,report.cathRecord.hemo.pressures.LV.m,string,数値入力（3値の1つ）,,mmHg,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+119,カテ記録,Hemodynamics,LVpost 収縮期,report.cathRecord.hemo.pressures.LVpost.s,string,数値入力（3値の1つ）,,mmHg,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+120,カテ記録,Hemodynamics,LVpost 拡張期,report.cathRecord.hemo.pressures.LVpost.d,string,数値入力（3値の1つ）,,mmHg,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+121,カテ記録,Hemodynamics,LVpost 平均,report.cathRecord.hemo.pressures.LVpost.m,string,数値入力（3値の1つ）,,mmHg,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+122,カテ記録,Hemodynamics,Ao 収縮期,report.cathRecord.hemo.pressures.Ao.s,string,数値入力（3値の1つ）,,mmHg,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+123,カテ記録,Hemodynamics,Ao 拡張期,report.cathRecord.hemo.pressures.Ao.d,string,数値入力（3値の1つ）,,mmHg,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+124,カテ記録,Hemodynamics,Ao 平均,report.cathRecord.hemo.pressures.Ao.m,string,数値入力（3値の1つ）,,mmHg,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+125,カテ記録,Hemodynamics,Ao pre 収縮期,report.cathRecord.hemo.pressures.AoPre.s,string,数値入力（3値の1つ）,,mmHg,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+126,カテ記録,Hemodynamics,Ao pre 拡張期,report.cathRecord.hemo.pressures.AoPre.d,string,数値入力（3値の1つ）,,mmHg,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+127,カテ記録,Hemodynamics,Ao pre 平均,report.cathRecord.hemo.pressures.AoPre.m,string,数値入力（3値の1つ）,,mmHg,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+128,カテ記録,Hemodynamics,HR,report.cathRecord.hemo.values.HR,string,数値入力,,,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+129,カテ記録,Hemodynamics,CO,report.cathRecord.hemo.values.CO,string,数値入力,,,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+130,カテ記録,Hemodynamics,CI,report.cathRecord.hemo.values.CI,string,数値入力,,,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+131,カテ記録,Hemodynamics,SV,report.cathRecord.hemo.values.SV,string,数値入力,,,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+132,カテ記録,Hemodynamics,SI,report.cathRecord.hemo.values.SI,string,数値入力,,,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+133,カテ記録,Hemodynamics,dp/dt,report.cathRecord.hemo.values.dpdt,string,数値入力,,,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+134,カテ記録,Hemodynamics,MVG,report.cathRecord.hemo.values.MVG,string,数値入力,,,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+135,カテ記録,Hemodynamics,MVA,report.cathRecord.hemo.values.MVA,string,数値入力,,,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+136,カテ記録,Hemodynamics,AVG,report.cathRecord.hemo.values.AVG,string,数値入力,,,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+137,カテ記録,Hemodynamics,AVA,report.cathRecord.hemo.values.AVA,string,数値入力,,,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+138,カテ記録,Hemodynamics,L→R,report.cathRecord.hemo.values.LtoR,string,数値入力,,,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+139,カテ記録,Hemodynamics,R→L,report.cathRecord.hemo.values.RtoL,string,数値入力,,,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+140,カテ記録,Hemodynamics,Qp/Qs,report.cathRecord.hemo.values.QpQs,string,数値入力,,,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+141,カテ記録,Hemodynamics,Rp/Rs,report.cathRecord.hemo.values.RpRs,string,数値入力,,,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+142,カテ記録,転帰および予後など,死亡日,report.cathRecord.prognosis.deathDate,string,日付,,,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+143,カテ記録,転帰および予後など,確認日,report.cathRecord.prognosis.confirmDate,string,日付,,,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+144,カテ記録,転帰および予後など,確認者,report.cathRecord.prognosis.confirmer,string,文字入力,（マスタ：術者・医師）,,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+145,カテ記録,転帰および予後など,予後コメント,report.cathRecord.prognosis.comment,string,複数行テキスト,,,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+146,カテ記録,転帰および予後など,転帰日,report.cathRecord.prognosis.transferDate,string,日付,,,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+147,カテ記録,転帰および予後など,MACEと当院経過関係,report.cathRecord.prognosis.maceRelation,string,文字入力,当院通院中 / 紹介元通院 / 転院 / 死亡 / 不明,,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+148,カテ記録,転帰および予後など,AngioFU対象外理由,report.cathRecord.prognosis.angioFuExclude,string,文字入力,高齢 / 腎機能障害 / 本人希望せず / 他院フォロー / 死亡,,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+149,カテ記録,転帰および予後など,AngioFU対象外理由2,report.cathRecord.prognosis.angioFuExclude2,string,文字入力,,,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+150,カテ記録,その他,Study1,report.cathRecord.other.study1,string,文字入力,,,,,1,,
+151,カテ記録,その他,Study2,report.cathRecord.other.study2,string,文字入力,,,,,1,,
+152,カテ記録,その他,メモ,report.cathRecord.other.memo,string,文字入力,,,,,1,,
+153,カテ記録,検査値・危険因子（身体）,身長,report.cathRecord.body.height,string,数値入力,,cm,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+154,カテ記録,検査値・危険因子（身体）,体重,report.cathRecord.body.weight,string,数値入力,,kg,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+155,カテ記録,検査値・危険因子（身体）,体温(カテ日),report.cathRecord.body.bodyTemp,string,数値入力,,℃,,,1,,【編集】カテ記録　【参照のみ】カンファレンス
+156,カテ記録,入院時(カテ時)／検査値,AST,report.cathRecord.labs.admission.AST,string,数値入力（検査値・基準外はピンク表示）,,U/L,,,1,,基準 13〜30
+157,カテ記録,入院時(カテ時)／検査値,ALT,report.cathRecord.labs.admission.ALT,string,数値入力（検査値・基準外はピンク表示）,,U/L,,,1,,基準 7〜30
+158,カテ記録,入院時(カテ時)／検査値,LDH,report.cathRecord.labs.admission.LDH,string,数値入力（検査値・基準外はピンク表示）,,U/L,,,1,,基準 124〜222
+159,カテ記録,入院時(カテ時)／検査値,ALP,report.cathRecord.labs.admission.ALP,string,数値入力（検査値・基準外はピンク表示）,,U/L,,,1,,基準 38〜113
+160,カテ記録,入院時(カテ時)／検査値,γ-GTP,report.cathRecord.labs.admission.GGT,string,数値入力（検査値・基準外はピンク表示）,,U/L,,,1,,基準 9〜64
+161,カテ記録,入院時(カテ時)／検査値,T-B,report.cathRecord.labs.admission.TB,string,数値入力（検査値・基準外はピンク表示）,,mg/dL,,,1,,基準 0.4〜1.5
+162,カテ記録,入院時(カテ時)／検査値,D-B,report.cathRecord.labs.admission.DB,string,数値入力（検査値・基準外はピンク表示）,,mg/dL,,,1,,基準 0〜0.4
+163,カテ記録,入院時(カテ時)／検査値,Alb,report.cathRecord.labs.admission.Alb,string,数値入力（検査値・基準外はピンク表示）,,g/dL,,,1,,基準 4.1〜5.1
+164,カテ記録,入院時(カテ時)／検査値,Cr,report.cathRecord.labs.admission.Cr,string,数値入力（検査値・基準外はピンク表示）,,mg/dL,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）　基準 0.46〜1.07
+165,カテ記録,入院時(カテ時)／検査値,GFR,report.cathRecord.labs.admission.GFR,string,数値入力（検査値・基準外はピンク表示）,,mL/min,,,1,,基準 60〜
+166,カテ記録,入院時(カテ時)／検査値,UA,report.cathRecord.labs.admission.UA,string,数値入力（検査値・基準外はピンク表示）,,mg/dL,,,1,,基準 2.6〜7
+167,カテ記録,入院時(カテ時)／検査値,Na,report.cathRecord.labs.admission.Na,string,数値入力（検査値・基準外はピンク表示）,,mEq/L,,,1,,基準 138〜145
+168,カテ記録,入院時(カテ時)／検査値,K,report.cathRecord.labs.admission.K,string,数値入力（検査値・基準外はピンク表示）,,mEq/L,,,1,,基準 3.6〜4.8
+169,カテ記録,入院時(カテ時)／検査値,Cl,report.cathRecord.labs.admission.Cl,string,数値入力（検査値・基準外はピンク表示）,,mEq/L,,,1,,基準 101〜108
+170,カテ記録,入院時(カテ時)／検査値,Ca,report.cathRecord.labs.admission.Ca,string,数値入力（検査値・基準外はピンク表示）,,mg/dL,,,1,,基準 8.8〜10.1
+171,カテ記録,入院時(カテ時)／検査値,CRP,report.cathRecord.labs.admission.CRP,string,数値入力（検査値・基準外はピンク表示）,,mg/dL,,,1,,基準 0〜0.14
+172,カテ記録,入院時(カテ時)／検査値,トロポニンI,report.cathRecord.labs.admission.TnI,string,数値入力（検査値・基準外はピンク表示）,,ng/mL,,,1,,基準 0〜0.026
+173,カテ記録,入院時(カテ時)／検査値,トロポニンT,report.cathRecord.labs.admission.TnT,string,数値入力（検査値・基準外はピンク表示）,,ng/mL,,,1,,基準 0〜0.014
+174,カテ記録,入院時(カテ時)／検査値,FBS,report.cathRecord.labs.admission.FBS,string,数値入力（検査値・基準外はピンク表示）,,mg/dL,,,1,,基準 73〜109
+175,カテ記録,入院時(カテ時)／検査値,HbA1c(NGSP),report.cathRecord.labs.admission.HbA1c,string,数値入力（検査値・基準外はピンク表示）,,%,,,1,,基準 4.9〜6
+176,カテ記録,入院時(カテ時)／検査値,Insulin,report.cathRecord.labs.admission.Insulin,string,数値入力（検査値・基準外はピンク表示）,,μU/mL,,,1,,基準 1.7〜10.4
+177,カテ記録,入院時(カテ時)／検査値,BNP,report.cathRecord.labs.admission.BNP,string,数値入力（検査値・基準外はピンク表示）,,pg/mL,,,1,,基準 0〜18.4
+178,カテ記録,入院時(カテ時)／検査値,HANP,report.cathRecord.labs.admission.HANP,string,数値入力（検査値・基準外はピンク表示）,,pg/mL,,,1,,基準 0〜43
+179,カテ記録,入院時(カテ時)／検査値,TG,report.cathRecord.labs.admission.TG,string,数値入力（検査値・基準外はピンク表示）,,mg/dL,,,1,,基準 40〜149
+180,カテ記録,入院時(カテ時)／検査値,HDL,report.cathRecord.labs.admission.HDL,string,数値入力（検査値・基準外はピンク表示）,,mg/dL,,,1,,基準 40〜
+181,カテ記録,入院時(カテ時)／検査値,LDL,report.cathRecord.labs.admission.LDL,string,数値入力（検査値・基準外はピンク表示）,,mg/dL,,,1,,基準 0〜119
+182,カテ記録,入院時(カテ時)／検査値,MDA-LDL,report.cathRecord.labs.admission.MDALDL,string,数値入力（検査値・基準外はピンク表示）,,U/L,,,1,,
+183,カテ記録,入院時(カテ時)／検査値,NEFA,report.cathRecord.labs.admission.NEFA,string,数値入力（検査値・基準外はピンク表示）,,mEq/L,,,1,,
+184,カテ記録,入院時(カテ時)／検査値,ジホモ-G,report.cathRecord.labs.admission.DHLA,string,数値入力（検査値・基準外はピンク表示）,,μg/mL,,,1,,
+185,カテ記録,入院時(カテ時)／検査値,アラキドン,report.cathRecord.labs.admission.AA,string,数値入力（検査値・基準外はピンク表示）,,μg/mL,,,1,,
+186,カテ記録,入院時(カテ時)／検査値,エイコサペ,report.cathRecord.labs.admission.EPA,string,数値入力（検査値・基準外はピンク表示）,,μg/mL,,,1,,
+187,カテ記録,入院時(カテ時)／検査値,ドコサヘキ,report.cathRecord.labs.admission.DHA,string,数値入力（検査値・基準外はピンク表示）,,μg/mL,,,1,,
+188,カテ記録,入院時(カテ時)／検査値,EPA/AA,report.cathRecord.labs.admission.EPAAA,string,数値入力（検査値・基準外はピンク表示）,,,,,1,,
+189,カテ記録,入院時(カテ時)／検査値,アセト酢,report.cathRecord.labs.admission.AcAc,string,数値入力（検査値・基準外はピンク表示）,,μmol/L,,,1,,
+190,カテ記録,入院時(カテ時)／検査値,3-ヒドロ,report.cathRecord.labs.admission.BOHB,string,数値入力（検査値・基準外はピンク表示）,,μmol/L,,,1,,
+191,カテ記録,入院時(カテ時)／検査値,総ケトン,report.cathRecord.labs.admission.TKetone,string,数値入力（検査値・基準外はピンク表示）,,μmol/L,,,1,,
+192,カテ記録,入院時(カテ時)／HBs抗原,HBs 検査日,report.cathRecord.labs.hbs.date,string,日付,,,,,1,,【編集】カテ記録　【参照のみ】カンファレンス（臨床診断/感染症）
+193,カテ記録,入院時(カテ時)／HBs抗原,HBs抗原,report.cathRecord.labs.hbs.hbsAg,string,文字入力,(-) / (+) / (±),,,,1,,【編集】カテ記録　【参照のみ】カンファレンス（臨床診断/感染症）
+194,カテ記録,入院時(カテ時)／HBs抗原,HBs抗原C,report.cathRecord.labs.hbs.hbsAgC,string,数値入力,,,,,1,,【編集】カテ記録　【参照のみ】カンファレンス（臨床診断/感染症）
+195,カテ記録,入院時(カテ時)／HCV抗体,HCV 検査日,report.cathRecord.labs.hcv.date,string,日付,,,,,1,,【編集】カテ記録　【参照のみ】カンファレンス（臨床診断/感染症）
+196,カテ記録,入院時(カテ時)／HCV抗体,HCV抗体,report.cathRecord.labs.hcv.hcvAb,string,文字入力,(-) / (+) / (±),,,,1,,【編集】カテ記録　【参照のみ】カンファレンス（臨床診断/感染症）
+197,カテ記録,入院時(カテ時)／HCV抗体,HCV抗体C,report.cathRecord.labs.hcv.hcvAbC,string,数値入力,,,,,1,,【編集】カテ記録　【参照のみ】カンファレンス（臨床診断/感染症）
+198,カテ記録,入院時(カテ時)／入院時血算,WBC,report.cathRecord.labs.cbc.WBC,string,数値入力（検査値・基準外はピンク表示）,,/μL,,,1,,基準 3300〜8600
+199,カテ記録,入院時(カテ時)／入院時血算,RBC,report.cathRecord.labs.cbc.RBC,string,数値入力（検査値・基準外はピンク表示）,,万/μL,,,1,,基準 386〜492
+200,カテ記録,入院時(カテ時)／入院時血算,Hb,report.cathRecord.labs.cbc.Hb,string,数値入力（検査値・基準外はピンク表示）,,g/dL,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）　基準 11.6〜16.8
+201,カテ記録,入院時(カテ時)／入院時血算,Ht,report.cathRecord.labs.cbc.Ht,string,数値入力（検査値・基準外はピンク表示）,,%,,,1,,基準 35.1〜48.6
+202,カテ記録,入院時(カテ時)／入院時血算,Plt,report.cathRecord.labs.cbc.Plt,string,数値入力（検査値・基準外はピンク表示）,,万/μL,,,1,,基準 15.8〜34.8
+203,カテ記録,入院時(カテ時)／入院時血算,MCV,report.cathRecord.labs.cbc.MCV,string,数値入力（検査値・基準外はピンク表示）,,fL,,,1,,基準 83.6〜98.2
+204,カテ記録,入院時(カテ時)／入院時血算,Neut,report.cathRecord.labs.cbc.Neut,string,数値入力（検査値・基準外はピンク表示）,,%,,,1,,
+205,カテ記録,入院時(カテ時)／入院時血算,Lymph,report.cathRecord.labs.cbc.Lymph,string,数値入力（検査値・基準外はピンク表示）,,%,,,1,,
+206,カテ記録,入院時(カテ時)／入院時血算,PT-INR,report.cathRecord.labs.cbc.PTINR,string,数値入力（検査値・基準外はピンク表示）,,,,,1,,基準 0.85〜1.15
+207,カテ記録,入院時(カテ時)／入院時血算,APTT,report.cathRecord.labs.cbc.APTT,string,数値入力（検査値・基準外はピンク表示）,,秒,,,1,,基準 24〜34
+208,カテ記録,入院時(カテ時)／入院時血算,Fib,report.cathRecord.labs.cbc.Fib,string,数値入力（検査値・基準外はピンク表示）,,mg/dL,,,1,,基準 200〜400
+209,カテ記録,入院時(カテ時)／入院時血算,D-dimer,report.cathRecord.labs.cbc.DD,string,数値入力（検査値・基準外はピンク表示）,,μg/mL,,,1,,基準 0〜1
+210,カテ記録,入院時(カテ時)／甲状腺・副腎系/検尿,TSH,report.cathRecord.labs.endocrine.TSH,string,数値入力（検査値・基準外はピンク表示）,,μIU/mL,,,1,,基準 0.5〜5
+211,カテ記録,入院時(カテ時)／甲状腺・副腎系/検尿,FT3,report.cathRecord.labs.endocrine.FT3,string,数値入力（検査値・基準外はピンク表示）,,pg/mL,,,1,,基準 2.3〜4
+212,カテ記録,入院時(カテ時)／甲状腺・副腎系/検尿,FT4,report.cathRecord.labs.endocrine.FT4,string,数値入力（検査値・基準外はピンク表示）,,ng/dL,,,1,,基準 0.9〜1.7
+213,カテ記録,入院時(カテ時)／甲状腺・副腎系/検尿,コルチゾール,report.cathRecord.labs.endocrine.Cortisol,string,数値入力（検査値・基準外はピンク表示）,,μg/dL,,,1,,
+214,カテ記録,入院時(カテ時)／甲状腺・副腎系/検尿,ACTH,report.cathRecord.labs.endocrine.ACTH,string,数値入力（検査値・基準外はピンク表示）,,pg/mL,,,1,,
+215,カテ記録,入院時(カテ時)／甲状腺・副腎系/検尿,アルドステロン,report.cathRecord.labs.endocrine.Aldo,string,数値入力（検査値・基準外はピンク表示）,,pg/mL,,,1,,
+216,カテ記録,入院時(カテ時)／甲状腺・副腎系/検尿,レニン活性,report.cathRecord.labs.endocrine.PRA,string,数値入力（検査値・基準外はピンク表示）,,ng/mL/h,,,1,,
+217,カテ記録,入院時(カテ時)／甲状腺・副腎系/検尿,尿蛋白,report.cathRecord.labs.endocrine.UProt,string,数値入力（検査値・基準外はピンク表示）,,,,,1,,
+218,カテ記録,入院時(カテ時)／甲状腺・副腎系/検尿,尿糖,report.cathRecord.labs.endocrine.UGlu,string,数値入力（検査値・基準外はピンク表示）,,,,,1,,
+219,カテ記録,入院時(カテ時)／甲状腺・副腎系/検尿,尿潜血,report.cathRecord.labs.endocrine.UOB,string,数値入力（検査値・基準外はピンク表示）,,,,,1,,
+220,カテ記録,入院時(カテ時)／甲状腺・副腎系/検尿,尿Alb/Cr,report.cathRecord.labs.endocrine.UACR,string,数値入力（検査値・基準外はピンク表示）,,mg/gCr,,,1,,基準 0〜30
+221,カテ記録,退院時(カテ時),AST,report.cathRecord.labs.discharge.AST,string,数値入力（検査値・基準外はピンク表示）,,U/L,,,1,,基準 13〜30
+222,カテ記録,退院時(カテ時),ALT,report.cathRecord.labs.discharge.ALT,string,数値入力（検査値・基準外はピンク表示）,,U/L,,,1,,基準 7〜30
+223,カテ記録,退院時(カテ時),LDH,report.cathRecord.labs.discharge.LDH,string,数値入力（検査値・基準外はピンク表示）,,U/L,,,1,,基準 124〜222
+224,カテ記録,退院時(カテ時),CK,report.cathRecord.labs.discharge.CK,string,数値入力（検査値・基準外はピンク表示）,,U/L,,,1,,基準 59〜248
+225,カテ記録,退院時(カテ時),Cr,report.cathRecord.labs.discharge.Cr,string,数値入力（検査値・基準外はピンク表示）,,mg/dL,,,1,,基準 0.46〜1.07
+226,カテ記録,退院時(カテ時),GFR,report.cathRecord.labs.discharge.GFR,string,数値入力（検査値・基準外はピンク表示）,,mL/min,,,1,,基準 60〜
+227,カテ記録,退院時(カテ時),Hb,report.cathRecord.labs.discharge.Hb,string,数値入力（検査値・基準外はピンク表示）,,g/dL,,,1,,基準 11.6〜16.8
+228,カテ記録,退院時(カテ時),BNP,report.cathRecord.labs.discharge.BNP,string,数値入力（検査値・基準外はピンク表示）,,pg/mL,,,1,,基準 0〜18.4
+229,カテ記録,退院時(カテ時),LDL,report.cathRecord.labs.discharge.LDL,string,数値入力（検査値・基準外はピンク表示）,,mg/dL,,,1,,基準 0〜119
+230,カテ記録,退院時(カテ時),HDL,report.cathRecord.labs.discharge.HDL,string,数値入力（検査値・基準外はピンク表示）,,mg/dL,,,1,,基準 40〜
+231,カテ記録,退院時(カテ時),TG,report.cathRecord.labs.discharge.TG,string,数値入力（検査値・基準外はピンク表示）,,mg/dL,,,1,,基準 40〜149
+232,カテ記録,退院時(カテ時),HbA1c,report.cathRecord.labs.discharge.HbA1c,string,数値入力（検査値・基準外はピンク表示）,,%,,,1,,基準 4.9〜6
+233,カテ記録,退院時(カテ時),CRP,report.cathRecord.labs.discharge.CRP,string,数値入力（検査値・基準外はピンク表示）,,mg/dL,,,1,,基準 0〜0.14
+234,カテ記録,退院時(カテ時),退院時 採血日,report.cathRecord.labs.dischargeDate,string,日付,,,,,1,,
+235,カテ記録,血ガス/AQT,pH,report.cathRecord.labs.bloodGas.pH,string,数値入力（検査値・基準外はピンク表示）,,,,,1,,基準 7.35〜7.45
+236,カテ記録,血ガス/AQT,pCO2,report.cathRecord.labs.bloodGas.pCO2,string,数値入力（検査値・基準外はピンク表示）,,mmHg,,,1,,基準 35〜45
+237,カテ記録,血ガス/AQT,pO2,report.cathRecord.labs.bloodGas.pO2,string,数値入力（検査値・基準外はピンク表示）,,mmHg,,,1,,基準 80〜100
+238,カテ記録,血ガス/AQT,HCO3,report.cathRecord.labs.bloodGas.HCO3,string,数値入力（検査値・基準外はピンク表示）,,mEq/L,,,1,,基準 22〜26
+239,カテ記録,血ガス/AQT,BE,report.cathRecord.labs.bloodGas.BE,string,数値入力（検査値・基準外はピンク表示）,,mEq/L,,,1,,基準 -2〜2
+240,カテ記録,血ガス/AQT,SaO2,report.cathRecord.labs.bloodGas.SaO2,string,数値入力（検査値・基準外はピンク表示）,,%,,,1,,基準 95〜
+241,カテ記録,血ガス/AQT,SvO2,report.cathRecord.labs.bloodGas.SvO2,string,数値入力（検査値・基準外はピンク表示）,,%,,,1,,基準 60〜80
+242,カテ記録,血ガス/AQT,Lactate,report.cathRecord.labs.bloodGas.Lac,string,数値入力（検査値・基準外はピンク表示）,,mmol/L,,,1,,基準 0〜2
+243,カテ記録,血ガス/AQT,ACT,report.cathRecord.labs.bloodGas.ACT,string,数値入力（検査値・基準外はピンク表示）,,秒,,,1,,
+244,カテ記録,血ガス/AQT,AQT TnT,report.cathRecord.labs.bloodGas.AQT_TnT,string,数値入力（検査値・基準外はピンク表示）,,ng/mL,,,1,,基準 0〜0.014
+245,カテ記録,血ガス/AQT,AQT CK-MB,report.cathRecord.labs.bloodGas.AQT_CKMB,string,数値入力（検査値・基準外はピンク表示）,,ng/mL,,,1,,
+246,カテ記録,旧項目,T-Cho,report.cathRecord.labs.legacy.TC,string,数値入力（検査値・基準外はピンク表示）,,mg/dL,,,1,,基準 142〜248
+247,カテ記録,旧項目,ApoA1,report.cathRecord.labs.legacy.ApoA1,string,数値入力（検査値・基準外はピンク表示）,,mg/dL,,,1,,
+248,カテ記録,旧項目,ApoB,report.cathRecord.labs.legacy.ApoB,string,数値入力（検査値・基準外はピンク表示）,,mg/dL,,,1,,
+249,カテ記録,旧項目,Lp(a),report.cathRecord.labs.legacy.Lpa,string,数値入力（検査値・基準外はピンク表示）,,mg/dL,,,1,,基準 0〜30
+250,カテ記録,旧項目,RLP-C,report.cathRecord.labs.legacy.RLP,string,数値入力（検査値・基準外はピンク表示）,,mg/dL,,,1,,
+251,カテ記録,旧項目,hs-CRP,report.cathRecord.labs.legacy.hsCRP,string,数値入力（検査値・基準外はピンク表示）,,mg/dL,,,1,,
+252,カテ記録,旧項目,CK,report.cathRecord.labs.legacy.CK,string,数値入力（検査値・基準外はピンク表示）,,U/L,,,1,,基準 59〜248
+253,カテ記録,旧項目,CK-MB,report.cathRecord.labs.legacy.CKMB,string,数値入力（検査値・基準外はピンク表示）,,U/L,,,1,,基準 0〜12
+254,カテ記録,検査値・危険因子（危険因子）,DM,report.cathRecord.risk.DM,string,ラジオボタン,− / + / 不明,,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）・カンファレンス
+255,カテ記録,検査値・危険因子（危険因子）,治療,report.cathRecord.risk.DMtreatment,string,文字入力,食事療法 / 内服 / インスリン / GLP-1RA,,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）・カンファレンス
+256,カテ記録,検査値・危険因子（危険因子）,HD,report.cathRecord.risk.HD,string,ラジオボタン,− / +,,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）・カンファレンス
+257,カテ記録,検査値・危険因子（危険因子）,CAPD,report.cathRecord.risk.CAPD,string,ラジオボタン,− / +,,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）・カンファレンス
+258,カテ記録,検査値・危険因子（危険因子）,HT,report.cathRecord.risk.HT,string,ラジオボタン,− / + / 不明,,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）・カンファレンス
+259,カテ記録,検査値・危険因子（危険因子）,HL,report.cathRecord.risk.HL,string,ラジオボタン,− / + / 不明,,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）・カンファレンス
+260,カテ記録,検査値・危険因子（危険因子）,家族歴,report.cathRecord.risk.family,string,ラジオボタン,− / + / 不明,,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）・カンファレンス
+261,カテ記録,検査値・危険因子（危険因子）,喫煙,report.cathRecord.risk.smoking,string,ラジオボタン,− / + / 過去 / 不明,,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）・カンファレンス
+262,カテ記録,検査値・危険因子（危険因子）,喫煙 本/日,report.cathRecord.risk.smokingPerDay,string,数値入力,,本/日,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）・カンファレンス
+263,カテ記録,検査値・危険因子（危険因子）,喫煙 開始年齢,report.cathRecord.risk.smokingStartAge,string,数値入力,,歳〜,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）・カンファレンス
+264,カテ記録,検査値・危険因子（危険因子）,喫煙 禁煙年齢,report.cathRecord.risk.smokingQuitAge,string,数値入力,,歳禁煙,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）・カンファレンス
+265,カテ記録,検査値・危険因子（危険因子）,電子煙草,report.cathRecord.risk.eSmoking,string,ラジオボタン,− / + / 過去 / 不明,,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）・カンファレンス
+266,カテ記録,検査値・危険因子（危険因子）,電子煙草 本/日,report.cathRecord.risk.eSmokingPerDay,string,数値入力,,本/日,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）・カンファレンス
+267,カテ記録,検査値・危険因子（危険因子）,電子煙草 開始年齢,report.cathRecord.risk.eSmokingStartAge,string,数値入力,,歳〜,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）・カンファレンス
+268,カテ記録,検査値・危険因子（危険因子）,電子煙草 禁煙年齢,report.cathRecord.risk.eSmokingQuitAge,string,数値入力,,歳禁煙,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）・カンファレンス
+269,カテ記録,検査値・危険因子（危険因子）,心筋梗塞,report.cathRecord.risk.priorMI,string,ラジオボタン,有 / 無 / 不明,,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）・カンファレンス
+270,カテ記録,検査値・危険因子（危険因子）,心不全,report.cathRecord.risk.priorHF,string,ラジオボタン,有 / 無 / 不明,,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）・カンファレンス
+271,カテ記録,検査値・危険因子（危険因子）,PCI歴,report.cathRecord.risk.pciHx,string,ラジオボタン,有 / 無 / 不明,,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）・カンファレンス
+272,カテ記録,検査値・危険因子（危険因子）,CABG歴,report.cathRecord.risk.cabgHx,string,ラジオボタン,有 / 無 / 不明,,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）・カンファレンス
+273,カテ記録,検査値・危険因子（危険因子）,腎不全,report.cathRecord.risk.renal,string,ラジオボタン,− / + / 不明,,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）・カンファレンス
+274,カテ記録,検査値・危険因子（危険因子）,COPD,report.cathRecord.risk.copd,string,ラジオボタン,− / + / 不明,,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）・カンファレンス
+275,カテ記録,検査値・危険因子（危険因子）,AAA/PAD,report.cathRecord.risk.pad,string,ラジオボタン,− / + / 不明,,,,1,,【編集】カテ記録　【参照のみ】PCI（J-PCI）・カンファレンス
+276,カテ記録,,合併症の有無,report.cathRecord.complications.status,string,ラジオボタン,有 / 無 / 不明,,,,1,,
+277,カテ記録,,合併症：死亡,report.cathRecord.complications.items.death,boolean,チェックボックス,,,,,1,,
+278,カテ記録,,合併症：心筋梗塞,report.cathRecord.complications.items.mi,boolean,チェックボックス,,,,,1,,
+279,カテ記録,,合併症：脳卒中,report.cathRecord.complications.items.stroke,boolean,チェックボックス,,,,,1,,
+280,カテ記録,,合併症：重症不整脈（VT/VF・高度房室ブロック）,report.cathRecord.complications.items.arrhythmia,boolean,チェックボックス,,,,,1,,
+281,カテ記録,,合併症：心タンポナーデ,report.cathRecord.complications.items.tamponade,boolean,チェックボックス,,,,,1,,
+282,カテ記録,,合併症：心原性ショック,report.cathRecord.complications.items.shock,boolean,チェックボックス,,,,,1,,
+283,カテ記録,,合併症：アクセス部位の合併症（血腫・仮性動脈瘤など）,report.cathRecord.complications.items.vascular,boolean,チェックボックス,,,,,1,,
+284,カテ記録,,合併症：輸血を要する出血,report.cathRecord.complications.items.bleeding,boolean,チェックボックス,,,,,1,,
+285,カテ記録,,合併症：造影剤アレルギー反応,report.cathRecord.complications.items.contrastReaction,boolean,チェックボックス,,,,,1,,
+286,カテ記録,,合併症：造影剤腎症,report.cathRecord.complications.items.cin,boolean,チェックボックス,,,,,1,,
+287,カテ記録,,合併症：緊急手術,report.cathRecord.complications.items.emergencySurgery,boolean,チェックボックス,,,,,1,,
+288,カテ記録,,合併症：その他,report.cathRecord.complications.items.other,boolean,チェックボックス,,,,,1,,
+289,カテ記録,,内容・対応,report.cathRecord.complications.detail,string,文字入力,,,,,1,,
+290,カテ記録,PCIサマリー/連絡事項,PCIサマリー/連絡事項,report.cathRecord.pciSummary,string,複数行テキスト,,,,,1,,
+291,カテ記録,今後の方針,今後の方針,report.cathRecord.futurePlan,string,複数行テキスト,,,,,1,,
+292,カテ記録,Comment,Comment,report.cathRecord.comment,string,複数行テキスト,,,,,1,,
+293,CAG/LVG,カテーテル／Approach,Artery,report.cagLvg.approach.artery,string,文字入力,Rt Radial / Lt Radial / Rt Femoral / Lt Femoral / Rt Brachial / Lt Brachial / Distal Radial(Rt) / Distal Radial(Lt),,,,1,,
+294,CAG/LVG,カテーテル／Approach,Artery シース名称,report.cagLvg.approach.arterySheath.name,string,文字入力,Glidesheath Slender / Radifocus / Super Sheath / Parent Plus / Prelude,,,,1,,
+295,CAG/LVG,カテーテル／Approach,Artery シースサイズ(Fr),report.cagLvg.approach.arterySheath.size,string,文字入力,4 / 5 / 6 / 7 / 8,Fr,,,1,,
+296,CAG/LVG,カテーテル／Approach,Vein,report.cagLvg.approach.vein,string,文字入力,Rt Femoral V / Lt Femoral V / Rt Internal Jugular V / Rt Brachial V,,,,1,,
+297,CAG/LVG,カテーテル／Approach,Vein シース名称,report.cagLvg.approach.veinSheath.name,string,文字入力,Glidesheath Slender / Radifocus / Super Sheath / Parent Plus / Prelude,,,,1,,
+298,CAG/LVG,カテーテル／Approach,Vein シースサイズ(Fr),report.cagLvg.approach.veinSheath.size,string,文字入力,4 / 5 / 6 / 7 / 8,Fr,,,1,,
+299,CAG/LVG,カテーテル／Approach,サポート,report.cagLvg.approach.support,string,文字入力,IABP / PCPS / Impella / Temporary PM / なし,,,,1,,
+300,CAG/LVG,カテーテル／Catheter,LCA 名称（任意項目）,report.cagLvg.catheters.LCA.label,string,文字入力,,,,,1,,
+301,CAG/LVG,カテーテル／Catheter,LCA 形状,report.cagLvg.catheters.LCA.shape,string,文字入力,JL3.5 / JL4 / JL5 / JR4 / JR5 / AL1 / AL2 / AR1 / IM / Tiger II / Ikari L / Pigtail / Multipurpose / BLK,,,,1,,
+302,CAG/LVG,カテーテル／Catheter,LCA サイズ,report.cagLvg.catheters.LCA.size,string,文字入力,4 / 5 / 6 / 7 / 8,,,,1,,
+303,CAG/LVG,カテーテル／Catheter,RCA 名称（任意項目）,report.cagLvg.catheters.RCA.label,string,文字入力,,,,,1,,
+304,CAG/LVG,カテーテル／Catheter,RCA 形状,report.cagLvg.catheters.RCA.shape,string,文字入力,JL3.5 / JL4 / JL5 / JR4 / JR5 / AL1 / AL2 / AR1 / IM / Tiger II / Ikari L / Pigtail / Multipurpose / BLK,,,,1,,
+305,CAG/LVG,カテーテル／Catheter,RCA サイズ,report.cagLvg.catheters.RCA.size,string,文字入力,4 / 5 / 6 / 7 / 8,,,,1,,
+306,CAG/LVG,カテーテル／Catheter,LV 名称（任意項目）,report.cagLvg.catheters.LV.label,string,文字入力,,,,,1,,
+307,CAG/LVG,カテーテル／Catheter,LV 形状,report.cagLvg.catheters.LV.shape,string,文字入力,JL3.5 / JL4 / JL5 / JR4 / JR5 / AL1 / AL2 / AR1 / IM / Tiger II / Ikari L / Pigtail / Multipurpose / BLK,,,,1,,
+308,CAG/LVG,カテーテル／Catheter,LV サイズ,report.cagLvg.catheters.LV.size,string,文字入力,4 / 5 / 6 / 7 / 8,,,,1,,
+309,CAG/LVG,カテーテル／Catheter,LIMA 名称（任意項目）,report.cagLvg.catheters.LIMA.label,string,文字入力,,,,,1,,
+310,CAG/LVG,カテーテル／Catheter,LIMA 形状,report.cagLvg.catheters.LIMA.shape,string,文字入力,JL3.5 / JL4 / JL5 / JR4 / JR5 / AL1 / AL2 / AR1 / IM / Tiger II / Ikari L / Pigtail / Multipurpose / BLK,,,,1,,
+311,CAG/LVG,カテーテル／Catheter,LIMA サイズ,report.cagLvg.catheters.LIMA.size,string,文字入力,4 / 5 / 6 / 7 / 8,,,,1,,
+312,CAG/LVG,カテーテル／Catheter,RIMA 名称（任意項目）,report.cagLvg.catheters.RIMA.label,string,文字入力,,,,,1,,
+313,CAG/LVG,カテーテル／Catheter,RIMA 形状,report.cagLvg.catheters.RIMA.shape,string,文字入力,JL3.5 / JL4 / JL5 / JR4 / JR5 / AL1 / AL2 / AR1 / IM / Tiger II / Ikari L / Pigtail / Multipurpose / BLK,,,,1,,
+314,CAG/LVG,カテーテル／Catheter,RIMA サイズ,report.cagLvg.catheters.RIMA.size,string,文字入力,4 / 5 / 6 / 7 / 8,,,,1,,
+315,CAG/LVG,カテーテル／Catheter,GEA 名称（任意項目）,report.cagLvg.catheters.GEA.label,string,文字入力,,,,,1,,
+316,CAG/LVG,カテーテル／Catheter,GEA 形状,report.cagLvg.catheters.GEA.shape,string,文字入力,JL3.5 / JL4 / JL5 / JR4 / JR5 / AL1 / AL2 / AR1 / IM / Tiger II / Ikari L / Pigtail / Multipurpose / BLK,,,,1,,
+317,CAG/LVG,カテーテル／Catheter,GEA サイズ,report.cagLvg.catheters.GEA.size,string,文字入力,4 / 5 / 6 / 7 / 8,,,,1,,
+318,CAG/LVG,カテーテル／Catheter,Radial.A 名称（任意項目）,report.cagLvg.catheters.RadialA.label,string,文字入力,,,,,1,,
+319,CAG/LVG,カテーテル／Catheter,Radial.A 形状,report.cagLvg.catheters.RadialA.shape,string,文字入力,JL3.5 / JL4 / JL5 / JR4 / JR5 / AL1 / AL2 / AR1 / IM / Tiger II / Ikari L / Pigtail / Multipurpose / BLK,,,,1,,
+320,CAG/LVG,カテーテル／Catheter,Radial.A サイズ,report.cagLvg.catheters.RadialA.size,string,文字入力,4 / 5 / 6 / 7 / 8,,,,1,,
+321,CAG/LVG,カテーテル／Catheter,SVG 名称（任意項目）,report.cagLvg.catheters.SVG.label,string,文字入力,,,,,1,,
+322,CAG/LVG,カテーテル／Catheter,SVG 形状,report.cagLvg.catheters.SVG.shape,string,文字入力,JL3.5 / JL4 / JL5 / JR4 / JR5 / AL1 / AL2 / AR1 / IM / Tiger II / Ikari L / Pigtail / Multipurpose / BLK,,,,1,,
+323,CAG/LVG,カテーテル／Catheter,SVG サイズ,report.cagLvg.catheters.SVG.size,string,文字入力,4 / 5 / 6 / 7 / 8,,,,1,,
+324,CAG/LVG,カテーテル／Catheter,任意1 名称（任意項目）,report.cagLvg.catheters.custom1.label,string,文字入力,,,,,1,,
+325,CAG/LVG,カテーテル／Catheter,任意1 形状,report.cagLvg.catheters.custom1.shape,string,文字入力,JL3.5 / JL4 / JL5 / JR4 / JR5 / AL1 / AL2 / AR1 / IM / Tiger II / Ikari L / Pigtail / Multipurpose / BLK,,,,1,,
+326,CAG/LVG,カテーテル／Catheter,任意1 サイズ,report.cagLvg.catheters.custom1.size,string,文字入力,4 / 5 / 6 / 7 / 8,,,,1,,
+327,CAG/LVG,カテーテル／Catheter,任意2 名称（任意項目）,report.cagLvg.catheters.custom2.label,string,文字入力,,,,,1,,
+328,CAG/LVG,カテーテル／Catheter,任意2 形状,report.cagLvg.catheters.custom2.shape,string,文字入力,JL3.5 / JL4 / JL5 / JR4 / JR5 / AL1 / AL2 / AR1 / IM / Tiger II / Ikari L / Pigtail / Multipurpose / BLK,,,,1,,
+329,CAG/LVG,カテーテル／Catheter,任意2 サイズ,report.cagLvg.catheters.custom2.size,string,文字入力,4 / 5 / 6 / 7 / 8,,,,1,,
+330,CAG/LVG,CAGタブ,Dominance,report.cagLvg.cag.dominance,string,文字入力,Right / Left / Balanced,,,,1,,
+331,CAG/LVG,CAGタブ,RCA1 Large/Small/Absent,report.cagLvg.cag.segments.RCA1.size,string,ラジオボタン(表),Large / Small / Absent,,,,1,,
+332,CAG/LVG,CAGタブ,RCA1 Calcification,report.cagLvg.cag.segments.RCA1.calc,boolean,チェックボックス(表),,,,,1,,
+333,CAG/LVG,CAGタブ,RCA1 狭窄度,report.cagLvg.cag.segments.RCA1.stenosis,string,ラジオボタン(表),Normal / Irregular / 25 / 50 / 75 / 90 / 99 / 100,,,,1,,
+334,CAG/LVG,CAGタブ,RCA1 Diffuse,report.cagLvg.cag.segments.RCA1.diffuse,boolean,チェックボックス,,,,,1,,
+335,CAG/LVG,CAGタブ,RCA1 Segmental,report.cagLvg.cag.segments.RCA1.segmental,boolean,チェックボックス,,,,,1,,
+336,CAG/LVG,CAGタブ,RCA1 Undefined,report.cagLvg.cag.segments.RCA1.undefined,boolean,チェックボックス,,,,,1,,
+337,CAG/LVG,CAGタブ,RCA1 Jeopardy,report.cagLvg.cag.segments.RCA1.jeopardy,boolean,チェックボックス,,,,,1,,
+338,CAG/LVG,CAGタブ,RCA1 Graftable,report.cagLvg.cag.segments.RCA1.graftable,boolean,チェックボックス,,,,,1,,
+339,CAG/LVG,CAGタブ,RCA2 Large/Small/Absent,report.cagLvg.cag.segments.RCA2.size,string,ラジオボタン(表),Large / Small / Absent,,,,1,,
+340,CAG/LVG,CAGタブ,RCA2 Calcification,report.cagLvg.cag.segments.RCA2.calc,boolean,チェックボックス(表),,,,,1,,
+341,CAG/LVG,CAGタブ,RCA2 狭窄度,report.cagLvg.cag.segments.RCA2.stenosis,string,ラジオボタン(表),Normal / Irregular / 25 / 50 / 75 / 90 / 99 / 100,,,,1,,
+342,CAG/LVG,CAGタブ,RCA2 Diffuse,report.cagLvg.cag.segments.RCA2.diffuse,boolean,チェックボックス,,,,,1,,
+343,CAG/LVG,CAGタブ,RCA2 Segmental,report.cagLvg.cag.segments.RCA2.segmental,boolean,チェックボックス,,,,,1,,
+344,CAG/LVG,CAGタブ,RCA2 Undefined,report.cagLvg.cag.segments.RCA2.undefined,boolean,チェックボックス,,,,,1,,
+345,CAG/LVG,CAGタブ,RCA2 Jeopardy,report.cagLvg.cag.segments.RCA2.jeopardy,boolean,チェックボックス,,,,,1,,
+346,CAG/LVG,CAGタブ,RCA2 Graftable,report.cagLvg.cag.segments.RCA2.graftable,boolean,チェックボックス,,,,,1,,
+347,CAG/LVG,CAGタブ,RCA3 Large/Small/Absent,report.cagLvg.cag.segments.RCA3.size,string,ラジオボタン(表),Large / Small / Absent,,,,1,,
+348,CAG/LVG,CAGタブ,RCA3 Calcification,report.cagLvg.cag.segments.RCA3.calc,boolean,チェックボックス(表),,,,,1,,
+349,CAG/LVG,CAGタブ,RCA3 狭窄度,report.cagLvg.cag.segments.RCA3.stenosis,string,ラジオボタン(表),Normal / Irregular / 25 / 50 / 75 / 90 / 99 / 100,,,,1,,
+350,CAG/LVG,CAGタブ,RCA3 Diffuse,report.cagLvg.cag.segments.RCA3.diffuse,boolean,チェックボックス,,,,,1,,
+351,CAG/LVG,CAGタブ,RCA3 Segmental,report.cagLvg.cag.segments.RCA3.segmental,boolean,チェックボックス,,,,,1,,
+352,CAG/LVG,CAGタブ,RCA3 Undefined,report.cagLvg.cag.segments.RCA3.undefined,boolean,チェックボックス,,,,,1,,
+353,CAG/LVG,CAGタブ,RCA3 Jeopardy,report.cagLvg.cag.segments.RCA3.jeopardy,boolean,チェックボックス,,,,,1,,
+354,CAG/LVG,CAGタブ,RCA3 Graftable,report.cagLvg.cag.segments.RCA3.graftable,boolean,チェックボックス,,,,,1,,
+355,CAG/LVG,CAGタブ,RCA4AV Large/Small/Absent,report.cagLvg.cag.segments.RCA4AV.size,string,ラジオボタン(表),Large / Small / Absent,,,,1,,
+356,CAG/LVG,CAGタブ,RCA4AV Calcification,report.cagLvg.cag.segments.RCA4AV.calc,boolean,チェックボックス(表),,,,,1,,
+357,CAG/LVG,CAGタブ,RCA4AV 狭窄度,report.cagLvg.cag.segments.RCA4AV.stenosis,string,ラジオボタン(表),Normal / Irregular / 25 / 50 / 75 / 90 / 99 / 100,,,,1,,
+358,CAG/LVG,CAGタブ,RCA4AV Diffuse,report.cagLvg.cag.segments.RCA4AV.diffuse,boolean,チェックボックス,,,,,1,,
+359,CAG/LVG,CAGタブ,RCA4AV Segmental,report.cagLvg.cag.segments.RCA4AV.segmental,boolean,チェックボックス,,,,,1,,
+360,CAG/LVG,CAGタブ,RCA4AV Undefined,report.cagLvg.cag.segments.RCA4AV.undefined,boolean,チェックボックス,,,,,1,,
+361,CAG/LVG,CAGタブ,RCA4AV Jeopardy,report.cagLvg.cag.segments.RCA4AV.jeopardy,boolean,チェックボックス,,,,,1,,
+362,CAG/LVG,CAGタブ,RCA4AV Graftable,report.cagLvg.cag.segments.RCA4AV.graftable,boolean,チェックボックス,,,,,1,,
+363,CAG/LVG,CAGタブ,RCA4PD Large/Small/Absent,report.cagLvg.cag.segments.RCA4PD.size,string,ラジオボタン(表),Large / Small / Absent,,,,1,,
+364,CAG/LVG,CAGタブ,RCA4PD Calcification,report.cagLvg.cag.segments.RCA4PD.calc,boolean,チェックボックス(表),,,,,1,,
+365,CAG/LVG,CAGタブ,RCA4PD 狭窄度,report.cagLvg.cag.segments.RCA4PD.stenosis,string,ラジオボタン(表),Normal / Irregular / 25 / 50 / 75 / 90 / 99 / 100,,,,1,,
+366,CAG/LVG,CAGタブ,RCA4PD Diffuse,report.cagLvg.cag.segments.RCA4PD.diffuse,boolean,チェックボックス,,,,,1,,
+367,CAG/LVG,CAGタブ,RCA4PD Segmental,report.cagLvg.cag.segments.RCA4PD.segmental,boolean,チェックボックス,,,,,1,,
+368,CAG/LVG,CAGタブ,RCA4PD Undefined,report.cagLvg.cag.segments.RCA4PD.undefined,boolean,チェックボックス,,,,,1,,
+369,CAG/LVG,CAGタブ,RCA4PD Jeopardy,report.cagLvg.cag.segments.RCA4PD.jeopardy,boolean,チェックボックス,,,,,1,,
+370,CAG/LVG,CAGタブ,RCA4PD Graftable,report.cagLvg.cag.segments.RCA4PD.graftable,boolean,チェックボックス,,,,,1,,
+371,CAG/LVG,CAGタブ,LMT5 Large/Small/Absent,report.cagLvg.cag.segments.LMT5.size,string,ラジオボタン(表),Large / Small / Absent,,,,1,,
+372,CAG/LVG,CAGタブ,LMT5 Calcification,report.cagLvg.cag.segments.LMT5.calc,boolean,チェックボックス(表),,,,,1,,
+373,CAG/LVG,CAGタブ,LMT5 狭窄度,report.cagLvg.cag.segments.LMT5.stenosis,string,ラジオボタン(表),Normal / Irregular / 25 / 50 / 75 / 90 / 99 / 100,,,,1,,
+374,CAG/LVG,CAGタブ,LMT5 Diffuse,report.cagLvg.cag.segments.LMT5.diffuse,boolean,チェックボックス,,,,,1,,
+375,CAG/LVG,CAGタブ,LMT5 Segmental,report.cagLvg.cag.segments.LMT5.segmental,boolean,チェックボックス,,,,,1,,
+376,CAG/LVG,CAGタブ,LMT5 Undefined,report.cagLvg.cag.segments.LMT5.undefined,boolean,チェックボックス,,,,,1,,
+377,CAG/LVG,CAGタブ,LMT5 Jeopardy,report.cagLvg.cag.segments.LMT5.jeopardy,boolean,チェックボックス,,,,,1,,
+378,CAG/LVG,CAGタブ,LMT5 Graftable,report.cagLvg.cag.segments.LMT5.graftable,boolean,チェックボックス,,,,,1,,
+379,CAG/LVG,CAGタブ,LAD6 Large/Small/Absent,report.cagLvg.cag.segments.LAD6.size,string,ラジオボタン(表),Large / Small / Absent,,,,1,,
+380,CAG/LVG,CAGタブ,LAD6 Calcification,report.cagLvg.cag.segments.LAD6.calc,boolean,チェックボックス(表),,,,,1,,
+381,CAG/LVG,CAGタブ,LAD6 狭窄度,report.cagLvg.cag.segments.LAD6.stenosis,string,ラジオボタン(表),Normal / Irregular / 25 / 50 / 75 / 90 / 99 / 100,,,,1,,
+382,CAG/LVG,CAGタブ,LAD6 Diffuse,report.cagLvg.cag.segments.LAD6.diffuse,boolean,チェックボックス,,,,,1,,
+383,CAG/LVG,CAGタブ,LAD6 Segmental,report.cagLvg.cag.segments.LAD6.segmental,boolean,チェックボックス,,,,,1,,
+384,CAG/LVG,CAGタブ,LAD6 Undefined,report.cagLvg.cag.segments.LAD6.undefined,boolean,チェックボックス,,,,,1,,
+385,CAG/LVG,CAGタブ,LAD6 Jeopardy,report.cagLvg.cag.segments.LAD6.jeopardy,boolean,チェックボックス,,,,,1,,
+386,CAG/LVG,CAGタブ,LAD6 Graftable,report.cagLvg.cag.segments.LAD6.graftable,boolean,チェックボックス,,,,,1,,
+387,CAG/LVG,CAGタブ,LAD7 Large/Small/Absent,report.cagLvg.cag.segments.LAD7.size,string,ラジオボタン(表),Large / Small / Absent,,,,1,,
+388,CAG/LVG,CAGタブ,LAD7 Calcification,report.cagLvg.cag.segments.LAD7.calc,boolean,チェックボックス(表),,,,,1,,
+389,CAG/LVG,CAGタブ,LAD7 狭窄度,report.cagLvg.cag.segments.LAD7.stenosis,string,ラジオボタン(表),Normal / Irregular / 25 / 50 / 75 / 90 / 99 / 100,,,,1,,
+390,CAG/LVG,CAGタブ,LAD7 Diffuse,report.cagLvg.cag.segments.LAD7.diffuse,boolean,チェックボックス,,,,,1,,
+391,CAG/LVG,CAGタブ,LAD7 Segmental,report.cagLvg.cag.segments.LAD7.segmental,boolean,チェックボックス,,,,,1,,
+392,CAG/LVG,CAGタブ,LAD7 Undefined,report.cagLvg.cag.segments.LAD7.undefined,boolean,チェックボックス,,,,,1,,
+393,CAG/LVG,CAGタブ,LAD7 Jeopardy,report.cagLvg.cag.segments.LAD7.jeopardy,boolean,チェックボックス,,,,,1,,
+394,CAG/LVG,CAGタブ,LAD7 Graftable,report.cagLvg.cag.segments.LAD7.graftable,boolean,チェックボックス,,,,,1,,
+395,CAG/LVG,CAGタブ,LAD8 Large/Small/Absent,report.cagLvg.cag.segments.LAD8.size,string,ラジオボタン(表),Large / Small / Absent,,,,1,,
+396,CAG/LVG,CAGタブ,LAD8 Calcification,report.cagLvg.cag.segments.LAD8.calc,boolean,チェックボックス(表),,,,,1,,
+397,CAG/LVG,CAGタブ,LAD8 狭窄度,report.cagLvg.cag.segments.LAD8.stenosis,string,ラジオボタン(表),Normal / Irregular / 25 / 50 / 75 / 90 / 99 / 100,,,,1,,
+398,CAG/LVG,CAGタブ,LAD8 Diffuse,report.cagLvg.cag.segments.LAD8.diffuse,boolean,チェックボックス,,,,,1,,
+399,CAG/LVG,CAGタブ,LAD8 Segmental,report.cagLvg.cag.segments.LAD8.segmental,boolean,チェックボックス,,,,,1,,
+400,CAG/LVG,CAGタブ,LAD8 Undefined,report.cagLvg.cag.segments.LAD8.undefined,boolean,チェックボックス,,,,,1,,
+401,CAG/LVG,CAGタブ,LAD8 Jeopardy,report.cagLvg.cag.segments.LAD8.jeopardy,boolean,チェックボックス,,,,,1,,
+402,CAG/LVG,CAGタブ,LAD8 Graftable,report.cagLvg.cag.segments.LAD8.graftable,boolean,チェックボックス,,,,,1,,
+403,CAG/LVG,CAGタブ,LAD9 Large/Small/Absent,report.cagLvg.cag.segments.LAD9.size,string,ラジオボタン(表),Large / Small / Absent,,,,1,,
+404,CAG/LVG,CAGタブ,LAD9 Calcification,report.cagLvg.cag.segments.LAD9.calc,boolean,チェックボックス(表),,,,,1,,
+405,CAG/LVG,CAGタブ,LAD9 狭窄度,report.cagLvg.cag.segments.LAD9.stenosis,string,ラジオボタン(表),Normal / Irregular / 25 / 50 / 75 / 90 / 99 / 100,,,,1,,
+406,CAG/LVG,CAGタブ,LAD9 Diffuse,report.cagLvg.cag.segments.LAD9.diffuse,boolean,チェックボックス,,,,,1,,
+407,CAG/LVG,CAGタブ,LAD9 Segmental,report.cagLvg.cag.segments.LAD9.segmental,boolean,チェックボックス,,,,,1,,
+408,CAG/LVG,CAGタブ,LAD9 Undefined,report.cagLvg.cag.segments.LAD9.undefined,boolean,チェックボックス,,,,,1,,
+409,CAG/LVG,CAGタブ,LAD9 Jeopardy,report.cagLvg.cag.segments.LAD9.jeopardy,boolean,チェックボックス,,,,,1,,
+410,CAG/LVG,CAGタブ,LAD9 Graftable,report.cagLvg.cag.segments.LAD9.graftable,boolean,チェックボックス,,,,,1,,
+411,CAG/LVG,CAGタブ,LAD10 Large/Small/Absent,report.cagLvg.cag.segments.LAD10.size,string,ラジオボタン(表),Large / Small / Absent,,,,1,,
+412,CAG/LVG,CAGタブ,LAD10 Calcification,report.cagLvg.cag.segments.LAD10.calc,boolean,チェックボックス(表),,,,,1,,
+413,CAG/LVG,CAGタブ,LAD10 狭窄度,report.cagLvg.cag.segments.LAD10.stenosis,string,ラジオボタン(表),Normal / Irregular / 25 / 50 / 75 / 90 / 99 / 100,,,,1,,
+414,CAG/LVG,CAGタブ,LAD10 Diffuse,report.cagLvg.cag.segments.LAD10.diffuse,boolean,チェックボックス,,,,,1,,
+415,CAG/LVG,CAGタブ,LAD10 Segmental,report.cagLvg.cag.segments.LAD10.segmental,boolean,チェックボックス,,,,,1,,
+416,CAG/LVG,CAGタブ,LAD10 Undefined,report.cagLvg.cag.segments.LAD10.undefined,boolean,チェックボックス,,,,,1,,
+417,CAG/LVG,CAGタブ,LAD10 Jeopardy,report.cagLvg.cag.segments.LAD10.jeopardy,boolean,チェックボックス,,,,,1,,
+418,CAG/LVG,CAGタブ,LAD10 Graftable,report.cagLvg.cag.segments.LAD10.graftable,boolean,チェックボックス,,,,,1,,
+419,CAG/LVG,CAGタブ,LCX11 Large/Small/Absent,report.cagLvg.cag.segments.LCX11.size,string,ラジオボタン(表),Large / Small / Absent,,,,1,,
+420,CAG/LVG,CAGタブ,LCX11 Calcification,report.cagLvg.cag.segments.LCX11.calc,boolean,チェックボックス(表),,,,,1,,
+421,CAG/LVG,CAGタブ,LCX11 狭窄度,report.cagLvg.cag.segments.LCX11.stenosis,string,ラジオボタン(表),Normal / Irregular / 25 / 50 / 75 / 90 / 99 / 100,,,,1,,
+422,CAG/LVG,CAGタブ,LCX11 Diffuse,report.cagLvg.cag.segments.LCX11.diffuse,boolean,チェックボックス,,,,,1,,
+423,CAG/LVG,CAGタブ,LCX11 Segmental,report.cagLvg.cag.segments.LCX11.segmental,boolean,チェックボックス,,,,,1,,
+424,CAG/LVG,CAGタブ,LCX11 Undefined,report.cagLvg.cag.segments.LCX11.undefined,boolean,チェックボックス,,,,,1,,
+425,CAG/LVG,CAGタブ,LCX11 Jeopardy,report.cagLvg.cag.segments.LCX11.jeopardy,boolean,チェックボックス,,,,,1,,
+426,CAG/LVG,CAGタブ,LCX11 Graftable,report.cagLvg.cag.segments.LCX11.graftable,boolean,チェックボックス,,,,,1,,
+427,CAG/LVG,CAGタブ,HL Large/Small/Absent,report.cagLvg.cag.segments.HL.size,string,ラジオボタン(表),Large / Small / Absent,,,,1,,
+428,CAG/LVG,CAGタブ,HL Calcification,report.cagLvg.cag.segments.HL.calc,boolean,チェックボックス(表),,,,,1,,
+429,CAG/LVG,CAGタブ,HL 狭窄度,report.cagLvg.cag.segments.HL.stenosis,string,ラジオボタン(表),Normal / Irregular / 25 / 50 / 75 / 90 / 99 / 100,,,,1,,
+430,CAG/LVG,CAGタブ,HL Diffuse,report.cagLvg.cag.segments.HL.diffuse,boolean,チェックボックス,,,,,1,,
+431,CAG/LVG,CAGタブ,HL Segmental,report.cagLvg.cag.segments.HL.segmental,boolean,チェックボックス,,,,,1,,
+432,CAG/LVG,CAGタブ,HL Undefined,report.cagLvg.cag.segments.HL.undefined,boolean,チェックボックス,,,,,1,,
+433,CAG/LVG,CAGタブ,HL Jeopardy,report.cagLvg.cag.segments.HL.jeopardy,boolean,チェックボックス,,,,,1,,
+434,CAG/LVG,CAGタブ,HL Graftable,report.cagLvg.cag.segments.HL.graftable,boolean,チェックボックス,,,,,1,,
+435,CAG/LVG,CAGタブ,LCX12 Large/Small/Absent,report.cagLvg.cag.segments.LCX12.size,string,ラジオボタン(表),Large / Small / Absent,,,,1,,
+436,CAG/LVG,CAGタブ,LCX12 Calcification,report.cagLvg.cag.segments.LCX12.calc,boolean,チェックボックス(表),,,,,1,,
+437,CAG/LVG,CAGタブ,LCX12 狭窄度,report.cagLvg.cag.segments.LCX12.stenosis,string,ラジオボタン(表),Normal / Irregular / 25 / 50 / 75 / 90 / 99 / 100,,,,1,,
+438,CAG/LVG,CAGタブ,LCX12 Diffuse,report.cagLvg.cag.segments.LCX12.diffuse,boolean,チェックボックス,,,,,1,,
+439,CAG/LVG,CAGタブ,LCX12 Segmental,report.cagLvg.cag.segments.LCX12.segmental,boolean,チェックボックス,,,,,1,,
+440,CAG/LVG,CAGタブ,LCX12 Undefined,report.cagLvg.cag.segments.LCX12.undefined,boolean,チェックボックス,,,,,1,,
+441,CAG/LVG,CAGタブ,LCX12 Jeopardy,report.cagLvg.cag.segments.LCX12.jeopardy,boolean,チェックボックス,,,,,1,,
+442,CAG/LVG,CAGタブ,LCX12 Graftable,report.cagLvg.cag.segments.LCX12.graftable,boolean,チェックボックス,,,,,1,,
+443,CAG/LVG,CAGタブ,LCX13 Large/Small/Absent,report.cagLvg.cag.segments.LCX13.size,string,ラジオボタン(表),Large / Small / Absent,,,,1,,
+444,CAG/LVG,CAGタブ,LCX13 Calcification,report.cagLvg.cag.segments.LCX13.calc,boolean,チェックボックス(表),,,,,1,,
+445,CAG/LVG,CAGタブ,LCX13 狭窄度,report.cagLvg.cag.segments.LCX13.stenosis,string,ラジオボタン(表),Normal / Irregular / 25 / 50 / 75 / 90 / 99 / 100,,,,1,,
+446,CAG/LVG,CAGタブ,LCX13 Diffuse,report.cagLvg.cag.segments.LCX13.diffuse,boolean,チェックボックス,,,,,1,,
+447,CAG/LVG,CAGタブ,LCX13 Segmental,report.cagLvg.cag.segments.LCX13.segmental,boolean,チェックボックス,,,,,1,,
+448,CAG/LVG,CAGタブ,LCX13 Undefined,report.cagLvg.cag.segments.LCX13.undefined,boolean,チェックボックス,,,,,1,,
+449,CAG/LVG,CAGタブ,LCX13 Jeopardy,report.cagLvg.cag.segments.LCX13.jeopardy,boolean,チェックボックス,,,,,1,,
+450,CAG/LVG,CAGタブ,LCX13 Graftable,report.cagLvg.cag.segments.LCX13.graftable,boolean,チェックボックス,,,,,1,,
+451,CAG/LVG,CAGタブ,LCX14 Large/Small/Absent,report.cagLvg.cag.segments.LCX14.size,string,ラジオボタン(表),Large / Small / Absent,,,,1,,
+452,CAG/LVG,CAGタブ,LCX14 Calcification,report.cagLvg.cag.segments.LCX14.calc,boolean,チェックボックス(表),,,,,1,,
+453,CAG/LVG,CAGタブ,LCX14 狭窄度,report.cagLvg.cag.segments.LCX14.stenosis,string,ラジオボタン(表),Normal / Irregular / 25 / 50 / 75 / 90 / 99 / 100,,,,1,,
+454,CAG/LVG,CAGタブ,LCX14 Diffuse,report.cagLvg.cag.segments.LCX14.diffuse,boolean,チェックボックス,,,,,1,,
+455,CAG/LVG,CAGタブ,LCX14 Segmental,report.cagLvg.cag.segments.LCX14.segmental,boolean,チェックボックス,,,,,1,,
+456,CAG/LVG,CAGタブ,LCX14 Undefined,report.cagLvg.cag.segments.LCX14.undefined,boolean,チェックボックス,,,,,1,,
+457,CAG/LVG,CAGタブ,LCX14 Jeopardy,report.cagLvg.cag.segments.LCX14.jeopardy,boolean,チェックボックス,,,,,1,,
+458,CAG/LVG,CAGタブ,LCX14 Graftable,report.cagLvg.cag.segments.LCX14.graftable,boolean,チェックボックス,,,,,1,,
+459,CAG/LVG,CAGタブ,LCX15 Large/Small/Absent,report.cagLvg.cag.segments.LCX15.size,string,ラジオボタン(表),Large / Small / Absent,,,,1,,
+460,CAG/LVG,CAGタブ,LCX15 Calcification,report.cagLvg.cag.segments.LCX15.calc,boolean,チェックボックス(表),,,,,1,,
+461,CAG/LVG,CAGタブ,LCX15 狭窄度,report.cagLvg.cag.segments.LCX15.stenosis,string,ラジオボタン(表),Normal / Irregular / 25 / 50 / 75 / 90 / 99 / 100,,,,1,,
+462,CAG/LVG,CAGタブ,LCX15 Diffuse,report.cagLvg.cag.segments.LCX15.diffuse,boolean,チェックボックス,,,,,1,,
+463,CAG/LVG,CAGタブ,LCX15 Segmental,report.cagLvg.cag.segments.LCX15.segmental,boolean,チェックボックス,,,,,1,,
+464,CAG/LVG,CAGタブ,LCX15 Undefined,report.cagLvg.cag.segments.LCX15.undefined,boolean,チェックボックス,,,,,1,,
+465,CAG/LVG,CAGタブ,LCX15 Jeopardy,report.cagLvg.cag.segments.LCX15.jeopardy,boolean,チェックボックス,,,,,1,,
+466,CAG/LVG,CAGタブ,LCX15 Graftable,report.cagLvg.cag.segments.LCX15.graftable,boolean,チェックボックス,,,,,1,,
+467,CAG/LVG,CAGタブ,なし,report.cagLvg.cag.collateralsNone,boolean,チェックボックス,,,,,1,,
+468,CAG/LVG,CAGタブ,送達元,report.cagLvg.cag.collaterals[].from,string,文字入力,LAD / LAD septal / LCX / RCA / Conus / Kugel / Bridge / Epicardial,,側副血行×5,可変（1〜最大）,5,,「なし」チェック時は入力不可
+469,CAG/LVG,CAGタブ,送達先,report.cagLvg.cag.collaterals[].to,string,文字入力,（CAGセグメント #1〜#15 等）,,側副血行×5,可変（1〜最大）,5,,「なし」チェック時は入力不可
+470,CAG/LVG,CAGタブ,J（Rentrop分類）,report.cagLvg.cag.collaterals[].grade,string,文字入力,0 / 1 / 2 / 3,,側副血行×5,可変（1〜最大）,5,,「なし」チェック時は入力不可
+471,CAG/LVG,CAGタブ,State（状態）,report.cagLvg.cag.collaterals[].state,string,文字入力,Good / Poor / Well-developed / Faint,,側副血行×5,可変（1〜最大）,5,,「なし」チェック時は入力不可
+472,CAG/LVG,CAGタブ,グラフト名称,report.cagLvg.cag.grafts[].graft,string,文字入力,LITA / RITA / RA / GEA / SVG,,グラフト×4,可変（1〜最大）,4,,
+473,CAG/LVG,CAGタブ,吻合部,report.cagLvg.cag.grafts[].anastomosis,string,文字入力,（CAGセグメント #1〜#15 等）,,グラフト×4,可変（1〜最大）,4,,
+474,CAG/LVG,CAGタブ,通行状態,report.cagLvg.cag.grafts[].patency,string,文字入力,Patent / Stenosis / Occluded / String sign,,グラフト×4,可変（1〜最大）,4,,
+475,CAG/LVG,CAGタブ,合併症,report.cagLvg.cag.complication,string,文字入力,,,,,1,,
+476,CAG/LVG,CAGタブ,Squeezing,report.cagLvg.cag.squeezing,string,ラジオボタン,− / +,,,,1,,
+477,CAG/LVG,CAGタブ,Spasm,report.cagLvg.cag.spasm,string,ラジオボタン,− / +,,,,1,,
+478,CAG/LVG,CAGタブ,Provocation of Spasm,report.cagLvg.cag.provocation,string,文字入力,Ach / Er / 陰性,,,,1,,
+479,CAG/LVG,CAGタブ,病変枝数,report.cagLvg.cag.lesions.count,string,数値入力,,,,,1,,所見から算出可
+480,CAG/LVG,CAGタブ,病変枝：LMT,report.cagLvg.cag.lesions.LMT,boolean,チェックボックス,,,,,1,,所見から算出可
+481,CAG/LVG,CAGタブ,病変枝：LAD,report.cagLvg.cag.lesions.LAD,boolean,チェックボックス,,,,,1,,所見から算出可
+482,CAG/LVG,CAGタブ,病変枝：LCX,report.cagLvg.cag.lesions.LCX,boolean,チェックボックス,,,,,1,,所見から算出可
+483,CAG/LVG,CAGタブ,病変枝：RCA,report.cagLvg.cag.lesions.RCA,boolean,チェックボックス,,,,,1,,所見から算出可
+484,CAG/LVG,CAGタブ,Syntax Score,report.cagLvg.cag.syntax,string,数値入力,,,,,1,,【編集】CAG/LVG　【参照のみ】PCI（基本）
+485,CAG/LVG,CAGタブ,Euro Score,report.cagLvg.cag.euro,string,数値入力,,,,,1,,【編集】CAG/LVG　【参照のみ】PCI（基本）
+486,CAG/LVG,CAGタブ,Japan Score,report.cagLvg.cag.japan,string,数値入力,,,,,1,,【編集】CAG/LVG　【参照のみ】PCI（基本）
+487,CAG/LVG,CAGタブ,Comment,report.cagLvg.cag.comment,string,複数行テキスト,,,,,1,,
+488,CAG/LVG,LVGタブ,施行,report.cagLvg.lvg.performed,boolean,チェックボックス,,,,,1,,
+489,CAG/LVG,LVGタブ,撮影方向,report.cagLvg.lvg.view,string,文字入力,RAO30/LAO60 / RAO30 / LAO60 / Biplane,,,,1,,
+490,CAG/LVG,LVGタブ,造影剤,report.cagLvg.lvg.agent,string,文字入力,イオパミロン370 / オムニパーク350 / オプチレイ350 / ビジパーク320 / イオメロン350,,,,1,,
+491,CAG/LVG,LVGタブ,注入量,report.cagLvg.lvg.volume,string,数値入力,,ml,,,1,,
+492,CAG/LVG,LVGタブ,注入速度,report.cagLvg.lvg.rate,string,数値入力,,ml/s,,,1,,
+493,CAG/LVG,LVGタブ,LVEDV,report.cagLvg.lvg.values.LVEDV,string,数値入力,,,,,1,,【編集】CAG/LVG　【参照のみ】カンファレンス
+494,CAG/LVG,LVGタブ,LVESV,report.cagLvg.lvg.values.LVESV,string,数値入力,,,,,1,,【編集】CAG/LVG　【参照のみ】カンファレンス
+495,CAG/LVG,LVGタブ,LVEDVI,report.cagLvg.lvg.values.LVEDVI,string,数値入力,,,,,1,,【編集】CAG/LVG　【参照のみ】カンファレンス　÷BSA（算出ボタン）
+496,CAG/LVG,LVGタブ,LVESVI,report.cagLvg.lvg.values.LVESVI,string,数値入力,,,,,1,,【編集】CAG/LVG　【参照のみ】カンファレンス　÷BSA（算出ボタン）
+497,CAG/LVG,LVGタブ,LVSV,report.cagLvg.lvg.values.LVSV,string,数値入力,,,,,1,,【編集】CAG/LVG　【参照のみ】カンファレンス　LVEDV−LVESV（算出ボタン）
+498,CAG/LVG,LVGタブ,LVSVI,report.cagLvg.lvg.values.LVSVI,string,数値入力,,,,,1,,【編集】CAG/LVG　【参照のみ】カンファレンス　÷BSA（算出ボタン）
+499,CAG/LVG,LVGタブ,LVEF,report.cagLvg.lvg.values.EF,string,数値入力,,,,,1,,【編集】CAG/LVG　【参照のみ】カンファレンス　SV/LVEDV（算出ボタン）
+500,CAG/LVG,LVGタブ,CO,report.cagLvg.lvg.values.CO,string,数値入力,,,,,1,,【編集】CAG/LVG　【参照のみ】カンファレンス　SV×HR（算出ボタン）
+501,CAG/LVG,LVGタブ,CI,report.cagLvg.lvg.values.CI,string,数値入力,,,,,1,,【編集】CAG/LVG　【参照のみ】カンファレンス　CO÷BSA（算出ボタン）
+502,CAG/LVG,LVGタブ,LVEDP,report.cagLvg.lvg.values.LVEDP,string,数値入力,,,,,1,,【編集】CAG/LVG　【参照のみ】カンファレンス
+503,CAG/LVG,LVGタブ,HR,report.cagLvg.lvg.values.HR,string,数値入力,,,,,1,,【編集】CAG/LVG　【参照のみ】カンファレンス
+504,CAG/LVG,LVGタブ,壁運動（AHA 分画 1）,report.cagLvg.lvg.wallMotion.1,string,プルダウン,Normal / Hypokinesis / Severe hypo / Akinesis / Dyskinesis / Aneurysm,,,,1,,
+505,CAG/LVG,LVGタブ,壁運動（AHA 分画 2）,report.cagLvg.lvg.wallMotion.2,string,プルダウン,Normal / Hypokinesis / Severe hypo / Akinesis / Dyskinesis / Aneurysm,,,,1,,
+506,CAG/LVG,LVGタブ,壁運動（AHA 分画 3）,report.cagLvg.lvg.wallMotion.3,string,プルダウン,Normal / Hypokinesis / Severe hypo / Akinesis / Dyskinesis / Aneurysm,,,,1,,
+507,CAG/LVG,LVGタブ,壁運動（AHA 分画 4）,report.cagLvg.lvg.wallMotion.4,string,プルダウン,Normal / Hypokinesis / Severe hypo / Akinesis / Dyskinesis / Aneurysm,,,,1,,
+508,CAG/LVG,LVGタブ,壁運動（AHA 分画 5）,report.cagLvg.lvg.wallMotion.5,string,プルダウン,Normal / Hypokinesis / Severe hypo / Akinesis / Dyskinesis / Aneurysm,,,,1,,
+509,CAG/LVG,LVGタブ,壁運動（AHA 分画 6）,report.cagLvg.lvg.wallMotion.6,string,プルダウン,Normal / Hypokinesis / Severe hypo / Akinesis / Dyskinesis / Aneurysm,,,,1,,
+510,CAG/LVG,LVGタブ,壁運動（AHA 分画 7）,report.cagLvg.lvg.wallMotion.7,string,プルダウン,Normal / Hypokinesis / Severe hypo / Akinesis / Dyskinesis / Aneurysm,,,,1,,
+511,CAG/LVG,LVGタブ,MR (Sellers),report.cagLvg.lvg.mr,string,プルダウン,0 / I / II / III / IV,,,,1,,
+512,CAG/LVG,LVGタブ,LV内血栓,report.cagLvg.lvg.thrombus,boolean,チェックボックス,,,,,1,,
+513,CAG/LVG,LVGタブ,心室瘤,report.cagLvg.lvg.aneurysm,boolean,チェックボックス,,,,,1,,
+514,CAG/LVG,LVGタブ,心尖部バルーニング,report.cagLvg.lvg.apicalBallooning,boolean,チェックボックス,,,,,1,,
+515,CAG/LVG,LVGタブ,VSR,report.cagLvg.lvg.vsr,boolean,チェックボックス,,,,,1,,
+516,CAG/LVG,LVGタブ,AOG施行,report.cagLvg.lvg.aog.performed,boolean,チェックボックス,,,,,1,,
+517,CAG/LVG,LVGタブ,AOG AR (Sellers),report.cagLvg.lvg.aog.ar,string,プルダウン,0 / I / II / III / IV,,,,1,,
+518,CAG/LVG,LVGタブ,AOG 所見,report.cagLvg.lvg.aog.findings,string,文字入力,,,,,1,,
+519,CAG/LVG,LVGタブ,LVG Comment,report.cagLvg.lvg.comment,string,複数行テキスト,,,,,1,,
+520,PCI,基本,標的病変数,report.pci.basic.lesionCount,string,数値入力,,,,,1,,
+521,PCI,基本,サポート,report.pci.basic.support,string,プルダウン,IABP / PCPS / Impella / Temporary PM / なし,,,,1,,
+522,PCI,基本,PCI結果,report.pci.basic.result,string,プルダウン,Success / Partial success / Failure,,,,1,,
+523,PCI,基本,不成功理由,report.pci.basic.failureReason,string,文字入力,,,,,1,,
+524,PCI,基本,合併症,report.pci.basic.complication,string,プルダウン,なし / 手技関連合併症あり / 出血性合併症 / 血管合併症 / その他,,,,1,,
+525,PCI,基本,MDCT施行,report.pci.basic.mdct,boolean,チェックボックス,,,,,1,,
+526,PCI,基本,RI施行,report.pci.basic.ri,boolean,チェックボックス,,,,,1,,
+527,PCI,基本,Elapsed Time,report.pci.basic.elapsed,string,数値入力,,min,,,1,,
+528,PCI,基本,Killip,report.pci.basic.killip,string,プルダウン,I / II / III / IV,,,,1,,
+529,PCI,基本,手技開始時合併症,report.pci.basic.startComp,string,文字入力,,,,,1,,
+530,PCI,基本,急性期合併症,report.pci.basic.acuteComp,string,文字入力,,,,,1,,
+531,PCI,基本,30日MACE,report.pci.basic.mace30,string,文字入力,,,,,1,,
+532,PCI,基本,In Hospital合併症,report.pci.basic.hospComp,string,文字入力,,,,,1,,
+533,PCI,基本,ガイディングカテーテル 名称,report.pci.basic.guiding[].name,string,文字入力,Launcher EBU3.5 / Launcher JL4 / Launcher JR4 / Heartrail SPB3.5 / Heartrail IL3.5 / Hyperion SPB,,GC×5,可変（1〜最大）,5,,
+534,PCI,基本,ガイディングカテーテル サイズ(Fr),report.pci.basic.guiding[].size,string,文字入力,4 / 5 / 6 / 7 / 8,Fr,GC×5,可変（1〜最大）,5,,
+535,PCI,基本,マイクロカテーテル,report.pci.basic.micro[],string,文字入力,（マスタ：デバイス）,,マイクロ×4,可変（1〜最大）,4,,
+536,PCI,基本,ガイドワイヤー,report.pci.basic.gw[],string,文字入力,（マスタ：デバイス）,,GW×5,可変（1〜最大）,5,,
+537,PCI,基本,患者単位治療,report.pci.basic.patientTreatment,string,文字入力,PCI / PCI+CABG / CABG / 薬物療法,,,,1,,
+538,PCI,全タブ共通（Target）,Target（病変部位）,report.pci.lesions[].target,string,文字入力,（CAGセグメント #1〜#15 等）,,病変×5,可変（1〜最大）,5,,PCI全タブ共通・画像の対象病変候補
+539,PCI,全タブ共通（Target）,Target（血管）,report.pci.lesions[].targetSub,string,文字入力,LMT / LAD / LCX / RCA / Dx / OM / PL / PD / SVG / ITA,,病変×5,可変（1〜最大）,5,,PCI全タブ共通・画像の対象病変候補
+540,PCI,J-PCI（PCI病変情報）,成否,report.pci.lesions[].success,string,プルダウン,Success / Failure,,病変×5,可変（1〜最大）,5,,
+541,PCI,病変形態,Type,report.pci.lesions[].type,string,文字入力,,,病変×5,可変（1〜最大）,5,,
+542,PCI,病変形態,de novo 大分類,report.pci.lesions[].deNovoMajor,string,文字入力,de novo / restenosis / ISR / graft,,病変×5,可変（1〜最大）,5,,
+543,PCI,病変形態,de novo 小分類,report.pci.lesions[].deNovoMinor,string,文字入力,focal / diffuse / proliferative / occlusive / edge,,病変×5,可変（1〜最大）,5,,
+544,PCI,病変形態,Eccentricity,report.pci.lesions[].morph.eccentricity,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+545,PCI,病変形態,Calcification,report.pci.lesions[].morph.calcification,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+546,PCI,病変形態,Bifurcation,report.pci.lesions[].morph.bifurcation,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+547,PCI,病変形態,Irregular,report.pci.lesions[].morph.irregular,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+548,PCI,病変形態,Thrombus,report.pci.lesions[].morph.thrombus,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+549,PCI,病変形態,CTO,report.pci.lesions[].morph.cto,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+550,PCI,病変形態,Dissection,report.pci.lesions[].morph.dissection,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+551,PCI,病変形態,Haziness,report.pci.lesions[].morph.haziness,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+552,PCI,病変形態,Ostial,report.pci.lesions[].morph.ostial,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+553,PCI,病変形態,Angulation,report.pci.lesions[].angulation,string,文字入力,<45° / 45-90° / >90°,,病変×5,可変（1〜最大）,5,,
+554,PCI,病変形態,ProximalTortuosity,report.pci.lesions[].proximalTortuosity,string,文字入力,None / Moderate / Severe,,病変×5,可変（1〜最大）,5,,
+555,PCI,病変形態,Age of Occlusion,report.pci.lesions[].ageOfOcclusion,string,文字入力,<1ヶ月 / 1-3ヶ月 / >3ヶ月 / 不明,,病変×5,可変（1〜最大）,5,,
+556,PCI,病変形態,Branch Protection,report.pci.lesions[].branchProtection,string,文字入力,GW / Balloon / Stent / なし,,病変×5,可変（1〜最大）,5,,
+557,PCI,病変形態,Length(mm),report.pci.lesions[].lengthA,string,数値入力,,mm,病変×5,可変（1〜最大）,5,,
+558,PCI,病変形態,Length(区分),report.pci.lesions[].lengthB,string,文字入力,,,病変×5,可変（1〜最大）,5,,
+559,PCI,病変形態,Pre Ref.,report.pci.lesions[].pre.ref,string,数値入力,,,病変×5,可変（1〜最大）,5,,Pressure Wire QCA から取得可
+560,PCI,病変形態,Pre %,report.pci.lesions[].pre.pct,string,数値入力,,,病変×5,可変（1〜最大）,5,,Pressure Wire QCA から取得可
+561,PCI,病変形態,Pre MLD,report.pci.lesions[].pre.mld,string,数値入力,,,病変×5,可変（1〜最大）,5,,Pressure Wire QCA から取得可
+562,PCI,病変形態,Post Ref.,report.pci.lesions[].post.ref,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+563,PCI,病変形態,Post %,report.pci.lesions[].post.pct,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+564,PCI,病変形態,Post MLD,report.pci.lesions[].post.mld,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+565,PCI,病変形態,Technique,report.pci.lesions[].technique,string,文字入力,Direct stenting / Pre-dilatation / POBA / DCB only / Atherectomy+Stent,,病変×5,可変（1〜最大）,5,,
+566,PCI,病変形態,BMS選択の理由1,report.pci.lesions[].bmsReason1,string,文字入力,,,病変×5,可変（1〜最大）,5,,
+567,PCI,病変形態,BMS選択の理由2,report.pci.lesions[].bmsReason2,string,文字入力,,,病変×5,可変（1〜最大）,5,,
+568,PCI,病変形態,Reason of Stenting,report.pci.lesions[].stentingReason,string,文字入力,de novo lesion / Bail out / Suboptimal result / Dissection,,病変×5,可変（1〜最大）,5,,
+569,PCI,病変形態,Method of Stenting,report.pci.lesions[].stentingMethod,string,文字入力,Angio guided / IVUS guided / OCT guided / Physiology guided,,病変×5,可変（1〜最大）,5,,
+570,PCI,Device,病変形態(post),report.pci.lesions[].device.morphPost,string,文字入力,,,病変×5,可変（1〜最大）,5,,
+571,PCI,Device,デバイス 種別,report.pci.lesions[].device.items[].category,string,文字入力,Balloon / NC Balloon / Scoring / Cutting / DES / BMS / DCB / Rota burr / OAS / IVL / DCA / Aspiration / Filter,,病変×5・Device×10,可変（1〜最大）,50,,
+572,PCI,Device,デバイス 名称,report.pci.lesions[].device.items[].name,string,文字入力,,,病変×5・Device×10,可変（1〜最大）,50,,
+573,PCI,Device,サイズ,report.pci.lesions[].device.items[].size,string,数値入力,,,病変×5・Device×10,可変（1〜最大）,50,,
+574,PCI,Device,長さ,report.pci.lesions[].device.items[].length,string,数値入力,,,病変×5・Device×10,可変（1〜最大）,50,,
+575,PCI,Device,圧,report.pci.lesions[].device.items[].pressure,string,数値入力,,,病変×5・Device×10,可変（1〜最大）,50,,
+576,PCI,Device,理由,report.pci.lesions[].device.reason,string,文字入力,,,病変×5,可変（1〜最大）,5,,
+577,PCI,Device,結果,report.pci.lesions[].device.result,string,文字入力,Success / Partial success / Failure,,病変×5,可変（1〜最大）,5,,
+578,PCI,Device,DESs Hybrid,report.pci.lesions[].device.desHybrid,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+579,PCI,Device,DES-BMS Hybrid,report.pci.lesions[].device.desBmsHybrid,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+580,PCI,Device,Reason for failure,report.pci.lesions[].device.failureReason,string,文字入力,GW不通過 / Device不通過 / 解離 / 穿孔 / その他,,病変×5,可変（1〜最大）,5,,
+581,PCI,Device,Rota burr size,report.pci.lesions[].device.rotaBurr,string,文字入力,1.25 / 1.5 / 1.75 / 2.0 / 2.15,,病変×5,可変（1〜最大）,5,,
+582,PCI,Device,Protection Device,report.pci.lesions[].device.protection,string,文字入力,Filtrap / Parachute / なし,,病変×5,可変（1〜最大）,5,,
+583,PCI,Device,最終Balloon径,report.pci.lesions[].device.final.balloon,string,数値入力,,,病変×5,可変（1〜最大）,5,,Device1〜10から算出可
+584,PCI,Device,総Stent長,report.pci.lesions[].device.final.stentLen,string,数値入力,,,病変×5,可変（1〜最大）,5,,Device1〜10から算出可
+585,PCI,Device,MaxPress,report.pci.lesions[].device.final.maxPress,string,数値入力,,,病変×5,可変（1〜最大）,5,,Device1〜10から算出可
+586,PCI,Device,stent連続,report.pci.lesions[].device.overlap.connected,string,文字入力,有 / 無,,病変×5,可変（1〜最大）,5,,
+587,PCI,Device,連続総長,report.pci.lesions[].device.overlap.totalLen,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+588,PCI,Device,連続総数,report.pci.lesions[].device.overlap.count,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+589,PCI,Bif/CTO,Main/Side branch,report.pci.lesions[].bif.mainSide,string,文字入力,"Medina 1,1,1 / Medina 1,1,0 / Medina 1,0,1 / Medina 0,1,1 / Medina 1,0,0 / Medina 0,1,0 / Medina 0,0,1",,病変×5,可変（1〜最大）,5,,
+590,PCI,Bif/CTO,Main branch（血管）,report.pci.lesions[].bif.main.a,string,文字入力,,,病変×5,可変（1〜最大）,5,,
+591,PCI,Bif/CTO,Main branch（処置）,report.pci.lesions[].bif.main.b,string,文字入力,,,病変×5,可変（1〜最大）,5,,
+592,PCI,Bif/CTO,Side branch（血管）,report.pci.lesions[].bif.side.a,string,文字入力,,,病変×5,可変（1〜最大）,5,,
+593,PCI,Bif/CTO,Side branch（処置）,report.pci.lesions[].bif.side.b,string,文字入力,,,病変×5,可変（1〜最大）,5,,
+594,PCI,Bif/CTO,Bifurcation Stent,report.pci.lesions[].bif.stent,string,文字入力,Provisional / T-stent / TAP / Culotte / Crush / DK-crush / V-stent / SKS,,病変×5,可変（1〜最大）,5,,
+595,PCI,Bif/CTO,Add Procedure,report.pci.lesions[].bif.addProcedure,string,文字入力,KBT / POT / POT-side-POT / Re-POT / DCB to SB,,病変×5,可変（1〜最大）,5,,
+596,PCI,Bif/CTO,Fate of SB,report.pci.lesions[].bif.fateSB,string,文字入力,TIMI3 / TIMI2 / TIMI1 / TIMI0 / 閉塞,,病変×5,可変（1〜最大）,5,,
+597,PCI,Bif/CTO,KBT Balloon径(MB),report.pci.lesions[].bif.kbt.mb,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+598,PCI,Bif/CTO,KBT Balloon径(SB),report.pci.lesions[].bif.kbt.sb,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+599,PCI,Bif/CTO,KBT Pressure,report.pci.lesions[].bif.kbt.pressure,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+600,PCI,Bif/CTO,閉塞期間,report.pci.lesions[].cto.duration,string,文字入力,,,病変×5,可変（1〜最大）,5,,
+601,PCI,Bif/CTO,J-CTO：入口部が鈍（Blunt stump）,report.pci.lesions[].cto.jcto.blunt,string,文字入力,,,病変×5,可変（1〜最大）,5,,
+602,PCI,Bif/CTO,J-CTO：閉塞部の石灰化,report.pci.lesions[].cto.jcto.calc,string,チェックボックス(表),,,病変×5,可変（1〜最大）,5,,
+603,PCI,Bif/CTO,J-CTO：閉塞部の屈曲 >45°,report.pci.lesions[].cto.jcto.bend,string,文字入力,,,病変×5,可変（1〜最大）,5,,
+604,PCI,Bif/CTO,J-CTO：閉塞長 ≥20mm,report.pci.lesions[].cto.jcto.len20,string,文字入力,,,病変×5,可変（1〜最大）,5,,
+605,PCI,Bif/CTO,J-CTO：再挑戦（過去に不成功）,report.pci.lesions[].cto.jcto.retry,string,文字入力,,,病変×5,可変（1〜最大）,5,,
+606,PCI,Bif/CTO,Access,report.pci.lesions[].cto.access,string,文字入力,Antegrade / Retrograde / Both,,病変×5,可変（1〜最大）,5,,
+607,PCI,Bif/CTO,Method of GW passing,report.pci.lesions[].cto.gwMethod,string,文字入力,Single wire / Parallel wire / IVUS guided / ADR / Reverse CART / CART,,病変×5,可変（1〜最大）,5,,
+608,PCI,Bif/CTO,Parallel wire,report.pci.lesions[].cto.parallelWire,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+609,PCI,Bif/CTO,Access,report.pci.lesions[].cto.retro.access,string,文字入力,Septal / Epicardial / Graft,,病変×5,可変（1〜最大）,5,,
+610,PCI,Bif/CTO,Retro GC,report.pci.lesions[].cto.retro.gc.name,string,文字入力,EBU3.5 / EBU3.75 / AL1 / JR4 / SAL1,,病変×5,可変（1〜最大）,5,,
+611,PCI,Bif/CTO,Retro GC サイズ,report.pci.lesions[].cto.retro.gc.size,string,文字入力,4 / 5 / 6 / 7 / 8,,病変×5,可変（1〜最大）,5,,
+612,PCI,Bif/CTO,GW,report.pci.lesions[].cto.retro.gw,string,文字入力,Sion / Suoh 03 / Fielder XT-R / Gaia Next,,病変×5,可変（1〜最大）,5,,
+613,PCI,Bif/CTO,Vessel,report.pci.lesions[].cto.retro.vessel,string,文字入力,LAD / LCX / RCA,,病変×5,可変（1〜最大）,5,,
+614,PCI,Bif/CTO,Channel,report.pci.lesions[].cto.retro.channel,string,文字入力,Septal CC / Epicardial CC / Atrial,,病変×5,可変（1〜最大）,5,,
+615,PCI,Bif/CTO,Channel Passing Wire,report.pci.lesions[].cto.retro.channelWire,string,文字入力,,,病変×5,可変（1〜最大）,5,,
+616,PCI,Complication,Residual dissect due to GW,report.pci.lesions[].comp.residualDissectGW,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+617,PCI,Complication,Residual dissect due to GC,report.pci.lesions[].comp.residualDissectGC,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+618,PCI,Complication,Residual dissect due to device,report.pci.lesions[].comp.residualDissectDevice,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+619,PCI,Complication,Residual plaque thrombus,report.pci.lesions[].comp.residualPlaqueThrombus,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+620,PCI,Complication,Perforation,report.pci.lesions[].comp.perforation,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+621,PCI,Complication,Stent dislodge,report.pci.lesions[].comp.stentDislodge,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+622,PCI,Complication,Loss of major side branch,report.pci.lesions[].comp.lossSideBranch,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+623,PCI,Complication,Additional stenting,report.pci.lesions[].comp.additionalStenting,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+624,PCI,Complication,Long inflation,report.pci.lesions[].comp.longInflation,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+625,PCI,Complication,Jo stent,report.pci.lesions[].comp.joStent,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+626,PCI,Complication,Vein covered stent,report.pci.lesions[].comp.veinCoveredStent,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+627,PCI,Complication,Slow No flow,report.pci.lesions[].comp.slowNoFlow,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+628,PCI,Complication,Distal occlusion due to embolism,report.pci.lesions[].comp.distalEmbolism,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+629,PCI,Complication,Abrupt closure in labo,report.pci.lesions[].comp.abruptLabo,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+630,PCI,Complication,Worsening than pre PCI,report.pci.lesions[].comp.worsening,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+631,PCI,Complication,Abrupt closure in hosp,report.pci.lesions[].comp.abruptHosp,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+632,PCI,Complication,Stent thrombosis,report.pci.lesions[].comp.stentThrombosis,string,ラジオボタン,Yes / No,,病変×5,可変（1〜最大）,5,,
+633,PCI,基本（病変一覧）,病変単位治療,report.pci.lesions[].summary.treatment,string,文字入力,,,病変×5,可変（1〜最大）,5,,
+634,PCI,基本（病変一覧）,病変単位治療：LMT,report.pci.lesions[].summary.tech.LMT,boolean,チェックボックス,,,病変×5,可変（1〜最大）,5,,
+635,PCI,基本（病変一覧）,病変単位治療：POBA,report.pci.lesions[].summary.tech.POBA,boolean,チェックボックス,,,病変×5,可変（1〜最大）,5,,
+636,PCI,基本（病変一覧）,病変単位治療：STENT,report.pci.lesions[].summary.tech.STENT,boolean,チェックボックス,,,病変×5,可変（1〜最大）,5,,
+637,PCI,基本（病変一覧）,病変単位治療：Cutting,report.pci.lesions[].summary.tech.Cutting,boolean,チェックボックス,,,病変×5,可変（1〜最大）,5,,
+638,PCI,基本（病変一覧）,病変単位治療：Rota,report.pci.lesions[].summary.tech.Rota,boolean,チェックボックス,,,病変×5,可変（1〜最大）,5,,
+639,PCI,基本（病変一覧）,病変単位治療：DCA,report.pci.lesions[].summary.tech.DCA,boolean,チェックボックス,,,病変×5,可変（1〜最大）,5,,
+640,PCI,基本（病変一覧）,病変単位治療：ICT,report.pci.lesions[].summary.tech.ICT,boolean,チェックボックス,,,病変×5,可変（1〜最大）,5,,
+641,PCI,基本（病変一覧）,病変単位治療：ASP,report.pci.lesions[].summary.tech.ASP,boolean,チェックボックス,,,病変×5,可変（1〜最大）,5,,
+642,PCI,基本（病変一覧）,病変単位治療：DCB,report.pci.lesions[].summary.tech.DCB,boolean,チェックボックス,,,病変×5,可変（1〜最大）,5,,
+643,PCI,基本（病変一覧）,病変単位治療：OAS,report.pci.lesions[].summary.tech.OAS,boolean,チェックボックス,,,病変×5,可変（1〜最大）,5,,
+644,PCI,基本（病変一覧）,病変単位治療：IVL,report.pci.lesions[].summary.tech.IVL,boolean,チェックボックス,,,病変×5,可変（1〜最大）,5,,
+645,PCI,基本（病変一覧）,病変単位治療：Bioadaptor,report.pci.lesions[].summary.tech.Bioadaptor,boolean,チェックボックス,,,病変×5,可変（1〜最大）,5,,
+646,PCI,基本（病変一覧）,Pre(%),report.pci.lesions[].summary.pre,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+647,PCI,基本（病変一覧）,Post(%),report.pci.lesions[].summary.post,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+648,PCI,基本（病変一覧）,TIMI Pre,report.pci.lesions[].summary.timiPre,string,文字入力,0 / 1 / 2 / 3,,病変×5,可変（1〜最大）,5,,
+649,PCI,基本（病変一覧）,TIMI Post,report.pci.lesions[].summary.timiPost,string,文字入力,0 / 1 / 2 / 3,,病変×5,可変（1〜最大）,5,,
+650,PCI,基本（病変一覧）,Rentrop,report.pci.lesions[].summary.rentrop,string,文字入力,0 / 1 / 2 / 3,,病変×5,可変（1〜最大）,5,,
+651,PCI,基本（病変一覧）,Comment,report.pci.lesions[].summary.comment,string,文字入力,,,病変×5,可変（1〜最大）,5,,
+652,PCI,基本（病変一覧）,Restudy非表示,report.pci.lesions[].summary.restudyHidden,boolean,チェックボックス,,,病変×5,可変（1〜最大）,5,,
+653,PCI,検索用（ICT/IVT）,ICT or IVT,report.pci.lesions[].ict.type,string,文字入力,,,病変×5,可変（1〜最大）,5,,
+654,PCI,検索用（ICT/IVT）,血栓溶解剤,report.pci.lesions[].ict.agent,string,文字入力,,,病変×5,可変（1〜最大）,5,,
+655,PCI,検索用（ICT/IVT）,投与量,report.pci.lesions[].ict.dose,string,文字入力,,,病変×5,可変（1〜最大）,5,,
+656,PCI,検索用（ICT/IVT）,結果,report.pci.lesions[].ict.result,string,文字入力,,,病変×5,可変（1〜最大）,5,,
+657,PCI,Bif/CTO,CTO Score（J-CTO・手技全体）,report.pci.ctoScore,string,数値入力,,,,,1,,
+658,PCI,Complication,患者の合併症：Death due to procedure,report.pci.patientComp.deathProcedure,string,ラジオボタン,Yes / No,,,,1,,
+659,PCI,Complication,患者の合併症：Cardiac death,report.pci.patientComp.cardiacDeath,string,ラジオボタン,Yes / No,,,,1,,
+660,PCI,Complication,患者の合併症：QMI,report.pci.patientComp.QMI,string,ラジオボタン,Yes / No,,,,1,,
+661,PCI,Complication,患者の合併症：NQMI,report.pci.patientComp.NQMI,string,ラジオボタン,Yes / No,,,,1,,
+662,PCI,Complication,患者の合併症：Non cardiac death,report.pci.patientComp.nonCardiacDeath,string,ラジオボタン,Yes / No,,,,1,,
+663,PCI,Complication,患者の合併症：Sequela of other organ,report.pci.patientComp.sequela,string,ラジオボタン,Yes / No,,,,1,,
+664,PCI,Complication,患者の合併症：Pericardial hematoma,report.pci.patientComp.pericardialHematoma,string,ラジオボタン,Yes / No,,,,1,,
+665,PCI,Complication,患者の合併症：Vascular complication,report.pci.patientComp.vascular,string,ラジオボタン,Yes / No,,,,1,,
+666,PCI,Complication,患者の合併症：Shock Arrest VT vf,report.pci.patientComp.shockArrest,string,ラジオボタン,Yes / No,,,,1,,
+667,PCI,Complication,患者の合併症：CHF,report.pci.patientComp.CHF,string,ラジオボタン,Yes / No,,,,1,,
+668,PCI,Complication,患者の合併症：異物遺残,report.pci.patientComp.foreignBody,string,ラジオボタン,Yes / No,,,,1,,
+669,PCI,Complication,患者の合併症：Unsuccess of the other lesion,report.pci.patientComp.unsuccessOther,string,ラジオボタン,Yes / No,,,,1,,
+670,PCI,Complication,患者への処置：IABP,report.pci.patientTreat.IABP,string,ラジオボタン,Yes / No,,,,1,,
+671,PCI,Complication,患者への処置：PCPS,report.pci.patientTreat.PCPS,string,ラジオボタン,Yes / No,,,,1,,
+672,PCI,Complication,患者への処置：CABG,report.pci.patientTreat.CABG,string,ラジオボタン,Yes / No,,,,1,,
+673,PCI,Complication,患者への処置：re PCI,report.pci.patientTreat.rePCI,string,ラジオボタン,Yes / No,,,,1,,
+674,PCI,Complication,患者への処置：Pericardiocentesis,report.pci.patientTreat.pericardiocentesis,string,ラジオボタン,Yes / No,,,,1,,
+675,PCI,Complication,患者への処置：Blood transfusion,report.pci.patientTreat.transfusion,string,ラジオボタン,Yes / No,,,,1,,
+676,PCI,Complication,患者への処置：Other operation,report.pci.patientTreat.otherOperation,string,ラジオボタン,Yes / No,,,,1,,
+677,PCI,Complication,Specific procedure,report.pci.specificProcedure,string,文字入力,,,,,1,,
+678,PCI,J-PCI／患者背景,心肺停止,report.pci.jpci.bg.arrest24,string,ラジオボタン,有 / 無 / 不明,,,,1,,
+679,PCI,J-PCI／患者背景,心原性ショック,report.pci.jpci.bg.shock24,string,ラジオボタン,有 / 無 / 不明,,,,1,,
+680,PCI,J-PCI／患者背景,急性心不全,report.pci.jpci.bg.ahf24,string,ラジオボタン,有 / 無 / 不明,,,,1,,
+681,PCI,J-PCI／患者背景,一ヶ月以内の症状の有無,report.pci.jpci.bg.symptom1m,string,プルダウン,無症状 / 安定狭心症 / 不安定狭心症 / NSTEMI / STEMI / 心不全 / その他,,,,1,,
+682,PCI,J-PCI／患者背景,今回入院に至った診断名,report.pci.jpci.bg.admitDx,string,プルダウン,安定冠動脈疾患 / 不安定狭心症 / NSTEMI / STEMI / 無症候性心筋虚血 / その他,,,,1,,
+683,PCI,J-PCI／患者背景,その他,report.pci.jpci.bg.other,string,文字入力,,,,,1,,
+684,PCI,J-PCI／患者背景,ステント血栓症,report.pci.jpci.bg.stentThrombosis,boolean,チェックボックス,,,,,1,,
+685,PCI,J-PCI／患者背景,併発疾患,report.pci.jpci.bg.comorbid,string,ラジオボタン,無 / 不明,,,,1,,
+686,PCI,J-PCI／患者背景,喫煙(過去1年以内),report.pci.jpci.bg.smoking,string,ラジオボタン,− / 過去 / 現在,,,,1,,
+687,PCI,J-PCI／患者背景,維持透析,report.pci.jpci.bg.dialysis,string,ラジオボタン,− / + / 不明,,,,1,,
+688,PCI,J-PCI／患者背景,標的病変数,report.pci.jpci.bg.lesionCount,string,数値入力,,,,,1,,
+689,PCI,J-PCI／患者背景,左主幹部病変,report.pci.jpci.bg.lmt,string,ラジオボタン,有 / 無,,,,1,,
+690,PCI,J-PCI／患者背景,大動脈疾患,report.pci.jpci.bg.aortic,boolean,チェックボックス,,,,,1,,
+691,PCI,J-PCI／患者背景,大動脈疾患 内容,report.pci.jpci.bg.aorticText,string,文字入力,,,,,1,,
+692,PCI,J-PCI／術前検査・投薬,術前画像・負荷検査の施行,report.pci.jpci.pre.imaging,string,ラジオボタン,有 / 無,,,,1,,PCI 基本（術前検査・投薬）と共通
+693,PCI,J-PCI／術前検査・投薬,冠動脈CT,report.pci.jpci.pre.imagingItems.ct,boolean,チェックボックス,,,,,1,,PCI 基本（術前検査・投薬）と共通
+694,PCI,J-PCI／術前検査・投薬,負荷エコー,report.pci.jpci.pre.imagingItems.stressEcho,boolean,チェックボックス,,,,,1,,PCI 基本（術前検査・投薬）と共通
+695,PCI,J-PCI／術前検査・投薬,その他,report.pci.jpci.pre.imagingItems.other,boolean,チェックボックス,,,,,1,,PCI 基本（術前検査・投薬）と共通
+696,PCI,J-PCI／術前検査・投薬,負荷心電図,report.pci.jpci.pre.imagingItems.stressEcg,boolean,チェックボックス,,,,,1,,PCI 基本（術前検査・投薬）と共通
+697,PCI,J-PCI／術前検査・投薬,負荷MRI,report.pci.jpci.pre.imagingItems.stressMri,boolean,チェックボックス,,,,,1,,PCI 基本（術前検査・投薬）と共通
+698,PCI,J-PCI／術前検査・投薬,負荷シンチ,report.pci.jpci.pre.imagingItems.stressScinti,boolean,チェックボックス,,,,,1,,PCI 基本（術前検査・投薬）と共通
+699,PCI,J-PCI／術前検査・投薬,FFR/Resting index,report.pci.jpci.pre.imagingItems.ffrRi,boolean,チェックボックス,,,,,1,,PCI 基本（術前検査・投薬）と共通
+700,PCI,J-PCI／術前検査・投薬,非侵襲的FFR-CT実測値,report.pci.jpci.pre.ffrCt,string,数値入力,,,,,1,,PCI 基本（術前検査・投薬）と共通
+701,PCI,J-PCI／術前検査・投薬,FFR,report.pci.jpci.pre.ffr,boolean,チェックボックス,,,,,1,,PCI 基本（術前検査・投薬）と共通
+702,PCI,J-PCI／術前検査・投薬,Resting index,report.pci.jpci.pre.ri,boolean,チェックボックス,,,,,1,,PCI 基本（術前検査・投薬）と共通
+703,PCI,J-PCI／術前検査・投薬,FFR実測値,report.pci.jpci.pre.ffrValue,string,数値入力,,,,,1,,PCI 基本（術前検査・投薬）と共通
+704,PCI,J-PCI／術前検査・投薬,実測値,report.pci.jpci.pre.riValue,string,数値入力,,,,,1,,PCI 基本（術前検査・投薬）と共通
+705,PCI,J-PCI／術前検査・投薬,術前抗血小板薬の使用,report.pci.jpci.pre.antiplatelet,string,ラジオボタン,有 / 無,,,,1,,PCI 基本（術前検査・投薬）と共通
+706,PCI,J-PCI／術前検査・投薬,アスピリン,report.pci.jpci.pre.apItems.aspirin,boolean,チェックボックス,,,,,1,,PCI 基本（術前検査・投薬）と共通
+707,PCI,J-PCI／術前検査・投薬,プラスグレル,report.pci.jpci.pre.apItems.prasugrel,boolean,チェックボックス,,,,,1,,PCI 基本（術前検査・投薬）と共通
+708,PCI,J-PCI／術前検査・投薬,その他の抗血小板薬,report.pci.jpci.pre.apItems.otherAp,boolean,チェックボックス,,,,,1,,PCI 基本（術前検査・投薬）と共通
+709,PCI,J-PCI／術前検査・投薬,クロピドグレル,report.pci.jpci.pre.apItems.clopidogrel,boolean,チェックボックス,,,,,1,,PCI 基本（術前検査・投薬）と共通
+710,PCI,J-PCI／術前検査・投薬,チカグレロル,report.pci.jpci.pre.apItems.ticagrelor,boolean,チェックボックス,,,,,1,,PCI 基本（術前検査・投薬）と共通
+711,PCI,J-PCI／術前検査・投薬,術前抗凝固薬の使用,report.pci.jpci.pre.anticoag,string,ラジオボタン,有 / 無,,,,1,,PCI 基本（術前検査・投薬）と共通
+712,PCI,J-PCI／術前検査・投薬,ワーファリン,report.pci.jpci.pre.acItems.warfarin,boolean,チェックボックス,,,,,1,,PCI 基本（術前検査・投薬）と共通
+713,PCI,J-PCI／術前検査・投薬,DOAC,report.pci.jpci.pre.acItems.doac,boolean,チェックボックス,,,,,1,,PCI 基本（術前検査・投薬）と共通
+714,PCI,J-PCI／術前検査・投薬,その他の抗凝固薬,report.pci.jpci.pre.acItems.otherAc,boolean,チェックボックス,,,,,1,,PCI 基本（術前検査・投薬）と共通
+715,PCI,J-PCI／術前検査・投薬,ダビガトラン,report.pci.jpci.pre.legacy.dabigatran,boolean,チェックボックス,,,,,1,,PCI 基本（術前検査・投薬）と共通
+716,PCI,J-PCI／術前検査・投薬,アピキサバン,report.pci.jpci.pre.legacy.apixaban,boolean,チェックボックス,,,,,1,,PCI 基本（術前検査・投薬）と共通
+717,PCI,J-PCI／術前検査・投薬,リバロキサバン,report.pci.jpci.pre.legacy.rivaroxaban,boolean,チェックボックス,,,,,1,,PCI 基本（術前検査・投薬）と共通
+718,PCI,J-PCI／術前検査・投薬,エドキサバン,report.pci.jpci.pre.legacy.edoxaban,boolean,チェックボックス,,,,,1,,PCI 基本（術前検査・投薬）と共通
+719,PCI,J-PCI／術後情報,アスピリン,report.pci.jpci.post.antithrombotic.aspirin,boolean,チェックボックス,,,,,1,,
+720,PCI,J-PCI／術後情報,プラスグレル,report.pci.jpci.post.antithrombotic.prasugrel,boolean,チェックボックス,,,,,1,,
+721,PCI,J-PCI／術後情報,その他の抗血小板薬,report.pci.jpci.post.antithrombotic.otherAp,boolean,チェックボックス,,,,,1,,
+722,PCI,J-PCI／術後情報,DOAC,report.pci.jpci.post.antithrombotic.doac,boolean,チェックボックス,,,,,1,,
+723,PCI,J-PCI／術後情報,クロピドグレル,report.pci.jpci.post.antithrombotic.clopidogrel,boolean,チェックボックス,,,,,1,,
+724,PCI,J-PCI／術後情報,チカグレロル,report.pci.jpci.post.antithrombotic.ticagrelor,boolean,チェックボックス,,,,,1,,
+725,PCI,J-PCI／術後情報,ワーファリン,report.pci.jpci.post.antithrombotic.warfarin,boolean,チェックボックス,,,,,1,,
+726,PCI,J-PCI／術後情報,その他の抗凝固薬,report.pci.jpci.post.antithrombotic.otherAc,boolean,チェックボックス,,,,,1,,
+727,PCI,J-PCI／術後情報,抗血栓薬なし,report.pci.jpci.post.antithromboticNone,boolean,チェックボックス,,,,,1,,
+728,PCI,J-PCI／術後情報,スタチン(高強度),report.pci.jpci.post.lipid.statinHigh,boolean,チェックボックス,,,,,1,,
+729,PCI,J-PCI／術後情報,エゼチミブ,report.pci.jpci.post.lipid.ezetimibe,boolean,チェックボックス,,,,,1,,
+730,PCI,J-PCI／術後情報,エボロクマブ,report.pci.jpci.post.lipid.evolocumab,boolean,チェックボックス,,,,,1,,
+731,PCI,J-PCI／術後情報,その他の抗脂質薬,report.pci.jpci.post.lipid.otherLipid,boolean,チェックボックス,,,,,1,,
+732,PCI,J-PCI／術後情報,スタチン(非高強度),report.pci.jpci.post.lipid.statinLow,boolean,チェックボックス,,,,,1,,
+733,PCI,J-PCI／術後情報,ベンペド酸,report.pci.jpci.post.lipid.bempedoic,boolean,チェックボックス,,,,,1,,
+734,PCI,J-PCI／術後情報,インクリシラン,report.pci.jpci.post.lipid.inclisiran,boolean,チェックボックス,,,,,1,,
+735,PCI,J-PCI／術後情報,抗脂質薬なし,report.pci.jpci.post.lipidNone,boolean,チェックボックス,,,,,1,,
+736,PCI,J-PCI／PCI基本情報,JPCI術者,report.pci.jpci.info.jpciOperator,string,文字入力,（マスタ：術者・医師）,,,,1,,
+737,PCI,J-PCI／PCI基本情報,第一術者,report.pci.jpci.info.firstOp,string,文字入力,（マスタ：術者・医師）,,,,1,,
+738,PCI,J-PCI／PCI基本情報,第一術者会員番号,report.pci.jpci.info.firstOpNo,string,文字入力,,,,,1,,
+739,PCI,J-PCI／PCI基本情報,指導医の有無,report.pci.jpci.info.supervisor,string,ラジオボタン,有 / 無 / 不明,,,,1,,
+740,PCI,J-PCI／PCI基本情報,指導医,report.pci.jpci.info.supervisorName,string,文字入力,（マスタ：術者・医師）,,,,1,,
+741,PCI,J-PCI／PCI基本情報,指導医会員番号,report.pci.jpci.info.supervisorNo,string,文字入力,,,,,1,,
+742,PCI,J-PCI／PCI基本情報,PCIのステータス,report.pci.jpci.info.status,string,ラジオボタン,待機 / 緊急,,,,1,,
+743,PCI,J-PCI／PCI基本情報,アクセスサイト,report.pci.jpci.info.accessSite,string,文字入力,橈骨動脈 / 遠位橈骨動脈 / 大腿動脈 / 上腕動脈,,,,1,,
+744,PCI,J-PCI／PCI基本情報,手技に関連する合併症,report.pci.jpci.info.procComp,string,ラジオボタン,有 / 無 / 不明,,,,1,,
+745,PCI,J-PCI／PCI基本情報,院内死亡,report.pci.jpci.info.compItems.death,boolean,チェックボックス,,,,,1,,
+746,PCI,J-PCI／PCI基本情報,Q波梗塞,report.pci.jpci.info.compItems.qmi,boolean,チェックボックス,,,,,1,,
+747,PCI,J-PCI／PCI基本情報,非Q波梗塞,report.pci.jpci.info.compItems.nqmi,boolean,チェックボックス,,,,,1,,
+748,PCI,J-PCI／PCI基本情報,心タンポナーデ,report.pci.jpci.info.compItems.tamponade,boolean,チェックボックス,,,,,1,,
+749,PCI,J-PCI／PCI基本情報,補助循環や強心薬を必要とする心不全・ショック,report.pci.jpci.info.compItems.hfShock,boolean,チェックボックス,,,,,1,,
+750,PCI,J-PCI／PCI基本情報,ステント血栓症(院内発症),report.pci.jpci.info.compItems.stentThrombosis,boolean,チェックボックス,,,,,1,,
+751,PCI,J-PCI／PCI基本情報,輸血を必要とする出血性合併症,report.pci.jpci.info.compItems.bleeding,boolean,チェックボックス,,,,,1,,
+752,PCI,J-PCI／PCI基本情報,緊急手術,report.pci.jpci.info.compItems.emergencySurgery,boolean,チェックボックス,,,,,1,,
+753,PCI,J-PCI／PCI基本情報,非アクセスサイトの場合,report.pci.jpci.info.nonAccessSite,boolean,チェックボックス,,,,,1,,
+754,PCI,J-PCI／PCI基本情報,院内死亡日,report.pci.jpci.info.deathDate,string,日付,,,,,1,,
+755,PCI,J-PCI／PCI基本情報,死因,report.pci.jpci.info.deathCause,string,文字入力,,,,,1,,
+756,PCI,J-PCI／PCI基本情報,補助循環デバイスの使用,report.pci.jpci.info.mcs,string,ラジオボタン,有 / 無,,,,1,,
+757,PCI,J-PCI／PCI基本情報,補助循環：IABP,report.pci.jpci.info.mcsItems.IABP,boolean,チェックボックス,,,,,1,,
+758,PCI,J-PCI／PCI基本情報,補助循環：PCPS,report.pci.jpci.info.mcsItems.PCPS,boolean,チェックボックス,,,,,1,,
+759,PCI,J-PCI／PCI基本情報,補助循環：Impella,report.pci.jpci.info.mcsItems.Impella,boolean,チェックボックス,,,,,1,,
+760,PCI,J-PCI／PCI基本情報,補助循環：LVAD,report.pci.jpci.info.mcsItems.LVAD,boolean,チェックボックス,,,,,1,,
+761,PCI,J-PCI／PCI基本情報,補助循環：その他,report.pci.jpci.info.mcsItems.other,boolean,チェックボックス,,,,,1,,
+762,PCI,J-PCI／PCI基本情報,IABP タイミング,report.pci.jpci.info.mcsTiming.IABP,string,ラジオボタン,術前 / 術中 / 術後,,,,1,,
+763,PCI,J-PCI／PCI基本情報,PCPS タイミング,report.pci.jpci.info.mcsTiming.PCPS,string,ラジオボタン,術前 / 術中 / 術後,,,,1,,
+764,PCI,J-PCI／PCI基本情報,Impella タイミング,report.pci.jpci.info.mcsTiming.Impella,string,ラジオボタン,術前 / 術中 / 術後,,,,1,,
+765,PCI,J-PCI／PCI基本情報,LVAD タイミング,report.pci.jpci.info.mcsTiming.LVAD,string,ラジオボタン,術前 / 術中 / 術後,,,,1,,
+766,PCI,J-PCI／PCI基本情報,その他 タイミング,report.pci.jpci.info.mcsTiming.other,string,ラジオボタン,術前 / 術中 / 術後,,,,1,,
+767,PCI,J-PCI／PCI基本情報,血管内イメージングデバイスの使用,report.pci.jpci.info.imaging,string,ラジオボタン,有 / 無,,,,1,,
+768,PCI,J-PCI／PCI基本情報,血管内イメージング：IVUS,report.pci.jpci.info.imagingItems.IVUS,boolean,チェックボックス,,,,,1,,
+769,PCI,J-PCI／PCI基本情報,血管内イメージング：OCT,report.pci.jpci.info.imagingItems.OCT,boolean,チェックボックス,,,,,1,,
+770,PCI,J-PCI／PCI基本情報,血管内イメージング：OFDI,report.pci.jpci.info.imagingItems.OFDI,boolean,チェックボックス,,,,,1,,
+771,PCI,J-PCI／PCI基本情報,血管内イメージング：血管内視鏡,report.pci.jpci.info.imagingItems.angioscopy,boolean,チェックボックス,,,,,1,,
+772,PCI,J-PCI／PCI基本情報,血管内イメージング：その他,report.pci.jpci.info.imagingItems.other,boolean,チェックボックス,,,,,1,,
+773,PCI,J-PCI／退院時情報,PCI結果,report.pci.jpci.discharge.pciResult,string,文字入力,成功 / 不成功 / 部分成功,,,,1,,
+774,PCI,出血・血栓リスク,Staged PCI,report.pci.risk.staged,boolean,チェックボックス,,,,,1,,
+775,PCI,出血・血栓リスク,Staged PCI 内容,report.pci.risk.stagedText,string,文字入力,,,,,1,,Staged PCI チェック時に入力可
+776,PCI,出血・血栓リスク,（その他・主要項目）,report.pci.risk.hbrMajor.otherMajor,boolean,チェックボックス,,,,,1,,
+777,PCI,出血・血栓リスク,低体重・フレイル（男性<55kg 女性<50kg）,report.pci.risk.hbrMajor.lowWeight,boolean,チェックボックス,,,,,1,,
+778,PCI,出血・血栓リスク,CKD(重度腎機能低下) eGFR<30mL/min/1.73m²,report.pci.risk.hbrMajor.ckdSevere,boolean,チェックボックス,,,,,1,,
+779,PCI,出血・血栓リスク,貧血 Hb<11g/dL(男女共),report.pci.risk.hbrMajor.anemia,boolean,チェックボックス,,,,,1,,
+780,PCI,出血・血栓リスク,心不全,report.pci.risk.hbrMajor.hf,boolean,チェックボックス,,,,,1,,
+781,PCI,出血・血栓リスク,抗凝固薬の長期服用,report.pci.risk.hbrMajor.oac,boolean,チェックボックス,,,,,1,,
+782,PCI,出血・血栓リスク,PVD,report.pci.risk.hbrMajor.pvd,boolean,チェックボックス,,,,,1,,
+783,PCI,出血・血栓リスク,非外傷性出血の既往,report.pci.risk.hbrMajor.priorBleeding,boolean,チェックボックス,,,,,1,,
+784,PCI,出血・血栓リスク,脳血管障害(1年以内の外傷性脳出血も含む),report.pci.risk.hbrMajor.cvd,boolean,チェックボックス,,,,,1,,
+785,PCI,出血・血栓リスク,血小板減少症 血小板<100×10⁹/L,report.pci.risk.hbrMajor.thrombocytopenia,boolean,チェックボックス,,,,,1,,
+786,PCI,出血・血栓リスク,活動性悪性腫瘍（1年以内に診断かつ/または現在治療を要する）,report.pci.risk.hbrMajor.malignancy,boolean,チェックボックス,,,,,1,,
+787,PCI,出血・血栓リスク,門脈圧亢進症を伴う肝硬変,report.pci.risk.hbrMajor.cirrhosis,boolean,チェックボックス,,,,,1,,
+788,PCI,出血・血栓リスク,慢性の出血性素因,report.pci.risk.hbrMajor.bleedingDiathesis,boolean,チェックボックス,,,,,1,,
+789,PCI,出血・血栓リスク,DAPT期間中の延期不可能な大手術,report.pci.risk.hbrMajor.surgeryDapt,boolean,チェックボックス,,,,,1,,
+790,PCI,出血・血栓リスク,PCI施行前30日以内の大きな手術または大きな外傷,report.pci.risk.hbrMajor.recentSurgery,boolean,チェックボックス,,,,,1,,
+791,PCI,出血・血栓リスク,年齢(≧75歳),report.pci.risk.hbrMinor.age75,boolean,チェックボックス,,,,,1,,
+792,PCI,出血・血栓リスク,CKD(中程度腎機能低下) eGFR 30〜59,report.pci.risk.hbrMinor.ckdModerate,boolean,チェックボックス,,,,,1,,
+793,PCI,出血・血栓リスク,軽度貧血 Hb 11.0〜12.9g/dL(男女共),report.pci.risk.hbrMinor.mildAnemia,boolean,チェックボックス,,,,,1,,
+794,PCI,出血・血栓リスク,NSAIDs ステロイド服用,report.pci.risk.hbrMinor.nsaids,boolean,チェックボックス,,,,,1,,
+795,PCI,出血・血栓リスク,主要項目に該当しない虚血性脳卒中の既往,report.pci.risk.hbrMinor.ischemicStroke,boolean,チェックボックス,,,,,1,,
+796,PCI,出血・血栓リスク,CKD(透析またはeGFR<30mL/min/1.73m²)（2点）,report.pci.risk.credo.ckd,boolean,チェックボックス,,,,,1,,
+797,PCI,出血・血栓リスク,心房細動（2点）,report.pci.risk.credo.af,boolean,チェックボックス,,,,,1,,
+798,PCI,出血・血栓リスク,PVD（2点）,report.pci.risk.credo.pvd,boolean,チェックボックス,,,,,1,,
+799,PCI,出血・血栓リスク,貧血(Hb値<11g/dL)（2点）,report.pci.risk.credo.anemia,boolean,チェックボックス,,,,,1,,
+800,PCI,出血・血栓リスク,年齢(≧75歳)（1点）,report.pci.risk.credo.age75,boolean,チェックボックス,,,,,1,,
+801,PCI,出血・血栓リスク,心不全（1点）,report.pci.risk.credo.hf,boolean,チェックボックス,,,,,1,,
+802,PCI,出血・血栓リスク,糖尿病（1点）,report.pci.risk.credo.dm,boolean,チェックボックス,,,,,1,,
+803,PCI,出血・血栓リスク,慢性完全閉塞(CTO)（1点）,report.pci.risk.credo.cto,boolean,チェックボックス,,,,,1,,
+804,PCI,出血・血栓リスク,第1世代DES,report.pci.risk.st.firstGenDes,boolean,チェックボックス,,,,,1,,
+805,PCI,出血・血栓リスク,SVGに対するステント,report.pci.risk.st.svgStent,boolean,チェックボックス,,,,,1,,
+806,PCI,出血・血栓リスク,3本以上のステント留置,report.pci.risk.st.stents3,boolean,チェックボックス,,,,,1,,
+807,PCI,出血・血栓リスク,DAPT治療下におけるステント血栓症の既往,report.pci.risk.st.priorSt,boolean,チェックボックス,,,,,1,,
+808,PCI,出血・血栓リスク,3病変以上の治療,report.pci.risk.st.lesions3,boolean,チェックボックス,,,,,1,,
+809,PCI,出血・血栓リスク,小血管ステント,report.pci.risk.st.smallVessel,boolean,チェックボックス,,,,,1,,
+810,PCI,出血・血栓リスク,分岐部2ステント,report.pci.risk.st.bif2,boolean,チェックボックス,,,,,1,,
+811,PCI,出血・血栓リスク,ACS,report.pci.risk.st.acs,boolean,チェックボックス,,,,,1,,
+812,PCI,出血・血栓リスク,総ステント長>60mm,report.pci.risk.st.longStent,boolean,チェックボックス,,,,,1,,
+813,PCI,出血・血栓リスク,DM(CKD/CTO),report.pci.risk.st.dmCkdCto,boolean,チェックボックス,,,,,1,,
+814,PCI,出血・血栓リスク,方針 DAPT推奨期間,report.pci.risk.daptMonths,string,数値入力,,ヶ月,,,1,,
+815,PCI,出血・血栓リスク,Memo,report.pci.risk.memo,string,複数行テキスト,,,,,1,,
+816,PCI,AMI,発症 日付,report.pci.ami.onset.date,string,日付,,,,,1,,Door to balloon 等を自動算出（基本・J-PCI・集計で参照）
+817,PCI,AMI,発症 時刻,report.pci.ami.onset.time,string,時刻,,,,,1,,Door to balloon 等を自動算出（基本・J-PCI・集計で参照）
+818,PCI,AMI,入電・覚知(119番) 日付,report.pci.ami.call.date,string,日付,,,,,1,,Door to balloon 等を自動算出（基本・J-PCI・集計で参照）
+819,PCI,AMI,入電・覚知(119番) 時刻,report.pci.ami.call.time,string,時刻,,,,,1,,Door to balloon 等を自動算出（基本・J-PCI・集計で参照）
+820,PCI,AMI,現場着 日付,report.pci.ami.sceneArr.date,string,日付,,,,,1,,Door to balloon 等を自動算出（基本・J-PCI・集計で参照）
+821,PCI,AMI,現場着 時刻,report.pci.ami.sceneArr.time,string,時刻,,,,,1,,Door to balloon 等を自動算出（基本・J-PCI・集計で参照）
+822,PCI,AMI,現場発 日付,report.pci.ami.sceneDep.date,string,日付,,,,,1,,Door to balloon 等を自動算出（基本・J-PCI・集計で参照）
+823,PCI,AMI,現場発 時刻,report.pci.ami.sceneDep.time,string,時刻,,,,,1,,Door to balloon 等を自動算出（基本・J-PCI・集計で参照）
+824,PCI,AMI,病院着 日付,report.pci.ami.hospArr.date,string,日付,,,,,1,,Door to balloon 等を自動算出（基本・J-PCI・集計で参照）
+825,PCI,AMI,病院着 時刻,report.pci.ami.hospArr.time,string,時刻,,,,,1,,Door to balloon 等を自動算出（基本・J-PCI・集計で参照）
+826,PCI,AMI,カテ室入室 日付,report.pci.ami.cathLab.date,string,日付,,,,,1,,Door to balloon 等を自動算出（基本・J-PCI・集計で参照）
+827,PCI,AMI,カテ室入室 時刻,report.pci.ami.cathLab.time,string,時刻,,,,,1,,Door to balloon 等を自動算出（基本・J-PCI・集計で参照）
+828,PCI,AMI,最初のdevice使用 日付,report.pci.ami.firstDevice.date,string,日付,,,,,1,,Door to balloon 等を自動算出（基本・J-PCI・集計で参照）
+829,PCI,AMI,最初のdevice使用 時刻,report.pci.ami.firstDevice.time,string,時刻,,,,,1,,Door to balloon 等を自動算出（基本・J-PCI・集計で参照）
+830,Pressure/IVUS,Pressure Wire,病変,report.pressureIvus.pressure[].lesion,string,文字入力,（CAGセグメント #1〜#15 等）,,病変×5,可変（1〜最大）,5,,
+831,Pressure/IVUS,Pressure Wire,病変区分(診断のみ/pre PCI/post PCI),report.pressureIvus.pressure[].phase,string,文字入力,診断のみ / pre PCI / post PCI,,病変×5,可変（1〜最大）,5,,
+832,Pressure/IVUS,Pressure Wire,薬剤,report.pressureIvus.pressure[].drug,string,文字入力,ATP / パパベリン / ニコランジル / アデノシン,,病変×5,可変（1〜最大）,5,,
+833,Pressure/IVUS,Pressure Wire,Dominancy,report.pressureIvus.pressure[].dominancy,string,文字入力,Right / Left / Balanced,,病変×5,可変（1〜最大）,5,,
+834,Pressure/IVUS,Pressure Wire,"prior MI(+,-)",report.pressureIvus.pressure[].priorMI,string,文字入力,+ / -,,病変×5,可変（1〜最大）,5,,
+835,Pressure/IVUS,Pressure Wire,prior MI site,report.pressureIvus.pressure[].priorMISite,string,文字入力,,,病変×5,可変（1〜最大）,5,,
+836,Pressure/IVUS,Pressure Wire,"Stent(+,-)",report.pressureIvus.pressure[].stent,string,文字入力,+ / -,,病変×5,可変（1〜最大）,5,,
+837,Pressure/IVUS,Pressure Wire,Stent Lesion,report.pressureIvus.pressure[].stentLesion,string,文字入力,,,病変×5,可変（1〜最大）,5,,
+838,Pressure/IVUS,Pressure Wire,Baseline Pd/Pa,report.pressureIvus.pressure[].metrics.baselinePdPa,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+839,Pressure/IVUS,Pressure Wire,FFR,report.pressureIvus.pressure[].metrics.FFR,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+840,Pressure/IVUS,Pressure Wire,iFR,report.pressureIvus.pressure[].metrics.iFR,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+841,Pressure/IVUS,Pressure Wire,Hyperemic iFR,report.pressureIvus.pressure[].metrics.hiFR,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+842,Pressure/IVUS,Pressure Wire,RFR,report.pressureIvus.pressure[].metrics.RFR,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+843,Pressure/IVUS,Pressure Wire,Hyperemic RFR,report.pressureIvus.pressure[].metrics.hRFR,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+844,Pressure/IVUS,Pressure Wire,DFR,report.pressureIvus.pressure[].metrics.DFR,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+845,Pressure/IVUS,Pressure Wire,Hyperemic DFR,report.pressureIvus.pressure[].metrics.hDFR,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+846,Pressure/IVUS,Pressure Wire,dPR,report.pressureIvus.pressure[].metrics.dPR,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+847,Pressure/IVUS,Pressure Wire,Hyperemic dPR,report.pressureIvus.pressure[].metrics.hdPR,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+848,Pressure/IVUS,Pressure Wire,FFR angio,report.pressureIvus.pressure[].metrics.ffrAngio,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+849,Pressure/IVUS,Pressure Wire,CFR-thermo,report.pressureIvus.pressure[].metrics.cfrThermo,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+850,Pressure/IVUS,Pressure Wire,IMR,report.pressureIvus.pressure[].metrics.IMR,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+851,Pressure/IVUS,Pressure Wire,Tmn-rest,report.pressureIvus.pressure[].metrics.tmnRest,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+852,Pressure/IVUS,Pressure Wire,Tmn-hyperemia,report.pressureIvus.pressure[].metrics.tmnHyper,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+853,Pressure/IVUS,Pressure Wire,PPG,report.pressureIvus.pressure[].metrics.PPG,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+854,Pressure/IVUS,Pressure Wire,%Diameter Stenosis,report.pressureIvus.pressure[].qca.pctDS,string,数値入力,,,病変×5,可変（1〜最大）,5,,PCI 病変形態の「取得」で参照
+855,Pressure/IVUS,Pressure Wire,Lesion Length,report.pressureIvus.pressure[].qca.lesionLength,string,数値入力,,,病変×5,可変（1〜最大）,5,,PCI 病変形態の「取得」で参照
+856,Pressure/IVUS,Pressure Wire,Reference Diameter,report.pressureIvus.pressure[].qca.refDiameter,string,数値入力,,,病変×5,可変（1〜最大）,5,,PCI 病変形態の「取得」で参照
+857,Pressure/IVUS,Pressure Wire,Minimum Lesion Diameter,report.pressureIvus.pressure[].qca.mld,string,数値入力,,,病変×5,可変（1〜最大）,5,,PCI 病変形態の「取得」で参照
+858,Pressure/IVUS,Pressure Wire,Plaque Volume,report.pressureIvus.pressure[].qca.plaqueVolume,string,数値入力,,,病変×5,可変（1〜最大）,5,,PCI 病変形態の「取得」で参照
+859,Pressure/IVUS,Lesion（IVUS）,対象部位,report.pressureIvus.lesions[].site,string,文字入力,,,病変×5,可変（1〜最大）,5,,
+860,Pressure/IVUS,Lesion（IVUS）,Pre 最小内腔径（病変部位）,report.pressureIvus.lesions[].pre.minLD.lesion,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+861,Pressure/IVUS,Lesion（IVUS）,Pre 最小内腔径（Proximal）,report.pressureIvus.lesions[].pre.minLD.proximal,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+862,Pressure/IVUS,Lesion（IVUS）,Pre 最小内腔径（Distal）,report.pressureIvus.lesions[].pre.minLD.distal,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+863,Pressure/IVUS,Lesion（IVUS）,Pre 最大内腔径（病変部位）,report.pressureIvus.lesions[].pre.maxLD.lesion,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+864,Pressure/IVUS,Lesion（IVUS）,Pre 最大内腔径（Proximal）,report.pressureIvus.lesions[].pre.maxLD.proximal,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+865,Pressure/IVUS,Lesion（IVUS）,Pre 最大内腔径（Distal）,report.pressureIvus.lesions[].pre.maxLD.distal,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+866,Pressure/IVUS,Lesion（IVUS）,Pre 内腔CSA（病変部位）,report.pressureIvus.lesions[].pre.lumenCSA.lesion,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+867,Pressure/IVUS,Lesion（IVUS）,Pre 内腔CSA（Proximal）,report.pressureIvus.lesions[].pre.lumenCSA.proximal,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+868,Pressure/IVUS,Lesion（IVUS）,Pre 内腔CSA（Distal）,report.pressureIvus.lesions[].pre.lumenCSA.distal,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+869,Pressure/IVUS,Lesion（IVUS）,Pre 血管CSA（病変部位）,report.pressureIvus.lesions[].pre.vesselCSA.lesion,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+870,Pressure/IVUS,Lesion（IVUS）,Pre 血管CSA（Proximal）,report.pressureIvus.lesions[].pre.vesselCSA.proximal,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+871,Pressure/IVUS,Lesion（IVUS）,Pre 血管CSA（Distal）,report.pressureIvus.lesions[].pre.vesselCSA.distal,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+872,Pressure/IVUS,Lesion（IVUS）,Pre プラークCSA（病変部位）,report.pressureIvus.lesions[].pre.plaqueCSA.lesion,string,数値入力,,,病変×5,可変（1〜最大）,5,,血管CSA−内腔CSA（算出ボタン）
+873,Pressure/IVUS,Lesion（IVUS）,Pre プラークCSA（Proximal）,report.pressureIvus.lesions[].pre.plaqueCSA.proximal,string,数値入力,,,病変×5,可変（1〜最大）,5,,血管CSA−内腔CSA（算出ボタン）
+874,Pressure/IVUS,Lesion（IVUS）,Pre プラークCSA（Distal）,report.pressureIvus.lesions[].pre.plaqueCSA.distal,string,数値入力,,,病変×5,可変（1〜最大）,5,,血管CSA−内腔CSA（算出ボタン）
+875,Pressure/IVUS,Lesion（IVUS）,Pre 最大プラーク厚さ（病変部位）,report.pressureIvus.lesions[].pre.maxPT.lesion,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+876,Pressure/IVUS,Lesion（IVUS）,Pre 最大プラーク厚さ（Proximal）,report.pressureIvus.lesions[].pre.maxPT.proximal,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+877,Pressure/IVUS,Lesion（IVUS）,Pre 最大プラーク厚さ（Distal）,report.pressureIvus.lesions[].pre.maxPT.distal,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+878,Pressure/IVUS,Lesion（IVUS）,Pre 最小プラーク厚さ（病変部位）,report.pressureIvus.lesions[].pre.minPT.lesion,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+879,Pressure/IVUS,Lesion（IVUS）,Pre 最小プラーク厚さ（Proximal）,report.pressureIvus.lesions[].pre.minPT.proximal,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+880,Pressure/IVUS,Lesion（IVUS）,Pre 最小プラーク厚さ（Distal）,report.pressureIvus.lesions[].pre.minPT.distal,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+881,Pressure/IVUS,Lesion（IVUS）,Pre プラーク面積率（病変部位）,report.pressureIvus.lesions[].pre.plaqueBurden.lesion,string,数値入力,,,病変×5,可変（1〜最大）,5,,プラークCSA÷血管CSA（算出ボタン）
+882,Pressure/IVUS,Lesion（IVUS）,Pre プラーク面積率（Proximal）,report.pressureIvus.lesions[].pre.plaqueBurden.proximal,string,数値入力,,,病変×5,可変（1〜最大）,5,,プラークCSA÷血管CSA（算出ボタン）
+883,Pressure/IVUS,Lesion（IVUS）,Pre プラーク面積率（Distal）,report.pressureIvus.lesions[].pre.plaqueBurden.distal,string,数値入力,,,病変×5,可変（1〜最大）,5,,プラークCSA÷血管CSA（算出ボタン）
+884,Pressure/IVUS,Lesion（IVUS）,Pre 偏心率（病変部位）,report.pressureIvus.lesions[].pre.eccentricity.lesion,string,数値入力,,,病変×5,可変（1〜最大）,5,,(最大−最小)÷最大プラーク厚（算出ボタン）
+885,Pressure/IVUS,Lesion（IVUS）,Pre 偏心率（Proximal）,report.pressureIvus.lesions[].pre.eccentricity.proximal,string,数値入力,,,病変×5,可変（1〜最大）,5,,(最大−最小)÷最大プラーク厚（算出ボタン）
+886,Pressure/IVUS,Lesion（IVUS）,Pre 偏心率（Distal）,report.pressureIvus.lesions[].pre.eccentricity.distal,string,数値入力,,,病変×5,可変（1〜最大）,5,,(最大−最小)÷最大プラーク厚（算出ボタン）
+887,Pressure/IVUS,Lesion（IVUS）,Post 最小内腔径（病変部位）,report.pressureIvus.lesions[].post.minLD.lesion,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+888,Pressure/IVUS,Lesion（IVUS）,Post 最小内腔径（Proximal）,report.pressureIvus.lesions[].post.minLD.proximal,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+889,Pressure/IVUS,Lesion（IVUS）,Post 最小内腔径（Distal）,report.pressureIvus.lesions[].post.minLD.distal,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+890,Pressure/IVUS,Lesion（IVUS）,Post 最大内腔径（病変部位）,report.pressureIvus.lesions[].post.maxLD.lesion,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+891,Pressure/IVUS,Lesion（IVUS）,Post 最大内腔径（Proximal）,report.pressureIvus.lesions[].post.maxLD.proximal,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+892,Pressure/IVUS,Lesion（IVUS）,Post 最大内腔径（Distal）,report.pressureIvus.lesions[].post.maxLD.distal,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+893,Pressure/IVUS,Lesion（IVUS）,Post 内腔CSA（病変部位）,report.pressureIvus.lesions[].post.lumenCSA.lesion,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+894,Pressure/IVUS,Lesion（IVUS）,Post 内腔CSA（Proximal）,report.pressureIvus.lesions[].post.lumenCSA.proximal,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+895,Pressure/IVUS,Lesion（IVUS）,Post 内腔CSA（Distal）,report.pressureIvus.lesions[].post.lumenCSA.distal,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+896,Pressure/IVUS,Lesion（IVUS）,Post 血管CSA（病変部位）,report.pressureIvus.lesions[].post.vesselCSA.lesion,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+897,Pressure/IVUS,Lesion（IVUS）,Post 血管CSA（Proximal）,report.pressureIvus.lesions[].post.vesselCSA.proximal,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+898,Pressure/IVUS,Lesion（IVUS）,Post 血管CSA（Distal）,report.pressureIvus.lesions[].post.vesselCSA.distal,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+899,Pressure/IVUS,Lesion（IVUS）,Post プラークCSA（病変部位）,report.pressureIvus.lesions[].post.plaqueCSA.lesion,string,数値入力,,,病変×5,可変（1〜最大）,5,,血管CSA−内腔CSA（算出ボタン）
+900,Pressure/IVUS,Lesion（IVUS）,Post プラークCSA（Proximal）,report.pressureIvus.lesions[].post.plaqueCSA.proximal,string,数値入力,,,病変×5,可変（1〜最大）,5,,血管CSA−内腔CSA（算出ボタン）
+901,Pressure/IVUS,Lesion（IVUS）,Post プラークCSA（Distal）,report.pressureIvus.lesions[].post.plaqueCSA.distal,string,数値入力,,,病変×5,可変（1〜最大）,5,,血管CSA−内腔CSA（算出ボタン）
+902,Pressure/IVUS,Lesion（IVUS）,Post 最大プラーク厚さ（病変部位）,report.pressureIvus.lesions[].post.maxPT.lesion,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+903,Pressure/IVUS,Lesion（IVUS）,Post 最大プラーク厚さ（Proximal）,report.pressureIvus.lesions[].post.maxPT.proximal,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+904,Pressure/IVUS,Lesion（IVUS）,Post 最大プラーク厚さ（Distal）,report.pressureIvus.lesions[].post.maxPT.distal,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+905,Pressure/IVUS,Lesion（IVUS）,Post 最小プラーク厚さ（病変部位）,report.pressureIvus.lesions[].post.minPT.lesion,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+906,Pressure/IVUS,Lesion（IVUS）,Post 最小プラーク厚さ（Proximal）,report.pressureIvus.lesions[].post.minPT.proximal,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+907,Pressure/IVUS,Lesion（IVUS）,Post 最小プラーク厚さ（Distal）,report.pressureIvus.lesions[].post.minPT.distal,string,数値入力,,,病変×5,可変（1〜最大）,5,,
+908,Pressure/IVUS,Lesion（IVUS）,Post プラーク面積率（病変部位）,report.pressureIvus.lesions[].post.plaqueBurden.lesion,string,数値入力,,,病変×5,可変（1〜最大）,5,,プラークCSA÷血管CSA（算出ボタン）
+909,Pressure/IVUS,Lesion（IVUS）,Post プラーク面積率（Proximal）,report.pressureIvus.lesions[].post.plaqueBurden.proximal,string,数値入力,,,病変×5,可変（1〜最大）,5,,プラークCSA÷血管CSA（算出ボタン）
+910,Pressure/IVUS,Lesion（IVUS）,Post プラーク面積率（Distal）,report.pressureIvus.lesions[].post.plaqueBurden.distal,string,数値入力,,,病変×5,可変（1〜最大）,5,,プラークCSA÷血管CSA（算出ボタン）
+911,Pressure/IVUS,Lesion（IVUS）,Post 偏心率（病変部位）,report.pressureIvus.lesions[].post.eccentricity.lesion,string,数値入力,,,病変×5,可変（1〜最大）,5,,(最大−最小)÷最大プラーク厚（算出ボタン）
+912,Pressure/IVUS,Lesion（IVUS）,Post 偏心率（Proximal）,report.pressureIvus.lesions[].post.eccentricity.proximal,string,数値入力,,,病変×5,可変（1〜最大）,5,,(最大−最小)÷最大プラーク厚（算出ボタン）
+913,Pressure/IVUS,Lesion（IVUS）,Post 偏心率（Distal）,report.pressureIvus.lesions[].post.eccentricity.distal,string,数値入力,,,病変×5,可変（1〜最大）,5,,(最大−最小)÷最大プラーク厚（算出ボタン）
+914,Pressure/IVUS,Lesion（IVUS）,性状：Fibrofatty,report.pressureIvus.lesions[].fibrofatty,boolean,チェックボックス,,,病変×5,可変（1〜最大）,5,,
+915,Pressure/IVUS,Lesion（IVUS）,性状：Fibrous,report.pressureIvus.lesions[].fibrous,boolean,チェックボックス,,,病変×5,可変（1〜最大）,5,,
+916,Pressure/IVUS,Lesion（IVUS）,calcification(,report.pressureIvus.lesions[].calcification,boolean,チェックボックス,,,病変×5,可変（1〜最大）,5,,
+917,Pressure/IVUS,Lesion（IVUS）,石灰化の程度,report.pressureIvus.lesions[].calcDegree,string,数値入力,,)度,病変×5,可変（1〜最大）,5,,
+918,Pressure/IVUS,Lesion（IVUS）,カテーテル,report.pressureIvus.lesions[].device,string,文字入力,OptiCross / AltaView / Eagle Eye / Dragonfly(OCT) / FastView(OFDI),,病変×5,可変（1〜最大）,5,,
+919,Pressure/IVUS,Lesion（IVUS）,コメント,report.pressureIvus.lesions[].comment,string,文字入力,,,病変×5,可変（1〜最大）,5,,
+920,PCPS,PCPS,心停止時間 日付,report.pcps.arrest.date,string,日付,,,,,1,,
+921,PCPS,PCPS,心停止時間 時刻,report.pcps.arrest.time,string,時刻,,,,,1,,
+922,PCPS,PCPS,入電・覚知(119番) 日付,report.pcps.call.date,string,日付,,,,,1,,
+923,PCPS,PCPS,入電・覚知(119番) 時刻,report.pcps.call.time,string,時刻,,,,,1,,
+924,PCPS,PCPS,現場着 日付,report.pcps.sceneArr.date,string,日付,,,,,1,,
+925,PCPS,PCPS,現場着 時刻,report.pcps.sceneArr.time,string,時刻,,,,,1,,
+926,PCPS,PCPS,現場発 日付,report.pcps.sceneDep.date,string,日付,,,,,1,,
+927,PCPS,PCPS,現場発 時刻,report.pcps.sceneDep.time,string,時刻,,,,,1,,
+928,PCPS,PCPS,病院着 日付,report.pcps.hospArr.date,string,日付,,,,,1,,
+929,PCPS,PCPS,病院着 時刻,report.pcps.hospArr.time,string,時刻,,,,,1,,
+930,PCPS,PCPS,カテ室入室 日付,report.pcps.cathLab.date,string,日付,,,,,1,,
+931,PCPS,PCPS,カテ室入室 時刻,report.pcps.cathLab.time,string,時刻,,,,,1,,
+932,PCPS,PCPS,PCPS開始 日付,report.pcps.start.date,string,日付,,,,,1,,
+933,PCPS,PCPS,PCPS開始 時刻,report.pcps.start.time,string,時刻,,,,,1,,
+934,PCPS,PCPS,初回心電図,report.pcps.firstEcg,string,プルダウン,VF / pulseless VT / PEA / Asystole / Sinus / その他,,,,1,,
+935,PCPS,PCPS,術者（3名）,report.pcps.operators[],string,文字入力,（マスタ：術者・医師）,,術者×3,固定枠,3,,
+936,PCPS,PCPS,PCPSプライミング術者,report.pcps.primingOperator,string,文字入力,,,,,1,,
+937,PCPS,PCPS,自己心拍再開,report.pcps.rosc,string,時刻,,,,,1,,
+938,PCPS,PCPS詳細,送血部位,report.pcps.detail.inflowSite,string,文字入力,Rt FA / Lt FA,,,,1,,
+939,PCPS,PCPS詳細,送血管,report.pcps.detail.inflowSize,string,文字入力,15Fr / 16.5Fr / 18Fr,,,,1,,
+940,PCPS,PCPS詳細,脱血部位,report.pcps.detail.outflowSite,string,文字入力,Rt FV / Lt FV / Rt IJV,,,,1,,
+941,PCPS,PCPS詳細,脱血管,report.pcps.detail.outflowSize,string,文字入力,19.5Fr / 21Fr / 22Fr / 24Fr,,,,1,,
+942,PCPS,PCPS詳細,初期流量,report.pcps.detail.initialFlow,string,数値入力,,L/min,,,1,,
+943,PCPS,PCPS詳細,離脱日,report.pcps.detail.weaningDate,string,日付,,,,,1,,
+944,PCPS,PCPS詳細,転帰,report.pcps.detail.outcome,string,文字入力,離脱 / 離脱予定 / VAD移行 / 死亡,,,,1,,
+945,PCPS,PCPS詳細,コメント,report.pcps.detail.comment,string,複数行テキスト,,,,,1,,
+946,カンファレンス,基本・血行動態・危険因子,病棟主治医,report.conference.wardDoctor,string,文字入力,（マスタ：術者・医師）,,,,1,,
+947,カンファレンス,基本・血行動態・危険因子,疾病,report.conference.disease,string,複数行テキスト,,,,,1,,
+948,カンファレンス,基本・血行動態・危険因子,NYHA,report.conference.nyha,string,プルダウン,I / II / III / IV,,,,1,,
+949,カンファレンス,基本・血行動態・危険因子,CCS,report.conference.ccs,string,プルダウン,I / II / III / IV,,,,1,,
+950,カンファレンス,基本・血行動態・危険因子,Onset and Course,report.conference.onsetCourse,string,複数行テキスト,,,,,1,,
+951,カンファレンス,基本・血行動態・危険因子,コメント,report.conference.comment,string,複数行テキスト,,,,,1,,
+952,カンファレンス,検査未実施フラグ,検査未実施（基本）,report.conference.notPerformed.basic,boolean,チェックボックス,,,,,1,,
+953,カンファレンス,検査未実施フラグ,検査未実施（Previous PCI）,report.conference.notPerformed.prevPci,boolean,チェックボックス,,,,,1,,
+954,カンファレンス,検査未実施フラグ,検査未実施（Scintigram）,report.conference.notPerformed.scinti,boolean,チェックボックス,,,,,1,,
+955,カンファレンス,検査未実施フラグ,検査未実施（MDCT）,report.conference.notPerformed.mdct,boolean,チェックボックス,,,,,1,,
+956,カンファレンス,検査未実施フラグ,検査未実施（UCG）,report.conference.notPerformed.ucg,boolean,チェックボックス,,,,,1,,
+957,カンファレンス,検査未実施フラグ,検査未実施（Treadmill/処方）,report.conference.notPerformed.treadmill,boolean,チェックボックス,,,,,1,,
+958,カンファレンス,検査未実施フラグ,検査未実施（臨床診断/感染症）,report.conference.notPerformed.clinical,boolean,チェックボックス,,,,,1,,
+959,カンファレンス,検査未実施フラグ,検査未実施（既往歴/経過）,report.conference.notPerformed.history,boolean,チェックボックス,,,,,1,,
+960,カンファレンス,検査未実施フラグ,検査未実施（退院時処方）,report.conference.notPerformed.dischargeRx,boolean,チェックボックス,,,,,1,,
+961,カンファレンス,Previous PCI,施行日,report.conference.prevPci[].date,string,日付,,,件×5,固定枠,5,,
+962,カンファレンス,Previous PCI,部位,report.conference.prevPci[].site,string,文字入力,,,件×5,固定枠,5,,
+963,カンファレンス,Previous PCI,デバイス,report.conference.prevPci[].device,string,文字入力,,,件×5,固定枠,5,,
+964,カンファレンス,Previous PCI,備考,report.conference.prevPci[].note,string,文字入力,,,件×5,固定枠,5,,
+965,カンファレンス,Scintigram,検査日,report.conference.scinti.date,string,日付,,,,,1,,
+966,カンファレンス,Scintigram,種類,report.conference.scinti.type,string,プルダウン,Tl負荷 / Tc負荷 / BMIPP / MIBG / PYP,,,,1,,
+967,カンファレンス,Scintigram,虚血部位,report.conference.scinti.ischemia,string,文字入力,,,,,1,,
+968,カンファレンス,Scintigram,梗塞部位,report.conference.scinti.infarct,string,文字入力,,,,,1,,
+969,カンファレンス,Scintigram,SSS,report.conference.scinti.sss,string,数値入力,,,,,1,,
+970,カンファレンス,Scintigram,SRS,report.conference.scinti.srs,string,数値入力,,,,,1,,
+971,カンファレンス,Scintigram,SDS,report.conference.scinti.sds,string,数値入力,,,,,1,,
+972,カンファレンス,Scintigram,EF,report.conference.scinti.ef,string,数値入力,,%,,,1,,
+973,カンファレンス,Scintigram,所見,report.conference.scinti.findings,string,複数行テキスト,,,,,1,,
+974,カンファレンス,MDCT,検査日,report.conference.mdct.date,string,日付,,,,,1,,
+975,カンファレンス,MDCT,石灰化スコア,report.conference.mdct.calciumScore,string,数値入力,,AU,,,1,,
+976,カンファレンス,MDCT,CAD-RADS,report.conference.mdct.cadRads,string,プルダウン,0 / 1 / 2 / 3 / 4A / 4B / 5 / N,,,,1,,
+977,カンファレンス,MDCT,所見,report.conference.mdct.findings,string,複数行テキスト,,,,,1,,
+978,カンファレンス,UCG,検査日,report.conference.ucg.date,string,日付,,,,,1,,
+979,カンファレンス,UCG,LVDd,report.conference.ucg.LVDd,string,数値入力,,mm,,,1,,
+980,カンファレンス,UCG,LVDs,report.conference.ucg.LVDs,string,数値入力,,mm,,,1,,
+981,カンファレンス,UCG,IVS,report.conference.ucg.IVS,string,数値入力,,mm,,,1,,
+982,カンファレンス,UCG,PW,report.conference.ucg.PW,string,数値入力,,mm,,,1,,
+983,カンファレンス,UCG,EF,report.conference.ucg.EF,string,数値入力,,%,,,1,,
+984,カンファレンス,UCG,LAD,report.conference.ucg.LAD,string,数値入力,,mm,,,1,,
+985,カンファレンス,UCG,E/A,report.conference.ucg.EA,string,数値入力,,,,,1,,
+986,カンファレンス,UCG,E/e',report.conference.ucg.Ee,string,数値入力,,,,,1,,
+987,カンファレンス,UCG,TRPG,report.conference.ucg.TRPG,string,数値入力,,mmHg,,,1,,
+988,カンファレンス,UCG,弁膜症,report.conference.ucg.valve,string,複数行テキスト,,,,,1,,
+989,カンファレンス,UCG,壁運動,report.conference.ucg.wallMotion,string,文字入力,,,,,1,,
+990,カンファレンス,Treadmill/処方,検査日,report.conference.treadmill.date,string,日付,,,,,1,,
+991,カンファレンス,Treadmill/処方,プロトコル,report.conference.treadmill.protocol,string,プルダウン,Bruce / Modified Bruce / Naughton,,,,1,,
+992,カンファレンス,Treadmill/処方,METs,report.conference.treadmill.mets,string,数値入力,,,,,1,,
+993,カンファレンス,Treadmill/処方,最大HR,report.conference.treadmill.maxHr,string,数値入力,,/min,,,1,,
+994,カンファレンス,Treadmill/処方,判定,report.conference.treadmill.result,string,プルダウン,陰性 / 陽性 / 判定不能,,,,1,,
+995,カンファレンス,Treadmill/処方,ST変化,report.conference.treadmill.stChange,string,文字入力,,,,,1,,
+996,カンファレンス,Treadmill/処方,所見,report.conference.treadmill.findings,string,複数行テキスト,,,,,1,,
+997,カンファレンス,Treadmill/処方,薬剤名,report.conference.treadmill.prescriptions[].drug,string,文字入力,アスピリン100mg / プラスグレル3.75mg / クロピドグレル75mg / ロスバスタチン5mg / アトルバスタチン10mg / エゼチミブ10mg / ビソプロロール2.5mg / エナラプリル5mg / ボノプラザン10mg / エドキサバン60mg,,処方×6,固定枠,6,,
+998,カンファレンス,Treadmill/処方,用量,report.conference.treadmill.prescriptions[].dose,string,文字入力,,,処方×6,固定枠,6,,
+999,カンファレンス,Treadmill/処方,用法,report.conference.treadmill.prescriptions[].usage,string,文字入力,1日1回朝食後 / 1日2回朝夕食後 / 1日3回毎食後 / 就寝前 / 頓用,,処方×6,固定枠,6,,
+1000,カンファレンス,Treadmill/処方,日数,report.conference.treadmill.prescriptions[].days,string,数値入力,,,処方×6,固定枠,6,,
+1001,カンファレンス,臨床診断/感染症,臨床診断,report.conference.clinical.diagnoses,string,複数行テキスト,,,,,1,,
+1002,カンファレンス,臨床診断/感染症,備考,report.conference.clinical.infectionNote,string,複数行テキスト,,,,,1,,
+1003,カンファレンス,既往歴/経過,既往歴（予備：画面は患者情報の既往歴を使用）,report.conference.history.past,string,自動設定,,,,,1,,
+1004,カンファレンス,既往歴/経過,経過,report.conference.history.course,string,複数行テキスト,,,,,1,,
+1005,カンファレンス,退院時処方,薬剤名,report.conference.dischargeRx[].drug,string,文字入力,アスピリン100mg / プラスグレル3.75mg / クロピドグレル75mg / ロスバスタチン5mg / アトルバスタチン10mg / エゼチミブ10mg / ビソプロロール2.5mg / エナラプリル5mg / ボノプラザン10mg / エドキサバン60mg,,処方×10,固定枠,10,,
+1006,カンファレンス,退院時処方,用量,report.conference.dischargeRx[].dose,string,文字入力,,,処方×10,固定枠,10,,
+1007,カンファレンス,退院時処方,用法,report.conference.dischargeRx[].usage,string,文字入力,1日1回朝食後 / 1日2回朝夕食後 / 1日3回毎食後 / 就寝前 / 頓用,,処方×10,固定枠,10,,
+1008,カンファレンス,退院時処方,日数,report.conference.dischargeRx[].days,string,数値入力,,,処方×10,固定枠,10,,
+1009,MACE,MACE タブ,MACE,report.mace[].mace,string,文字入力,0 / 1 / 2 / 3,,MACE×5,可変（1〜最大）,5,,
+1010,MACE,MACE タブ,PCI行った日付,report.mace[].pciDate,string,日付,,,MACE×5,可変（1〜最大）,5,,
+1011,MACE,MACE タブ,日付,report.mace[].lastVisit,string,日付,,,MACE×5,可変（1〜最大）,5,,
+1012,MACE,MACE タブ,PCI後MACE(−)確認,report.mace[].negative.checked,boolean,チェックボックス,,,MACE×5,可変（1〜最大）,5,,
+1013,MACE,MACE タブ,日付,report.mace[].negative.date,string,日付,,,MACE×5,可変（1〜最大）,5,,
+1014,MACE,MACE タブ,PCI後MACE(+),report.mace[].positive.checked,boolean,チェックボックス,,,MACE×5,可変（1〜最大）,5,,
+1015,MACE,MACE タブ,最終転帰確認日,report.mace[].positive.lastConfirmDate,string,日付,,,MACE×5,可変（1〜最大）,5,,
+1016,MACE,MACE タブ,全死亡,report.mace[].death.checked,boolean,チェックボックス,,,MACE×5,可変（1〜最大）,5,,
+1017,MACE,MACE タブ,日付,report.mace[].death.date,string,日付,,,MACE×5,可変（1〜最大）,5,,
+1018,MACE,MACE タブ,原因,report.mace[].death.cause,string,文字入力,心臓死 / 非心臓死 / 不明,,MACE×5,可変（1〜最大）,5,,
+1019,MACE,MACE タブ,ステント血栓症,report.mace[].death.st,string,ラジオボタン,,,MACE×5,可変（1〜最大）,5,,
+1020,MACE,MACE タブ,非致死性ACS,report.mace[].acs.checked,boolean,チェックボックス,,,MACE×5,可変（1〜最大）,5,,
+1021,MACE,MACE タブ,日付,report.mace[].acs.date,string,日付,,,MACE×5,可変（1〜最大）,5,,
+1022,MACE,MACE タブ,ステント血栓症,report.mace[].acs.st,string,ラジオボタン,,,MACE×5,可変（1〜最大）,5,,
+1023,MACE,MACE タブ,ACS内容,report.mace[].acs.content,string,文字入力,STEMI / NSTEMI / UAP,,MACE×5,可変（1〜最大）,5,,
+1024,MACE,MACE タブ,ステント血栓症 1回目,report.mace[].acs.st1st,string,ラジオボタン,,,MACE×5,可変（1〜最大）,5,,
+1025,MACE,MACE タブ,非致死性脳梗塞,report.mace[].stroke.checked,boolean,チェックボックス,,,MACE×5,可変（1〜最大）,5,,
+1026,MACE,MACE タブ,日付,report.mace[].stroke.date,string,日付,,,MACE×5,可変（1〜最大）,5,,
+1027,MACE,MACE タブ,非致死性心不全,report.mace[].hf.checked,boolean,チェックボックス,,,MACE×5,可変（1〜最大）,5,,
+1028,MACE,MACE タブ,日付,report.mace[].hf.date,string,日付,,,MACE×5,可変（1〜最大）,5,,
+1029,MACE,MACE タブ,非致死性出血,report.mace[].bleeding.checked,boolean,チェックボックス,,,MACE×5,可変（1〜最大）,5,,
+1030,MACE,MACE タブ,日付,report.mace[].bleeding.date,string,日付,,,MACE×5,可変（1〜最大）,5,,
+1031,MACE,MACE タブ,出血部位,report.mace[].bleeding.site,string,複数行テキスト,,,MACE×5,可変（1〜最大）,5,,
+1032,MACE,MACE タブ,血行再建,report.mace[].revasc.checked,boolean,チェックボックス,,,MACE×5,可変（1〜最大）,5,,
+1033,MACE,MACE タブ,日付,report.mace[].revasc.date,string,日付,,,MACE×5,可変（1〜最大）,5,,
+1034,MACE,MACE タブ,血行再建部位,report.mace[].revasc.site,string,複数行テキスト,,,MACE×5,可変（1〜最大）,5,,
+1035,MACE,MACE タブ,その他・ACS複数回症例,report.mace[].other.checked,boolean,チェックボックス,,,MACE×5,可変（1〜最大）,5,,
+1036,MACE,MACE タブ,日付,report.mace[].other.date,string,日付,,,MACE×5,可変（1〜最大）,5,,
+1037,MACE,MACE タブ,その他 内容,report.mace[].other.text,string,複数行テキスト,,,MACE×5,可変（1〜最大）,5,,
+1038,画像,画像（複数）,画像ID,report.images[].id,string,自動設定,,,画像×可変,件数制限なし,1,,
+1039,画像,画像（複数）,種別,report.images[].category,string,プルダウン,Cine / ECG / X-P / IVUS / OCT / UCG / CT / Scinti / Other,,画像×可変,件数制限なし,1,,
+1040,画像,画像（複数）,撮影日,report.images[].takenAt,string,日付,,,画像×可変,件数制限なし,1,,
+1041,画像,画像（複数）,撮影方向,report.images[].view,string,文字入力,RAO30 / LAO45 / RAO30/CAU25 / RAO30/CRA30 / LAO45/CRA25 / LAO45/CAU30 / AP/CRA30 / Spider / Lateral / PA / AP,,画像×可変,件数制限なし,1,,
+1042,画像,画像（複数）,対象病変,report.images[].lesion,string,文字入力,,,画像×可変,件数制限なし,1,,
+1043,画像,画像（複数）,タイトル,report.images[].title,string,文字入力,,,画像×可変,件数制限なし,1,,
+1044,画像,画像（複数）,所見,report.images[].description,string,複数行テキスト,,,画像×可変,件数制限なし,1,,
+1045,画像,画像（複数）,ファイル名,report.images[].fileName,string,自動設定,,,画像×可変,件数制限なし,1,,
+1046,画像,画像（複数）,MIMEタイプ,report.images[].mimeType,string,自動設定,,,画像×可変,件数制限なし,1,,
+1047,画像,画像（複数）,画像データ(Base64),report.images[].dataUrl,string,ファイル選択（画像アップロード）,,,画像×可変,件数制限なし,1,,
+1048,画像,画像（複数）,キー画像（報告書に掲載）,report.images[].keyImage,boolean,チェックボックス,,,画像×可変,件数制限なし,1,,
+1049,Restudy,Restudy,Restudy日,report.restudy.date,string,日付,,,,,1,,
+1050,Restudy,Restudy,前回PCIからの期間,report.restudy.interval,string,数値入力,,ヶ月,,,1,,
+1051,Restudy,Restudy,病変,report.restudy.lesions[].segment,string,文字入力,,,病変×5,固定枠,5,,
+1052,Restudy,Restudy,前回Post(%),report.restudy.lesions[].prevPct,string,数値入力,,,病変×5,固定枠,5,,
+1053,Restudy,Restudy,今回(%),report.restudy.lesions[].currPct,string,数値入力,,,病変×5,固定枠,5,,
+1054,Restudy,Restudy,Late loss(mm),report.restudy.lesions[].lateLoss,string,数値入力,,,病変×5,固定枠,5,,
+1055,Restudy,Restudy,再狭窄,report.restudy.lesions[].restenosis,string,ラジオボタン,Yes / No,,病変×5,固定枠,5,,
+1056,Restudy,Restudy,TLR,report.restudy.lesions[].tlr,string,ラジオボタン,Yes / No,,病変×5,固定枠,5,,
+1057,Restudy,Restudy,コメント,report.restudy.lesions[].comment,string,文字入力,,,病変×5,固定枠,5,,
+1058,Restudy,Restudy,コメント,report.restudy.comment,string,複数行テキスト,,,,,1,,
+1059,マスタ編集,術者・医師,術者・医師名,masters.doctors[],string,文字入力（一覧編集）,,,医師×可変,件数制限なし,1,,術者・主治医等の入力候補
+1060,マスタ編集,紹介病院,紹介病院名,masters.hospitals[],string,文字入力（一覧編集）,,,病院×可変,件数制限なし,1,,紹介病院の入力候補
+1061,マスタ編集,デバイス,デバイス種別,masters.devices[].category,string,文字入力（一覧編集）,,,デバイス×可変,件数制限なし,1,,PCI Device・GW・マイクロ等の入力候補
+1062,マスタ編集,デバイス,デバイス名称,masters.devices[].name,string,文字入力（一覧編集）,,,デバイス×可変,件数制限なし,1,,

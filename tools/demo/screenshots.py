@@ -172,7 +172,7 @@ async def main():
         await pg.locator('.modal-f button', has_text='キャンセル').click()
         await shot('キャンセル後_変更項目黄色', False)
         await nav('CAG/LVG')
-        await pg.locator('.modal-f button', has_text='放棄').click()
+        await pg.locator('.modal-f button', has_text='取消').click()
 
         # 参照項目（他画面が主）の表示
         await open_rec('C26-1107')

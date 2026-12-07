@@ -115,7 +115,9 @@ export function LabsPanel() {
           {sub === 'chem' && (
             <>
               <div className="lab-grid">
-                <LabColumn base="labs.admission" defs={O.LAB_CHEM_1} lw={44} />
+                {/* AST〜CRP は項目が短いため 2 列に分ける */}
+                <LabColumn base="labs.admission" defs={O.LAB_CHEM_1.slice(0, Math.ceil(O.LAB_CHEM_1.length / 2))} lw={44} />
+                <LabColumn base="labs.admission" defs={O.LAB_CHEM_1.slice(Math.ceil(O.LAB_CHEM_1.length / 2))} lw={34} />
                 <LabColumn base="labs.admission" defs={O.LAB_CHEM_2} lw={76} />
                 <LabColumn base="labs.admission" defs={O.LAB_CHEM_3} lw={62} />
                 {/* 身体検査項目（MDA-LDL グループの右）＋ その下に HBs抗原・HCV抗体 */}

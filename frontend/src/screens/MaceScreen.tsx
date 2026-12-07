@@ -8,6 +8,8 @@ import { MACE_LEVEL, opts } from '../constants/options';
 import { diffDays } from '../utils/date';
 import { hasAnyValue } from '../utils/path';
 import type { MaceEntry } from '../types/model';
+import { AddRowBtn, DelRowBtn, range } from '../form/repeat';
+import { LIST_MAX, createMaceEntry } from '../model/defaults';
 
 const UM = opts(['yes', '有'], ['no', '無']);
 
@@ -105,15 +107,23 @@ function MaceTab() {
   );
 }
 
-/** MACE（MACE 1〜5） */
+/** MACE（MACE 1〜。タブの数は可変で最大 LIST_MAX.mace） */
 export function MaceScreen() {
-  const [tab, setTab] = useState('0');
+  const [tabSel, setTab] = useState('0');
   const mace = useApp().draft!.report.mace;
+  const n = Math.max(1, mace.length);
+  const tab = Number(tabSel) < n ? tabSel : String(n - 1);
   return (
     <ScreenFrame>
       <Scope path="/report.mace">
-        <Tabs active={tab} onChange={setTab} tabs={[0, 1, 2, 3, 4].map((i) => ({ key: String(i), label: `MACE ${i + 1}`, hasData: hasAnyValue(mace[i]) }))} />
+        <div className="tabs-with-add">
+          <Tabs active={tab} onChange={setTab} tabs={range(n).map((i) => ({ key: String(i), label: `MACE ${i + 1}`, hasData: hasAnyValue(mace[i]) }))} />
+          <AddRowBtn path="/report.mace" max={LIST_MAX.mace} create={createMaceEntry} label="MACE" title="MACE のタブを追加" onAdded={(i) => setTab(String(i))} />
+        </div>
         <div className="tab-body">
+          <div className="mace-tab-bar">
+            <DelRowBtn path="/report.mace" index={Number(tab)} create={createMaceEntry} what="MACE" text={`MACE ${Number(tab) + 1} を削除`} />
+          </div>
           <Scope path={tab} key={tab}>
             <MaceTab />
           </Scope>

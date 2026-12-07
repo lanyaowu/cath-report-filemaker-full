@@ -65,7 +65,7 @@ export function createCathRecord(): CathRecord {
 }
 
 /** 繰り返し項目の最大数（行・列は可変。追加はこの数まで） */
-export const LIST_MAX = { collaterals: 5, grafts: 4, guiding: 5, micro: 4, gw: 5, lesions: 5, pressure: 5 } as const;
+export const LIST_MAX = { collaterals: 5, grafts: 4, guiding: 5, micro: 4, gw: 5, lesions: 5, pressure: 5, devices: 10, mace: 5 } as const;
 
 export const createCollateral = (): Collateral => ({ from: '', to: '', grade: '', state: '' });
 export const createGraft = (): BypassGraft => ({ graft: '', anastomosis: '', patency: '' });
@@ -99,7 +99,8 @@ export function createCagLvg(): CagLvg {
   };
 }
 
-const devItem = (): DeviceItem => ({ category: '', name: '', size: '', length: '', pressure: '' });
+/** PCI の病変ごとの Device（Device1〜。数は可変で最大 LIST_MAX.devices） */
+export const createDeviceItem = (): DeviceItem => ({ category: '', name: '', size: '', length: '', pressure: '' });
 
 export function createPciLesion(): PciLesion {
   return {
@@ -109,7 +110,7 @@ export function createPciLesion(): PciLesion {
     pre: { ref: '', pct: '', mld: '' }, post: { ref: '', pct: '', mld: '' },
     technique: '', bmsReason1: '', bmsReason2: '', stentingReason: '', stentingMethod: '',
     device: {
-      morphPost: '', items: times(10, devItem), reason: '', result: '', desHybrid: '', desBmsHybrid: '',
+      morphPost: '', items: [createDeviceItem()], reason: '', result: '', desHybrid: '', desBmsHybrid: '',
       failureReason: '', rotaBurr: '', protection: '',
       final: { balloon: '', stentLen: '', maxPress: '' }, overlap: { connected: '', totalLen: '', count: '' },
     },
@@ -225,7 +226,7 @@ export const SECTION_FACTORIES: Record<SectionKey, () => any> = {
   pressureIvus: createPressureIvus,
   pcps: createPcps,
   conference: createConference,
-  mace: () => times(5, createMaceEntry),
+  mace: () => [createMaceEntry()],
   images: () => [],
   restudy: createRestudy,
 };
@@ -244,7 +245,7 @@ export function createEmptyReport(patientRef = ''): CathReport {
     pressureIvus: createPressureIvus(),
     pcps: createPcps(),
     conference: createConference(),
-    mace: times(5, createMaceEntry),
+    mace: [createMaceEntry()],
     images: [],
     restudy: createRestudy(),
     history: [],
@@ -285,6 +286,10 @@ function fitLists(m: CathReport, raw: any) {
   m.pci.basic.micro = fitList(basic?.micro, createText);
   m.pci.basic.gw = fitList(basic?.gw, createText);
   m.pci.lesions = fitList(raw?.pci?.lesions, createPciLesion);
+  // 病変ごとの Device（以前は Device1〜10 の固定枠）：末尾の空の枠を除く
+  m.pci.lesions.forEach((l) => (l.device.items = fitList(l.device.items, createDeviceItem)));
+  // MACE（以前は MACE 1〜5 の固定タブ）：末尾の空のタブを除く
+  m.mace = fitList(raw?.mace, createMaceEntry);
   // Pressure Wire の病変 N と IVUS の Lesion N は同じ病変：数をそろえ、病変名は Pressure Wire 側（pressure[N].lesion）に一本化
   const [pw, ivus] = fitPair(raw?.pressureIvus?.pressure, createPressureCol, raw?.pressureIvus?.lesions, createIvusLesion);
   pw.forEach((c, i) => {

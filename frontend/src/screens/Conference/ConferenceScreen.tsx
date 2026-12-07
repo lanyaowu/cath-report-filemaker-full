@@ -25,21 +25,6 @@ function BasicTab() {
     if (!c) return app.toast('CAGコメントがありません', 'err');
     app.form!.set('report.conference.comment', conf.comment ? `${conf.comment}\n${c}` : c);
   };
-  const copyHistory = () => {
-    const a = patient.admissions[patient.admissions.length - 1];
-    if (!a) return app.toast('病歴総括のデータがありません', 'err');
-    const text = `${fmtDate(a.admitDate)}〜${fmtDate(a.dischargeDate)} ${a.diagnosis}（${a.doctor}）\n${a.summary}`;
-    app.form!.set('report.conference.onsetCourse', conf.onsetCourse ? `${conf.onsetCourse}\n${text}` : text);
-  };
-  const markNotPerformed = () => {
-    const entries: [string, unknown][] = (['scinti', 'mdct', 'ucg', 'treadmill'] as const)
-      .filter((k) => !hasAnyValue({ ...conf[k], prescriptions: undefined }))
-      .map((k) => [`report.conference.notPerformed.${k}`, true]);
-    if (!entries.length) return app.toast('未入力の検査はありません');
-    app.form!.setMany(entries);
-    app.toast(`${entries.length}件の検査を「未実施」にしました`);
-  };
-
   return (
     <div className="conf-basic">
       <div className="conf-left">
@@ -128,14 +113,10 @@ function BasicTab() {
             <TextF path={`${CR}.prognosis.confirmer`} label="確認者" lw={70} w={120} list={app.masters.doctors} />
             <TextAreaF path={`${CR}.prognosis.comment`} label="予後コメント" lw={70} rows={2} />
           </div>
-          <div className="col-btns">
-            <Btn onClick={markNotPerformed}>検査未実施</Btn>
-            <Btn onClick={copyHistory}>病歴総括から<br />コピー</Btn>
-          </div>
         </div>
         <div className="history-box">
           <div>
-            <b>病歴総括</b> <span className="small">「コピー」ボタンを押すと病歴総括のデータをコピーします／「入院日」をクリックすると患者情報入力（病歴総括）に移動します</span>
+            <b>病歴総括</b> <span className="small">「入院日」をクリックすると患者情報入力（病歴総括）に移動します</span>
           </div>
           <table className="tbl small-tbl">
             <thead>

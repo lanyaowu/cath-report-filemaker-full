@@ -5,6 +5,8 @@ import { Tabs } from '../../components/common/ui';
 import * as O from '../../constants/options';
 import { useLesions } from './LesionGrid';
 import type { PciLesion } from '../../types/model';
+import { AddRowBtn, DelRowBtn, range } from '../../form/repeat';
+import { LIST_MAX, createDeviceItem } from '../../model/defaults';
 
 const KV = ({ label, children }: { label: string; children: ReactNode }) => (
   <tr>
@@ -86,9 +88,13 @@ export function SearchTab() {
           <table className="kv-tbl">
             <tbody>
               <KV label="病変形態(post)"><TextF path="device.morphPost" w="100%" /></KV>
-              {[0, 1, 2, 3, 4, 5, 6].map((k) => (
+              {range(Math.max(1, lesions[Number(cur)]?.device.items.length ?? 0)).map((k) => (
                 <DeviceKV key={k} k={k} />
               ))}
+              <tr>
+                <th />
+                <td><AddRowBtn path="device.items" max={LIST_MAX.devices} create={createDeviceItem} label="Device" /></td>
+              </tr>
               <KV label="理由"><TextF path="device.reason" w="100%" /></KV>
               <KV label="結果"><TextF path="device.result" w="100%" list={O.PCI_RESULTS} /></KV>
             </tbody>
@@ -113,8 +119,9 @@ function DeviceKV({ k }: { k: number }) {
   return (
     <>
       <KV label={`Device${k + 1}`}>
-        <TextF path={`device.items.${k}.category`} w="34%" list={O.DEVICE_CATEGORIES} />
-        <TextF path={`device.items.${k}.name`} w="62%" />
+        <TextF path={`device.items.${k}.category`} w="32%" list={O.DEVICE_CATEGORIES} />
+        <TextF path={`device.items.${k}.name`} w="56%" />
+        <DelRowBtn path="device.items" index={k} create={createDeviceItem} what="Device" />
       </KV>
       <KV label="サイズ.長さ.圧">
         <NumF path={`device.items.${k}.size`} w="30%" />

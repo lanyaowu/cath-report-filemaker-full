@@ -12,21 +12,25 @@ export function DoctorsPanel() {
   const [dlg, setDlg] = useState(false);
   const docs = app.masters.doctors;
   return (
-    <Panel title="主治医・術者・紹介医" right={<Btn small onClick={() => setDlg(true)}>マスタ編集</Btn>}>
-      <TextF path="attending" label="主治医" lw={72} w={110} list={docs} />
-      <TextF path="outpatient" label="外来主治医" lw={72} w={110} list={docs} />
-      <Fld label="術者" lw={72}>
+    <Panel title="主治医・術者・紹介医" className="doctors-panel" right={<Btn small onClick={() => setDlg(true)}>マスタ編集</Btn>}>
+      <div className="doc-row">
+        <TextF path="attending" label="主治医" lw={60} w={84} list={docs} />
+        <TextF path="outpatient" label="外来主治医" lw={66} w={84} list={docs} />
+      </div>
+      <Fld label="術者" lw={60}>
         {[0, 1, 2].map((i) => (
           <TextF key={i} path={`operators.${i}`} w={82} list={docs} />
         ))}
       </Fld>
-      <Fld label="助手" lw={72}>
+      <Fld label="助手" lw={60}>
         {[0, 1, 2].map((i) => (
           <TextF key={i} path={`assistants.${i}`} w={82} list={docs} />
         ))}
       </Fld>
-      <TextF path="referralHospital" label="紹介病院" lw={72} w={160} list={app.masters.hospitals} />
-      <TextF path="referralDoctor" label="紹介医" lw={72} w={110} />
+      <div className="doc-row">
+        <TextF path="referralHospital" label="紹介病院" lw={60} w={84} list={app.masters.hospitals} />
+        <TextF path="referralDoctor" label="紹介医" lw={66} w={84} />
+      </div>
       {dlg && <MasterDialog initialTab="doctors" onClose={() => setDlg(false)} />}
     </Panel>
   );
@@ -86,12 +90,12 @@ export function PrognosisPanel() {
 /** その他（scope: report.cathRecord.other） */
 export function OtherPanel() {
   return (
-    <Panel title="その他">
+    <Panel title="その他" className="other-panel">
       <Fld label="Study1" lw={46}>
-        <TextF path="study1" w={130} />
-        <TextF path="study2" label="2" lw={14} w={130} />
+        <TextF path="study1" w={110} />
+        <TextF path="study2" label="2" lw={14} w={110} />
       </Fld>
-      <TextF path="memo" label="メモ" lw={46} w={290} />
+      <TextF path="memo" label="メモ" lw={46} w="calc(100% - 56px)" />
     </Panel>
   );
 }

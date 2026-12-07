@@ -6,6 +6,8 @@ import { Note, Panel } from '../../components/common/ui';
 import { LesionGrid, type GridRow } from './LesionGrid';
 import * as O from '../../constants/options';
 import type { PciLesion } from '../../types/model';
+import { AddRowBtn, DelRowBtn } from '../../form/repeat';
+import { LIST_MAX, createDeviceItem } from '../../model/defaults';
 import { accAhaSuggest, CTO_DURATION, jctoMissing, jctoScore, JCTO_ITEMS } from '../../utils/clinical';
 
 const yn = (path: string) => <RadioF path={path} options={O.YN_OPTS} compact />;
@@ -144,32 +146,44 @@ export function DeviceTab() {
     });
   };
 
+  // Device1〜：病変ごとに数は可変（最大 LIST_MAX.devices）。行数は最も多い病変に合わせ、その病変に無い枠は空欄
+  const devCount = Math.max(1, ...lesions.map((l) => l.device.items.length));
+  const has = (i: number, k: number) => k < lesions[i].device.items.length;
+  const itemsPath = (i: number) => `lesions.${i}.device.items`;
   const rows: GridRow[] = [{ label: '病変形態(post)', render: (i) => txt(`lesions.${i}.device.morphPost`) }];
-  for (let k = 0; k < 10; k++) {
+  for (let k = 0; k < devCount; k++) {
     rows.push(
       {
         label: `Device${k + 1}`,
         tone: 'blue',
-        render: (i) => (
-          <>
-            <TextF path={`lesions.${i}.device.items.${k}.category`} w="34%" list={O.DEVICE_CATEGORIES} />
-            <TextF path={`lesions.${i}.device.items.${k}.name`} w="62%" list={devNames(lesions[i].device.items[k]?.category)} />
-          </>
-        ),
+        render: (i) =>
+          has(i, k) && (
+            <>
+              <TextF path={`${itemsPath(i)}.${k}.category`} w="34%" list={O.DEVICE_CATEGORIES} />
+              <TextF path={`${itemsPath(i)}.${k}.name`} w="62%" list={devNames(lesions[i].device.items[k]?.category)} />
+              <DelRowBtn path={itemsPath(i)} index={k} create={createDeviceItem} what="Device" />
+            </>
+          ),
       },
       {
         label: 'サイズ.長さ.圧',
         tone: 'green',
-        render: (i) => (
-          <>
-            <NumF path={`lesions.${i}.device.items.${k}.size`} w="31%" title="サイズ(mm)" />
-            <NumF path={`lesions.${i}.device.items.${k}.length`} w="31%" title="長さ(mm)" />
-            <NumF path={`lesions.${i}.device.items.${k}.pressure`} w="31%" title="圧(atm)" />
-          </>
-        ),
+        render: (i) =>
+          has(i, k) && (
+            <>
+              <NumF path={`${itemsPath(i)}.${k}.size`} w="31%" title="サイズ(mm)" />
+              <NumF path={`${itemsPath(i)}.${k}.length`} w="31%" title="長さ(mm)" />
+              <NumF path={`${itemsPath(i)}.${k}.pressure`} w="31%" title="圧(atm)" />
+            </>
+          ),
       },
     );
   }
+  rows.push({
+    label: 'Device の追加',
+    className: 'lg-dev-add',
+    render: (i) => <AddRowBtn path={itemsPath(i)} max={LIST_MAX.devices} create={createDeviceItem} label="Device" title={`病変${i + 1}に Device を追加`} />,
+  });
   rows.push(
     {
       label: '理由、結果',
@@ -196,7 +210,7 @@ export function DeviceTab() {
           <NumF path={`lesions.${i}.device.final.balloon`} w="27%" />
           <NumF path={`lesions.${i}.device.final.stentLen`} w="27%" />
           <NumF path={`lesions.${i}.device.final.maxPress`} w="27%" />
-          <button type="button" className="get-btn" title="Device1〜10から算出" onClick={() => deriveFinal(i)}>
+          <button type="button" className="get-btn" title="入力した Device から算出" onClick={() => deriveFinal(i)}>
             算出
           </button>
         </>
@@ -290,12 +304,13 @@ export function ComplicationTab() {
     ...g.items.map(([k, l]) => ({ label: l, render: (i: number) => yn(`lesions.${i}.comp.${k}`) })),
   ]);
   return (
-    <div className="cols" style={{ alignItems: 'flex-start' }}>
-      <div style={{ flex: '1 1 760px' }}>
-        <LesionGrid rows={rows} labelWidth={230} />
+    // 病変の表は病変の数に合わせた幅にし、右の Patient complication との間を詰める
+    <div className="comp-layout">
+      <div className="comp-lesions">
+        <LesionGrid rows={rows} labelWidth={230} fitWidth={170} />
         <TextF path="specificProcedure" label={<b>Specific procedure</b>} lw={130} w={240} />
       </div>
-      <div style={{ width: 330 }}>
+      <div className="comp-patient">
         <Panel title={<i>Patient complication</i>} tone="plain">
           {O.COMP_PATIENT.map(([k, l]) => (
             <RadioF key={k} path={`patientComp.${k}`} label={<b>{l}</b>} lw={200} options={O.YN_OPTS} compact />
