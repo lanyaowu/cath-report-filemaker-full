@@ -6,6 +6,8 @@ import { config } from '../config.js';
 import { coll, COLL, fromDoc, seed, toDoc } from '../db.js';
 import { checkReportSave, checkVersion, requirePermission, RuleError, stampHistory } from '../rules.js';
 import { checkOptionItems, optionChanges, summarizeOptionChange, type OptionCategory } from '../options.js';
+import { applyChanges, checkChanges, type FieldChange, type Resolve } from '../merge.js';
+import { acquireLock, heldMessage, listLocks, LOCK_SCREENS, LOCK_TTL_SEC, lockHolder, releaseLock, SCREEN_SECTION } from '../locks.js';
 
 type Handler = (req: Request, res: Response) => Promise<unknown>;
 /** 業務ルール違反（RuleError）は {"error"} で返し、それ以外は共通のエラー処理へ */
@@ -84,6 +86,60 @@ const upsertPatient: Handler = async (req, res) => {
 };
 api.post('/patients', wrap(upsertPatient));
 api.put('/patients/:id', wrap(upsertPatient));
+
+// ---------------- 同時編集：変わった項目だけを最新に重ねて保存（マージ） ----------------
+/** 文書の外側でサーバーが管理する項目（変更の対象にしない） */
+const MERGE_FORBIDDEN = ['id', '_id', 'version', 'createdAt', 'updatedAt', 'history'];
+/** 置き換えが他の保存と重なったときにやり直す回数 */
+const MERGE_RETRY = 5;
+
+interface MergeBody { baseVersion?: unknown; changes?: unknown; resolve?: unknown; screen?: unknown; sessionId?: unknown; history?: { action?: unknown } }
+
+function parseMerge(req: Request, res: Response): { changes: FieldChange[]; resolve?: Resolve; baseVersion: number } | null {
+  const b = (req.body ?? {}) as MergeBody;
+  const err = checkChanges(b.changes, MERGE_FORBIDDEN);
+  if (err) {
+    res.status(400).json({ error: err });
+    return null;
+  }
+  const resolve = b.resolve === 'mine' || b.resolve === 'theirs' ? b.resolve : undefined;
+  return { changes: b.changes as FieldChange[], resolve, baseVersion: Number(b.baseVersion ?? 0) };
+}
+
+const conflictOut = (kind: string, conflicts: unknown[], version: number) => ({
+  error: `他の利用者が同じ項目を変更しています（${conflicts.length} 件）。どちらの値を残すか選んでください`,
+  kind, conflicts, version,
+});
+
+/** 患者：変わった項目だけを保存（PATCH /patients/:id） */
+api.patch(
+  '/patients/:id',
+  wrap(async (req, res) => {
+    requirePermission(req.user, 'edit');
+    const m = parseMerge(req, res);
+    if (!m) return;
+    const id = req.params.id;
+    for (let i = 0; i < MERGE_RETRY; i++) {
+      const oldDoc = await coll(COLL.patients).findOne({ _id: id } as Filter<Document>);
+      if (!oldDoc) return res.status(409).json({ error: 'この患者は他の利用者が削除しました。一覧から開き直してください' });
+      const old = fromDoc(oldDoc) as Record<string, unknown>;
+      const cur = Number(oldDoc.version ?? 0);
+      const { merged, conflicts } = applyChanges(old, m.changes, m.resolve);
+      if (conflicts.length) return res.status(409).json(conflictOut('patient', conflicts, cur));
+      if (!String(merged.patientId ?? '').trim() || !String(merged.name ?? '').trim()) return res.status(400).json({ error: '必須項目がありません: patientId, name' });
+      if (merged.patientId !== old.patientId) {
+        const dup = await coll(COLL.patients).findOne({ patientId: merged.patientId, _id: { $ne: id } } as Filter<Document>);
+        if (dup) return res.status(409).json({ error: `患者ID ${merged.patientId} は既に登録されています` });
+      }
+      const body = { ...merged, id, version: cur + 1, updatedAt: new Date().toISOString(), createdAt: old.createdAt };
+      const r = await coll(COLL.patients).replaceOne(versionFilter(id, cur), toDoc(body));
+      if (r.matchedCount === 0) continue; // 読んでから書くまでに他の保存が入った → 最新でやり直す
+      await audit(req, 'UPDATE_PATIENT', 'patient', id, cur !== m.baseVersion ? `merge:v${m.baseVersion}→v${cur}` : '', auditDiff(old, body));
+      return res.json({ ...body, merge: { baseVersion: m.baseVersion, mergedWith: cur } });
+    }
+    throw new RuleError(409, '保存が混み合っています。もう一度保存してください');
+  }),
+);
 
 api.delete(
   '/patients/:id',
@@ -171,6 +227,106 @@ api.get(
 api.post('/reports', wrap(upsertReport));
 api.put('/reports/:id', wrap(upsertReport));
 
+/**
+ * レポート：変わった項目だけを最新に重ねて保存（PATCH /reports/:id）。
+ * 別の入力画面を同時に編集した人どうしの保存はマージされる。同じ項目を別の値に変えていれば 409（conflicts）。
+ * 業務ルール（権限・確定ロック）は、重ねた後の文書で PUT と同じに確かめる。
+ */
+api.patch(
+  '/reports/:id',
+  wrap(async (req, res) => {
+    requirePermission(req.user, 'edit');
+    const m = parseMerge(req, res);
+    if (!m) return;
+    const id = req.params.id;
+    const b = (req.body ?? {}) as MergeBody;
+    const screen = typeof b.screen === 'string' ? b.screen : '';
+    const sessionId = typeof b.sessionId === 'string' ? b.sessionId : '';
+    // 他の人が編集中の画面の項目は保存させない（同じ画面の同時編集の禁止をサーバーでも守る）
+    const section = SCREEN_SECTION[screen];
+    if (section && sessionId && m.changes.some((c) => c.path.split('.')[0] === section)) {
+      const h = await lockHolder(id, screen, sessionId);
+      if (h) return res.status(409).json({ error: heldMessage(h, h.username === req.user?.username), holder: h });
+    }
+    const action = typeof b.history?.action === 'string' ? b.history.action.slice(0, 100) : '保存';
+    for (let i = 0; i < MERGE_RETRY; i++) {
+      const oldDoc = await coll(COLL.reports).findOne({ _id: id } as Filter<Document>);
+      // 削除済みのレポートは作り直さない（PUT と違い、新規作成にしない）
+      if (!oldDoc) return res.status(409).json({ error: 'このレポートは他の利用者が削除しました。一覧から開き直してください' });
+      const old = fromDoc(oldDoc) as Record<string, unknown>;
+      const cur = Number(oldDoc.version ?? 0);
+      const { merged, conflicts } = applyChanges(old, m.changes, m.resolve);
+      if (conflicts.length) return res.status(409).json(conflictOut('report', conflicts, cur));
+      const oldH = Array.isArray(old.history) ? (old.history as unknown[]) : [];
+      const body = { ...merged, id, history: [...oldH, { at: new Date().toISOString(), by: '', action }] } as Record<string, unknown>;
+      checkReportSave(req.user, old, body);
+      stampHistory(req.user!, oldH.length, body);
+      const now = new Date().toISOString();
+      Object.assign(body, { version: cur + 1, updatedAt: now, createdAt: old.createdAt ?? now });
+      const r = await coll(COLL.reports).replaceOne(versionFilter(id, cur), toDoc(body as { id: string }));
+      if (r.matchedCount === 0) continue; // 読んでから書くまでに他の保存が入った → 最新でやり直す
+      const detail = [
+        old.status !== body.status ? `status:${old.status ?? '-'}→${body.status}` : '',
+        !!old.verified !== !!body.verified ? `verified:${!!body.verified}` : '',
+        cur !== m.baseVersion ? `merge:v${m.baseVersion}→v${cur}` : '',
+      ].filter(Boolean).join(' ');
+      await audit(req, 'UPDATE_REPORT', 'report', id, detail, auditDiff(old, body));
+      return res.json({ ...body, merge: { baseVersion: m.baseVersion, mergedWith: cur } });
+    }
+    throw new RuleError(409, '保存が混み合っています。もう一度保存してください');
+  }),
+);
+
+// ---------------- 同時編集：入力画面ごとの編集ロック ----------------
+const lockParams = (req: Request, res: Response) => {
+  const screen = req.params.screen;
+  const sessionId = String(req.body?.sessionId ?? req.query.sessionId ?? '');
+  if (!(screen in LOCK_SCREENS)) {
+    res.status(400).json({ error: `画面の指定が不正です: ${screen}` });
+    return null;
+  }
+  if (!/^[A-Za-z0-9_-]{6,64}$/.test(sessionId)) {
+    res.status(400).json({ error: 'sessionId が必要です' });
+    return null;
+  }
+  return { screen, sessionId };
+};
+
+/** このレポートを編集中の人（画面ごと） */
+api.get(
+  '/reports/:id/locks',
+  wrap(async (req, res) => {
+    requirePermission(req.user, 'read');
+    res.json(await listLocks(req.params.id));
+  }),
+);
+
+/** 画面の編集ロックを取る・延長する（開いている間 30 秒ごと）。他の人が持っていれば 409 と持っている人 */
+api.put(
+  '/reports/:id/locks/:screen',
+  wrap(async (req, res) => {
+    requirePermission(req.user, 'edit');
+    const p = lockParams(req, res);
+    if (!p) return;
+    const rep = await coll(COLL.reports).findOne({ _id: req.params.id } as Filter<Document>, { projection: { version: 1 } });
+    if (!rep) return res.status(404).json({ error: 'not found' });
+    const r = await acquireLock(req.params.id, p.screen, p.sessionId, req.user!);
+    if (!r.ok) return res.status(409).json({ error: heldMessage(r.holder, r.holder.username === req.user!.username), holder: r.holder });
+    res.json({ ok: true, ...r.lock, ttlSec: LOCK_TTL_SEC, version: Number(rep.version ?? 0), others: r.others });
+  }),
+);
+
+/** 画面の編集ロックを外す（画面を離れた・閉じたとき）。自分のロックだけ */
+api.delete(
+  '/reports/:id/locks/:screen',
+  wrap(async (req, res) => {
+    const p = lockParams(req, res);
+    if (!p) return;
+    await releaseLock(req.params.id, p.screen, p.sessionId);
+    res.status(204).end();
+  }),
+);
+
 api.delete(
   '/reports/:id',
   allow('deleteReport'),
@@ -178,6 +334,7 @@ api.delete(
     const r = await coll(COLL.reports).findOne({ _id: req.params.id } as Filter<Document>, { projection: { status: 1 } });
     if (r?.status === '確定') return res.status(409).json({ error: '確定済みのレポートは削除できません（ステータスを「入力中」に戻してください）' });
     const d = await coll(COLL.reports).deleteOne({ _id: req.params.id } as Filter<Document>);
+    await coll('edit_locks').deleteMany({ reportId: req.params.id } as Filter<Document>);
     if (d.deletedCount) await audit(req, 'DELETE_REPORT', 'report', req.params.id);
     res.status(204).end();
   }),

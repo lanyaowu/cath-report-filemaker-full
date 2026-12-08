@@ -45,6 +45,10 @@ async function ensureIndexes(d: Db) {
   await d.collection('audit_log').createIndex({ username: 1, at: -1 });
   await d.collection('audit_log').createIndex({ targetType: 1, targetId: 1, at: -1 });
   await d.collection(COLL.optionHistory).createIndex({ code: 1, at: -1 });
+  // 編集ロック（locks.ts）：期限を過ぎた文書は MongoDB が自動で消す（約 1 分ごと。期限の判定は locks.ts でも行う）
+  await d.collection('edit_locks').createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 });
+  await d.collection('edit_locks').createIndex({ reportId: 1 });
+  await d.collection('edit_locks').createIndex({ sessionId: 1 });
 }
 
 /** API の id ⇔ MongoDB の _id 変換 */
